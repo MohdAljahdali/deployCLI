@@ -34,7 +34,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. User can list saved projects and switch the active project; API credentials resolve from environment variables when set, falling back to per-project config
 **Plans:** 3 plans
 Plans:
-- [ ] 01-01-PLAN.md — TypeScript scaffold, build pipeline, typesafe-i18n setup, bilingual locale files, type definitions
+- [x] 01-01-PLAN.md — TypeScript scaffold, build pipeline, typesafe-i18n setup, bilingual locale files, type definitions
 - [ ] 01-02-PLAN.md — Config management, pubspec reader, prerequisite checks, header box, status table, prompts
 - [ ] 01-03-PLAN.md — CLI entry point, startup pipeline, projects command, config command, first-run wizard
 

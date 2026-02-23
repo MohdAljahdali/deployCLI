@@ -9,8 +9,8 @@
 
 - [ ] **FOUND-01**: CLI initializes with prerequisite checks (flutter, git, xcrun on macOS, adb, fastlane) and shows actionable error if missing
 - [ ] **FOUND-02**: CLI detects macOS vs non-macOS and disables iOS options with clear warning on non-macOS
-- [ ] **FOUND-03**: User can switch CLI language between Arabic and English at any time
-- [ ] **FOUND-04**: All user-facing text (menus, prompts, errors, success messages) available in both Arabic and English
+- [x] **FOUND-03**: User can switch CLI language between Arabic and English at any time
+- [x] **FOUND-04**: All user-facing text (menus, prompts, errors, success messages) available in both Arabic and English
 
 ### Project Management
 
@@ -121,8 +121,8 @@
 |-------------|-------|--------|
 | FOUND-01 | Phase 1 | Pending |
 | FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
 | PROJ-01 | Phase 1 | Pending |
 | PROJ-02 | Phase 1 | Pending |
 | PROJ-03 | Phase 1 | Pending |
