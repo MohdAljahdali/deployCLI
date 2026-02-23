@@ -7,8 +7,8 @@
 
 ### Foundation
 
-- [ ] **FOUND-01**: CLI initializes with prerequisite checks (flutter, git, xcrun on macOS, adb, fastlane) and shows actionable error if missing
-- [ ] **FOUND-02**: CLI detects macOS vs non-macOS and disables iOS options with clear warning on non-macOS
+- [x] **FOUND-01**: CLI initializes with prerequisite checks (flutter, git, xcrun on macOS, adb, fastlane) and shows actionable error if missing
+- [x] **FOUND-02**: CLI detects macOS vs non-macOS and disables iOS options with clear warning on non-macOS
 - [x] **FOUND-03**: User can switch CLI language between Arabic and English at any time
 - [x] **FOUND-04**: All user-facing text (menus, prompts, errors, success messages) available in both Arabic and English
 
@@ -16,10 +16,10 @@
 
 - [ ] **PROJ-01**: User can add a new Flutter project by providing its path and a name
 - [ ] **PROJ-02**: User can list all saved projects and switch between them
-- [ ] **PROJ-03**: Each project has its own JSON config file stored at ~/.flutter-deploy/{projectName}.json
-- [ ] **PROJ-04**: Per-project config stores: project path, store URLs, screenshot screens, last bump preference, last deployed commit SHA, iOS uploader preference, language preference
+- [x] **PROJ-03**: Each project has its own JSON config file stored at ~/.flutter-deploy/{projectName}.json
+- [x] **PROJ-04**: Per-project config stores: project path, store URLs, screenshot screens, last bump preference, last deployed commit SHA, iOS uploader preference, language preference
 - [ ] **PROJ-05**: User can configure App Store Connect and Google Play Console URLs per project
-- [ ] **PROJ-06**: API keys resolve from environment variables first, fall back to per-project config
+- [x] **PROJ-06**: API keys resolve from environment variables first, fall back to per-project config
 
 ### Version Management
 
@@ -119,16 +119,16 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
 | PROJ-01 | Phase 1 | Pending |
 | PROJ-02 | Phase 1 | Pending |
-| PROJ-03 | Phase 1 | Pending |
-| PROJ-04 | Phase 1 | Pending |
+| PROJ-03 | Phase 1 | Complete |
+| PROJ-04 | Phase 1 | Complete |
 | PROJ-05 | Phase 1 | Pending |
-| PROJ-06 | Phase 1 | Pending |
+| PROJ-06 | Phase 1 | Complete |
 | VER-01 | Phase 2 | Pending |
 | VER-02 | Phase 2 | Pending |
 | VER-03 | Phase 2 | Pending |
