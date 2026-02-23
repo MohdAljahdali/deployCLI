@@ -32,7 +32,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can switch the CLI language between Arabic and English at any time and all subsequent output appears in the new language
   4. User can add a new Flutter project by path and name, and the CLI saves a JSON config at ~/.flutter-deploy/{projectName}.json with all required fields
   5. User can list saved projects and switch the active project; API credentials resolve from environment variables when set, falling back to per-project config
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — TypeScript scaffold, build pipeline, typesafe-i18n setup, bilingual locale files, type definitions
+- [ ] 01-02-PLAN.md — Config management, pubspec reader, prerequisite checks, header box, status table, prompts
+- [ ] 01-03-PLAN.md — CLI entry point, startup pipeline, projects command, config command, first-run wizard
 
 ### Phase 2: Version Management
 **Goal**: Users can view and bump Flutter app versions with correct semver semantics and build number safety guarantees
@@ -111,7 +115,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/3 | Planning complete | - |
 | 2. Version Management | 0/TBD | Not started | - |
 | 3. iOS Build and Upload | 0/TBD | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
