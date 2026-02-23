@@ -157,29 +157,29 @@
 | DEP-03 | Phase 5 | Pending |
 | DEP-04 | Phase 5 | Pending |
 | DEP-05 | Phase 5 | Pending |
+| CLI-01 | Phase 5 | Pending |
+| CLI-02 | Phase 5 | Pending |
+| CLI-03 | Phase 5 | Pending |
+| CLI-04 | Phase 5 | Pending |
+| CLI-05 | Phase 5 | Pending |
+| CLI-06 | Phase 5 | Pending |
 | LOG-01 | Phase 6 | Pending |
 | LOG-02 | Phase 6 | Pending |
 | LOG-03 | Phase 6 | Pending |
-| CLI-01 | Phase 7 | Pending |
-| CLI-02 | Phase 7 | Pending |
-| CLI-03 | Phase 7 | Pending |
-| CLI-04 | Phase 7 | Pending |
-| CLI-05 | Phase 7 | Pending |
-| CLI-06 | Phase 7 | Pending |
-| SHOT-01 | Phase 8 | Pending |
-| SHOT-02 | Phase 8 | Pending |
-| SHOT-03 | Phase 8 | Pending |
-| SHOT-04 | Phase 8 | Pending |
-| SHOT-05 | Phase 8 | Pending |
-| SHOT-06 | Phase 8 | Pending |
-| SHOT-07 | Phase 8 | Pending |
-| SHOT-08 | Phase 8 | Pending |
+| SHOT-01 | Phase 7 | Pending |
+| SHOT-02 | Phase 7 | Pending |
+| SHOT-03 | Phase 7 | Pending |
+| SHOT-04 | Phase 7 | Pending |
+| SHOT-05 | Phase 7 | Pending |
+| SHOT-06 | Phase 7 | Pending |
+| SHOT-07 | Phase 7 | Pending |
+| SHOT-08 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 47 total
-- Mapped to phases: 47
+- v1 requirements: 55 total
+- Mapped to phases: 55
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-23 after initial definition*
+*Last updated: 2026-02-23 after roadmap creation*
