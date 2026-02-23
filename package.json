@@ -1,0 +1,49 @@
+{
+  "name": "flutter-deploy",
+  "version": "0.1.0",
+  "description": "A production-ready CLI for deploying Flutter apps to the App Store and Google Play",
+  "type": "module",
+  "bin": {
+    "flutter-deploy": "dist/index.js"
+  },
+  "scripts": {
+    "build": "typesafe-i18n && tsup",
+    "dev": "tsx src/index.ts",
+    "i18n:generate": "typesafe-i18n",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohdAljahdali/deployCLI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MohdAljahdali/deployCLI/issues"
+  },
+  "homepage": "https://github.com/MohdAljahdali/deployCLI#readme",
+  "dependencies": {
+    "@inquirer/prompts": "^8.3.0",
+    "boxen": "^8.0.1",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "execa": "^9.6.1",
+    "fs-extra": "^11.3.3",
+    "js-yaml": "^4.1.1",
+    "ora": "^9.3.0",
+    "semver": "^7.7.4",
+    "typesafe-i18n": "^5.27.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.19.11",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8"
+  }
+}
