@@ -14,11 +14,11 @@
 
 ### Project Management
 
-- [ ] **PROJ-01**: User can add a new Flutter project by providing its path and a name
-- [ ] **PROJ-02**: User can list all saved projects and switch between them
+- [x] **PROJ-01**: User can add a new Flutter project by providing its path and a name
+- [x] **PROJ-02**: User can list all saved projects and switch between them
 - [x] **PROJ-03**: Each project has its own JSON config file stored at ~/.flutter-deploy/{projectName}.json
 - [x] **PROJ-04**: Per-project config stores: project path, store URLs, screenshot screens, last bump preference, last deployed commit SHA, iOS uploader preference, language preference
-- [ ] **PROJ-05**: User can configure App Store Connect and Google Play Console URLs per project
+- [x] **PROJ-05**: User can configure App Store Connect and Google Play Console URLs per project
 - [x] **PROJ-06**: API keys resolve from environment variables first, fall back to per-project config
 
 ### Version Management
@@ -123,11 +123,11 @@
 | FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
-| PROJ-01 | Phase 1 | Pending |
-| PROJ-02 | Phase 1 | Pending |
+| PROJ-01 | Phase 1 | Complete |
+| PROJ-02 | Phase 1 | Complete |
 | PROJ-03 | Phase 1 | Complete |
 | PROJ-04 | Phase 1 | Complete |
-| PROJ-05 | Phase 1 | Pending |
+| PROJ-05 | Phase 1 | Complete |
 | PROJ-06 | Phase 1 | Complete |
 | VER-01 | Phase 2 | Pending |
 | VER-02 | Phase 2 | Pending |

@@ -12,7 +12,7 @@ Building a Node.js TypeScript CLI that replaces an existing bash deployment scri
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - TypeScript scaffold, bilingual i18n, per-project config, and environment prerequisite checks
+- [x] **Phase 1: Foundation** - TypeScript scaffold, bilingual i18n, per-project config, and environment prerequisite checks
 - [ ] **Phase 2: Version Management** - Read/write pubspec.yaml, semver bump operations, build number validation, smart bump warnings
 - [ ] **Phase 3: iOS Build and Upload** - flutter build ipa, xcrun altool upload, Fastlane pilot alternative, .p8 key bootstrap
 - [ ] **Phase 4: Android Build and Upload** - flutter build appbundle, fastlane supply upload, versionCode cross-track validation
@@ -32,11 +32,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can switch the CLI language between Arabic and English at any time and all subsequent output appears in the new language
   4. User can add a new Flutter project by path and name, and the CLI saves a JSON config at ~/.flutter-deploy/{projectName}.json with all required fields
   5. User can list saved projects and switch the active project; API credentials resolve from environment variables when set, falling back to per-project config
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans executed
 Plans:
 - [x] 01-01-PLAN.md — TypeScript scaffold, build pipeline, typesafe-i18n setup, bilingual locale files, type definitions
-- [ ] 01-02-PLAN.md — Config management, pubspec reader, prerequisite checks, header box, status table, prompts
-- [ ] 01-03-PLAN.md — CLI entry point, startup pipeline, projects command, config command, first-run wizard
+- [x] 01-02-PLAN.md — Config management, pubspec reader, prerequisite checks, header box, status table, prompts
+- [x] 01-03-PLAN.md — CLI entry point, startup pipeline, projects command, config command, first-run wizard
 
 ### Phase 2: Version Management
 **Goal**: Users can view and bump Flutter app versions with correct semver semantics and build number safety guarantees
@@ -115,7 +115,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Complete | 2026-02-24 |
 | 2. Version Management | 0/TBD | Not started | - |
 | 3. iOS Build and Upload | 0/TBD | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
