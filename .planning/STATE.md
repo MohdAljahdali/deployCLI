@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 
 ## Current Position
 
-Phase: 5 of 7 (TUI and Deployment Flows) — IN PROGRESS
-Plan: 3 of 4 in current phase (3 complete)
-Status: Phase 5 Plan 3 complete — TUI main menu, runVersionFlow extraction, bump shortcuts, all 12 commands wired
-Last activity: 2026-02-24 — Phase 5 Plan 3 complete (menu.ts, version.ts refactor, index.ts wiring)
+Phase: 6 of 7 (Changelog) — IN PROGRESS
+Plan: 1 of 2 in current phase (1 complete)
+Status: Phase 6 Plan 1 complete — changelog core utility, clipboardy, i18n namespace, conventional commit parsing
+Last activity: 2026-02-24 — Phase 6 Plan 1 complete (changelog.ts, en/ar i18n, clipboardy)
 
-Progress: [█████████░] 75%
+Progress: [█████████░] 80%
 
 ## Performance Metrics
 
@@ -32,14 +32,15 @@ Progress: [█████████░] 75%
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
+| 06-changelog | 1/2 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (3m), 04-03 (2m), 05-01 (5m), 05-02 (5m), 05-03 (4m)
+- Last 5 plans: 04-03 (2m), 05-01 (5m), 05-02 (5m), 05-03 (4m), 06-01 (6m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 12**
-**Average duration: 3.8 min**
-**Total execution time: ~0.75 hours**
+**Total plans completed: 13**
+**Average duration: 4.0 min**
+**Total execution time: ~0.87 hours**
 
 *Updated after each plan completion*
 
@@ -106,6 +107,11 @@ Recent decisions affecting current work:
 - [Phase 05-tui-and-deployment-flows]: runVersionFlow extracted from makeVersionCommand — single implementation reused by both version command and TUI menu
 - [Phase 05-tui-and-deployment-flows]: bump command calls runVersionFlow directly — identical behavior to flutter-deploy version, not a redirect
 - [Phase 05-tui-and-deployment-flows]: menu.ts try/catch around handleMenuChoice — errors print and menu re-displays, never crashes out of TUI
+- [06-01]: changelog.ts is a pure utility module — no i18n or theme imports; consumer (command/orchestrator) handles user-facing strings
+- [06-01]: Breaking commits appear in both sections.breaking AND their normal bucket (plan spec requirement)
+- [06-01]: clipboardy failure is non-fatal: caught in try/catch, clipboardCopied returns false without throwing
+- [06-01]: Stale SHA triggers recursive call with sinceSha=undefined — identical graceful degradation pattern to analyzeCommits in git.ts
+- [06-01]: ci/build/test commit types return null from getBucket() and are dropped entirely from all sections
 
 ### Pending Todos
 
@@ -120,5 +126,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 5 Plan 3 complete (05-03: menu.ts, version.ts runVersionFlow extraction, index.ts full command wiring)
-Resume file: .planning/phases/05-tui-and-deployment-flows/ (Plan 04 if it exists, or Phase 6)
+Stopped at: Phase 6 Plan 1 complete (06-01: changelog.ts core utility, clipboardy, i18n changelog namespace)
+Resume file: .planning/phases/06-changelog/06-02-PLAN.md
