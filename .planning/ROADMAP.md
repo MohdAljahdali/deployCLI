@@ -109,7 +109,10 @@ Plans:
   1. After a successful deployment, the CLI writes the deployed commit SHA to per-project config; on the next deployment, the changelog includes only commits since that SHA (no duplicates from previous releases)
   2. Changelog entries are categorized: feat commits appear under "Added", fix commits under "Fixed", and refactor/perf/style/chore commits under "Changed"
   3. Running a deployment on a project with no previously stored SHA still generates a changelog (falls back to reasonable range) without crashing
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 06-01-PLAN.md — Core changelog utility: git commit parsing, conventional commit categorization, markdown rendering, file writing, clipboard copy
+- [ ] 06-02-PLAN.md — Standalone changelog command, deploy orchestrator integration, TUI menu entry, CLI registration
 
 ### Phase 7: Screenshots
 **Goal**: Users can capture screenshots from iOS Simulator and Android emulator for all configured screens, with language-routed output paths and interactive per-screen control
