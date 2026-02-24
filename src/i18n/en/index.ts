@@ -281,6 +281,72 @@ const en: BaseTranslation = {
     // Completion
     bellAlert: 'Done!',
   },
+  deploy: {
+    // Main menu
+    menuTitle: 'What would you like to do?',
+    groupDeploy: '── Deploy ──',
+    groupTools: '── Tools ──',
+    groupSettings: '── Settings ──',
+    betaDeploy: 'Beta Deploy   (TestFlight + GP Internal)',
+    releaseDeploy: 'Release Deploy  (App Store + GP Production)',
+    screenshotsMenu: 'Screenshots',
+    languageMenu: 'Language',
+    exitMenu: 'Exit',
+
+    // Confirmation screen
+    confirmAppName: 'App:',
+    confirmVersion: 'Version:',
+    confirmPlatforms: 'Platforms:',
+    confirmTrackIos: 'iOS:',
+    confirmTrackAndroid: 'Android:',
+    confirmLastDeploy: 'Last deploy:',
+    confirmNever: 'never',
+    releaseTitle: 'Release Deploy',
+    betaTitle: 'Beta Deploy',
+    releaseConfirmPrompt: 'Type "{appName:string}" to confirm:',
+    releaseConfirmError: 'Must type exactly: {appName:string}',
+    betaConfirmPrompt: 'Deploy beta to {platforms:string}?',
+
+    // Platform order
+    platformOrderPrompt: 'Which platform goes first?',
+    iosFirst: 'iOS first, then Android',
+    androidFirst: 'Android first, then iOS',
+
+    // Version bump before deploy
+    versionBumpPrompt: 'Bump version before deploy?',
+    versionBumpCurrent: 'Current version: {version:string}',
+    dryRunBumpSkip: '[DRY-RUN] Would bump {from:string} → {to:string}',
+
+    // Error recovery
+    platformFailed: '{platform:string} {step:string} failed. What next?',
+    continueToNext: 'Continue to {platform:string}',
+    retryFailed: 'Retry {platform:string}',
+    cancelAll: 'Cancel all',
+    uploadFailedRetry: 'Upload failed (build succeeded). What next?',
+    retryUploadOnly: 'Retry upload only',
+    rebuildAndRetry: 'Rebuild and retry',
+    cancel: 'Cancel',
+
+    // Deploy summary
+    summaryTitle: 'Deploy Summary',
+    summaryBuild: 'build',
+    summaryUpload: 'upload',
+    summaryTotal: 'Total:',
+
+    // Config save
+    deployComplete: 'Deploy complete — config saved.',
+    dryRunNote: '[DRY-RUN] No files modified.',
+    dryRunSaveSkip: '[DRY-RUN] Would save config (lastPublished, commitSha, deployDate).',
+    configSaveSuccess: 'Config saved: version {version:string}, commit {sha:string}',
+
+    // Store URLs (shown after successful deploy per DEP-03)
+    storeUrlsTitle: 'Store URLs:',
+    appStoreUrlLabel: 'App Store Connect:',
+    playConsoleUrlLabel: 'Google Play Console:',
+
+    // Screenshots stub
+    screenshotsComingSoon: 'Screenshots: coming soon.',
+  },
 };
 
 export default en;

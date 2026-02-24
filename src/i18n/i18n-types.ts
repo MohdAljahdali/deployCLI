@@ -917,6 +917,208 @@ type RootTranslation = {
 		 */
 		bellAlert: string
 	}
+	deploy: {
+		/**
+		 * W​h​a​t​ ​w​o​u​l​d​ ​y​o​u​ ​l​i​k​e​ ​t​o​ ​d​o​?
+		 */
+		menuTitle: string
+		/**
+		 * ─​─​ ​D​e​p​l​o​y​ ​─​─
+		 */
+		groupDeploy: string
+		/**
+		 * ─​─​ ​T​o​o​l​s​ ​─​─
+		 */
+		groupTools: string
+		/**
+		 * ─​─​ ​S​e​t​t​i​n​g​s​ ​─​─
+		 */
+		groupSettings: string
+		/**
+		 * B​e​t​a​ ​D​e​p​l​o​y​ ​ ​ ​(​T​e​s​t​F​l​i​g​h​t​ ​+​ ​G​P​ ​I​n​t​e​r​n​a​l​)
+		 */
+		betaDeploy: string
+		/**
+		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y​ ​ ​(​A​p​p​ ​S​t​o​r​e​ ​+​ ​G​P​ ​P​r​o​d​u​c​t​i​o​n​)
+		 */
+		releaseDeploy: string
+		/**
+		 * S​c​r​e​e​n​s​h​o​t​s
+		 */
+		screenshotsMenu: string
+		/**
+		 * L​a​n​g​u​a​g​e
+		 */
+		languageMenu: string
+		/**
+		 * E​x​i​t
+		 */
+		exitMenu: string
+		/**
+		 * A​p​p​:
+		 */
+		confirmAppName: string
+		/**
+		 * V​e​r​s​i​o​n​:
+		 */
+		confirmVersion: string
+		/**
+		 * P​l​a​t​f​o​r​m​s​:
+		 */
+		confirmPlatforms: string
+		/**
+		 * i​O​S​:
+		 */
+		confirmTrackIos: string
+		/**
+		 * A​n​d​r​o​i​d​:
+		 */
+		confirmTrackAndroid: string
+		/**
+		 * L​a​s​t​ ​d​e​p​l​o​y​:
+		 */
+		confirmLastDeploy: string
+		/**
+		 * n​e​v​e​r
+		 */
+		confirmNever: string
+		/**
+		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y
+		 */
+		releaseTitle: string
+		/**
+		 * B​e​t​a​ ​D​e​p​l​o​y
+		 */
+		betaTitle: string
+		/**
+		 * T​y​p​e​ ​"​{​a​p​p​N​a​m​e​}​"​ ​t​o​ ​c​o​n​f​i​r​m​:
+		 * @param {string} appName
+		 */
+		releaseConfirmPrompt: RequiredParams<'appName'>
+		/**
+		 * M​u​s​t​ ​t​y​p​e​ ​e​x​a​c​t​l​y​:​ ​{​a​p​p​N​a​m​e​}
+		 * @param {string} appName
+		 */
+		releaseConfirmError: RequiredParams<'appName'>
+		/**
+		 * D​e​p​l​o​y​ ​b​e​t​a​ ​t​o​ ​{​p​l​a​t​f​o​r​m​s​}​?
+		 * @param {string} platforms
+		 */
+		betaConfirmPrompt: RequiredParams<'platforms'>
+		/**
+		 * W​h​i​c​h​ ​p​l​a​t​f​o​r​m​ ​g​o​e​s​ ​f​i​r​s​t​?
+		 */
+		platformOrderPrompt: string
+		/**
+		 * i​O​S​ ​f​i​r​s​t​,​ ​t​h​e​n​ ​A​n​d​r​o​i​d
+		 */
+		iosFirst: string
+		/**
+		 * A​n​d​r​o​i​d​ ​f​i​r​s​t​,​ ​t​h​e​n​ ​i​O​S
+		 */
+		androidFirst: string
+		/**
+		 * B​u​m​p​ ​v​e​r​s​i​o​n​ ​b​e​f​o​r​e​ ​d​e​p​l​o​y​?
+		 */
+		versionBumpPrompt: string
+		/**
+		 * C​u​r​r​e​n​t​ ​v​e​r​s​i​o​n​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		versionBumpCurrent: RequiredParams<'version'>
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​W​o​u​l​d​ ​b​u​m​p​ ​{​f​r​o​m​}​ ​→​ ​{​t​o​}
+		 * @param {string} from
+		 * @param {string} to
+		 */
+		dryRunBumpSkip: RequiredParams<'from' | 'to'>
+		/**
+		 * {​p​l​a​t​f​o​r​m​}​ ​{​s​t​e​p​}​ ​f​a​i​l​e​d​.​ ​W​h​a​t​ ​n​e​x​t​?
+		 * @param {string} platform
+		 * @param {string} step
+		 */
+		platformFailed: RequiredParams<'platform' | 'step'>
+		/**
+		 * C​o​n​t​i​n​u​e​ ​t​o​ ​{​p​l​a​t​f​o​r​m​}
+		 * @param {string} platform
+		 */
+		continueToNext: RequiredParams<'platform'>
+		/**
+		 * R​e​t​r​y​ ​{​p​l​a​t​f​o​r​m​}
+		 * @param {string} platform
+		 */
+		retryFailed: RequiredParams<'platform'>
+		/**
+		 * C​a​n​c​e​l​ ​a​l​l
+		 */
+		cancelAll: string
+		/**
+		 * U​p​l​o​a​d​ ​f​a​i​l​e​d​ ​(​b​u​i​l​d​ ​s​u​c​c​e​e​d​e​d​)​.​ ​W​h​a​t​ ​n​e​x​t​?
+		 */
+		uploadFailedRetry: string
+		/**
+		 * R​e​t​r​y​ ​u​p​l​o​a​d​ ​o​n​l​y
+		 */
+		retryUploadOnly: string
+		/**
+		 * R​e​b​u​i​l​d​ ​a​n​d​ ​r​e​t​r​y
+		 */
+		rebuildAndRetry: string
+		/**
+		 * C​a​n​c​e​l
+		 */
+		cancel: string
+		/**
+		 * D​e​p​l​o​y​ ​S​u​m​m​a​r​y
+		 */
+		summaryTitle: string
+		/**
+		 * b​u​i​l​d
+		 */
+		summaryBuild: string
+		/**
+		 * u​p​l​o​a​d
+		 */
+		summaryUpload: string
+		/**
+		 * T​o​t​a​l​:
+		 */
+		summaryTotal: string
+		/**
+		 * D​e​p​l​o​y​ ​c​o​m​p​l​e​t​e​ ​—​ ​c​o​n​f​i​g​ ​s​a​v​e​d​.
+		 */
+		deployComplete: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​N​o​ ​f​i​l​e​s​ ​m​o​d​i​f​i​e​d​.
+		 */
+		dryRunNote: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​W​o​u​l​d​ ​s​a​v​e​ ​c​o​n​f​i​g​ ​(​l​a​s​t​P​u​b​l​i​s​h​e​d​,​ ​c​o​m​m​i​t​S​h​a​,​ ​d​e​p​l​o​y​D​a​t​e​)​.
+		 */
+		dryRunSaveSkip: string
+		/**
+		 * C​o​n​f​i​g​ ​s​a​v​e​d​:​ ​v​e​r​s​i​o​n​ ​{​v​e​r​s​i​o​n​}​,​ ​c​o​m​m​i​t​ ​{​s​h​a​}
+		 * @param {string} sha
+		 * @param {string} version
+		 */
+		configSaveSuccess: RequiredParams<'sha' | 'version'>
+		/**
+		 * S​t​o​r​e​ ​U​R​L​s​:
+		 */
+		storeUrlsTitle: string
+		/**
+		 * A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​:
+		 */
+		appStoreUrlLabel: string
+		/**
+		 * G​o​o​g​l​e​ ​P​l​a​y​ ​C​o​n​s​o​l​e​:
+		 */
+		playConsoleUrlLabel: string
+		/**
+		 * S​c​r​e​e​n​s​h​o​t​s​:​ ​c​o​m​i​n​g​ ​s​o​o​n​.
+		 */
+		screenshotsComingSoon: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -1759,6 +1961,196 @@ export type TranslationFunctions = {
 		 * Done!
 		 */
 		bellAlert: () => LocalizedString
+	}
+	deploy: {
+		/**
+		 * What would you like to do?
+		 */
+		menuTitle: () => LocalizedString
+		/**
+		 * ── Deploy ──
+		 */
+		groupDeploy: () => LocalizedString
+		/**
+		 * ── Tools ──
+		 */
+		groupTools: () => LocalizedString
+		/**
+		 * ── Settings ──
+		 */
+		groupSettings: () => LocalizedString
+		/**
+		 * Beta Deploy   (TestFlight + GP Internal)
+		 */
+		betaDeploy: () => LocalizedString
+		/**
+		 * Release Deploy  (App Store + GP Production)
+		 */
+		releaseDeploy: () => LocalizedString
+		/**
+		 * Screenshots
+		 */
+		screenshotsMenu: () => LocalizedString
+		/**
+		 * Language
+		 */
+		languageMenu: () => LocalizedString
+		/**
+		 * Exit
+		 */
+		exitMenu: () => LocalizedString
+		/**
+		 * App:
+		 */
+		confirmAppName: () => LocalizedString
+		/**
+		 * Version:
+		 */
+		confirmVersion: () => LocalizedString
+		/**
+		 * Platforms:
+		 */
+		confirmPlatforms: () => LocalizedString
+		/**
+		 * iOS:
+		 */
+		confirmTrackIos: () => LocalizedString
+		/**
+		 * Android:
+		 */
+		confirmTrackAndroid: () => LocalizedString
+		/**
+		 * Last deploy:
+		 */
+		confirmLastDeploy: () => LocalizedString
+		/**
+		 * never
+		 */
+		confirmNever: () => LocalizedString
+		/**
+		 * Release Deploy
+		 */
+		releaseTitle: () => LocalizedString
+		/**
+		 * Beta Deploy
+		 */
+		betaTitle: () => LocalizedString
+		/**
+		 * Type "{appName}" to confirm:
+		 */
+		releaseConfirmPrompt: (arg: { appName: string }) => LocalizedString
+		/**
+		 * Must type exactly: {appName}
+		 */
+		releaseConfirmError: (arg: { appName: string }) => LocalizedString
+		/**
+		 * Deploy beta to {platforms}?
+		 */
+		betaConfirmPrompt: (arg: { platforms: string }) => LocalizedString
+		/**
+		 * Which platform goes first?
+		 */
+		platformOrderPrompt: () => LocalizedString
+		/**
+		 * iOS first, then Android
+		 */
+		iosFirst: () => LocalizedString
+		/**
+		 * Android first, then iOS
+		 */
+		androidFirst: () => LocalizedString
+		/**
+		 * Bump version before deploy?
+		 */
+		versionBumpPrompt: () => LocalizedString
+		/**
+		 * Current version: {version}
+		 */
+		versionBumpCurrent: (arg: { version: string }) => LocalizedString
+		/**
+		 * [DRY-RUN] Would bump {from} → {to}
+		 */
+		dryRunBumpSkip: (arg: { from: string, to: string }) => LocalizedString
+		/**
+		 * {platform} {step} failed. What next?
+		 */
+		platformFailed: (arg: { platform: string, step: string }) => LocalizedString
+		/**
+		 * Continue to {platform}
+		 */
+		continueToNext: (arg: { platform: string }) => LocalizedString
+		/**
+		 * Retry {platform}
+		 */
+		retryFailed: (arg: { platform: string }) => LocalizedString
+		/**
+		 * Cancel all
+		 */
+		cancelAll: () => LocalizedString
+		/**
+		 * Upload failed (build succeeded). What next?
+		 */
+		uploadFailedRetry: () => LocalizedString
+		/**
+		 * Retry upload only
+		 */
+		retryUploadOnly: () => LocalizedString
+		/**
+		 * Rebuild and retry
+		 */
+		rebuildAndRetry: () => LocalizedString
+		/**
+		 * Cancel
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * Deploy Summary
+		 */
+		summaryTitle: () => LocalizedString
+		/**
+		 * build
+		 */
+		summaryBuild: () => LocalizedString
+		/**
+		 * upload
+		 */
+		summaryUpload: () => LocalizedString
+		/**
+		 * Total:
+		 */
+		summaryTotal: () => LocalizedString
+		/**
+		 * Deploy complete — config saved.
+		 */
+		deployComplete: () => LocalizedString
+		/**
+		 * [DRY-RUN] No files modified.
+		 */
+		dryRunNote: () => LocalizedString
+		/**
+		 * [DRY-RUN] Would save config (lastPublished, commitSha, deployDate).
+		 */
+		dryRunSaveSkip: () => LocalizedString
+		/**
+		 * Config saved: version {version}, commit {sha}
+		 */
+		configSaveSuccess: (arg: { sha: string, version: string }) => LocalizedString
+		/**
+		 * Store URLs:
+		 */
+		storeUrlsTitle: () => LocalizedString
+		/**
+		 * App Store Connect:
+		 */
+		appStoreUrlLabel: () => LocalizedString
+		/**
+		 * Google Play Console:
+		 */
+		playConsoleUrlLabel: () => LocalizedString
+		/**
+		 * Screenshots: coming soon.
+		 */
+		screenshotsComingSoon: () => LocalizedString
 	}
 }
 

@@ -281,6 +281,72 @@ const ar: Translation = {
     // Completion
     bellAlert: '!تم',
   },
+  deploy: {
+    // Main menu
+    menuTitle: 'ماذا تريد أن تفعل؟',
+    groupDeploy: '── نشر ──',
+    groupTools: '── أدوات ──',
+    groupSettings: '── إعدادات ──',
+    betaDeploy: 'نشر تجريبي   (TestFlight + GP Internal)',
+    releaseDeploy: 'نشر رسمي  (App Store + GP Production)',
+    screenshotsMenu: 'لقطات الشاشة',
+    languageMenu: 'اللغة',
+    exitMenu: 'خروج',
+
+    // Confirmation screen
+    confirmAppName: ':التطبيق',
+    confirmVersion: ':الإصدار',
+    confirmPlatforms: ':المنصات',
+    confirmTrackIos: ':iOS',
+    confirmTrackAndroid: ':Android',
+    confirmLastDeploy: ':آخر نشر',
+    confirmNever: 'لم يُنشر',
+    releaseTitle: 'نشر رسمي',
+    betaTitle: 'نشر تجريبي',
+    releaseConfirmPrompt: '"{appName}" اكتب للتأكيد:',
+    releaseConfirmError: '{appName} :يجب الكتابة بالضبط',
+    betaConfirmPrompt: '{platforms} هل تريد نشر النسخة التجريبية على',
+
+    // Platform order
+    platformOrderPrompt: 'أي منصة تبدأ أولاً؟',
+    iosFirst: 'iOS أولاً، ثم Android',
+    androidFirst: 'Android أولاً، ثم iOS',
+
+    // Version bump before deploy
+    versionBumpPrompt: 'تحديث الإصدار قبل النشر؟',
+    versionBumpCurrent: '{version} :الإصدار الحالي',
+    dryRunBumpSkip: '{to} ← {from} [DRY-RUN] سيتم تحديث الإصدار من',
+
+    // Error recovery
+    platformFailed: '{platform} {step} فشل. ماذا تريد؟',
+    continueToNext: '{platform} متابعة إلى',
+    retryFailed: '{platform} إعادة المحاولة',
+    cancelAll: 'إلغاء الكل',
+    uploadFailedRetry: 'فشل الرفع (البناء نجح). ماذا تريد؟',
+    retryUploadOnly: 'إعادة محاولة الرفع فقط',
+    rebuildAndRetry: 'إعادة البناء والمحاولة',
+    cancel: 'إلغاء',
+
+    // Deploy summary
+    summaryTitle: 'ملخص النشر',
+    summaryBuild: 'بناء',
+    summaryUpload: 'رفع',
+    summaryTotal: ':المجموع',
+
+    // Config save
+    deployComplete: '.اكتمل النشر — تم حفظ الإعدادات',
+    dryRunNote: '.[DRY-RUN] لم يتم تعديل أي ملفات',
+    dryRunSaveSkip: '.(lastPublished, commitSha, deployDate) [DRY-RUN] سيتم حفظ الإعدادات',
+    configSaveSuccess: '{sha} ، الالتزام {version} :تم حفظ الإعدادات: الإصدار',
+
+    // Store URLs (shown after successful deploy per DEP-03)
+    storeUrlsTitle: ':روابط المتاجر',
+    appStoreUrlLabel: ':App Store Connect',
+    playConsoleUrlLabel: ':Google Play Console',
+
+    // Screenshots stub
+    screenshotsComingSoon: '.لقطات الشاشة: قريباً',
+  },
 };
 
 export default ar;
