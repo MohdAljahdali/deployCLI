@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 3 - iOS Build and Upload (in progress)
+**Current focus:** Phase 4 - Android Build and Upload (next)
 
 ## Current Position
 
-Phase: 3 of 7 (iOS Build and Upload)
-Plan: 2 of 3 in current phase (2 complete)
-Status: Phase 3 in progress
-Last activity: 2026-02-24 — Phase 3 Plan 2 complete (ios-build.ts + ios-upload.ts: IPA build runner with multi-stage spinner + altool/Fastlane upload utilities)
+Phase: 3 of 7 (iOS Build and Upload) — COMPLETE
+Plan: 3 of 3 in current phase (3 complete)
+Status: Phase 3 complete, ready for Phase 4
+Last activity: 2026-02-24 — Phase 3 Plan 3 complete (ios.ts command handler: full build-to-TestFlight CLI flow with auth selection, confirmation gates, retry/cancel, dry-run mode)
 
-Progress: [████░░░░░░] 39%
+Progress: [████░░░░░░] 43%
 
 ## Performance Metrics
 
@@ -29,11 +29,15 @@ Progress: [████░░░░░░] 39%
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 | 13 min | 4 min |
 | 02-version-management | 2/2 | 13 min | 6.5 min |
-| 03-ios-build-and-upload | 2/3 | 6 min | 3 min |
+| 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (3m), 02-01 (10m), 02-02 (3m), 03-01 (3m), 03-02 (3m)
-- Trend: stable
+- Last 5 plans: 02-01 (10m), 02-02 (3m), 03-01 (3m), 03-02 (3m), 03-03 (2m)
+- Trend: stable (accelerating slightly)
+
+**Total plans completed: 6**
+**Average duration: 3.5 min**
+**Total execution time: ~0.35 hours**
 
 *Updated after each plan completion*
 
@@ -74,6 +78,9 @@ Recent decisions affecting current work:
 - [03-02]: formatElapsed duplicated in ios-upload.ts (not imported from ios-build.ts) to avoid circular dependencies between utility modules
 - [03-02]: ExecaError.stdout/stderr cast via 'as unknown' — execa generic types resolve to 'never' under strict TypeScript without explicit options; safe with typeof string guard
 - [03-02]: saveFailureLog exported from ios-upload.ts; ios-build.ts has own private copy — keeps modules independently usable
+- [Phase 03-ios-build-and-upload]: i18n-types.ts auto-generated file committed with ios.ts — was regenerated from Plan 01 ios namespace but not yet committed
+- [Phase 03-ios-build-and-upload]: Fastlane upload requires API key auth only — app-password + Fastlane combination exits with error, altool supports both auth methods
+- [Phase 03-ios-build-and-upload]: Dry-run mock BuildResult uses placeholder path and dash strings for size/time to allow upload dry-run display without real build
 
 ### Pending Todos
 
@@ -88,5 +95,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-02-PLAN.md
-Resume file: .planning/phases/03-ios-build-and-upload/03-03-PLAN.md
+Stopped at: Completed 03-03-PLAN.md
+Resume file: .planning/phases/04-android-build-and-upload/04-01-PLAN.md
