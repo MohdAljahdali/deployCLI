@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 3 of 7 (iOS Build and Upload)
-Plan: 1 of 3 in current phase (1 complete)
+Plan: 2 of 3 in current phase (2 complete)
 Status: Phase 3 in progress
-Last activity: 2026-02-24 — Phase 3 Plan 1 complete (iOS foundation: config, credentials, i18n)
+Last activity: 2026-02-24 — Phase 3 Plan 2 complete (ios-build.ts + ios-upload.ts: IPA build runner with multi-stage spinner + altool/Fastlane upload utilities)
 
-Progress: [████░░░░░░] 36%
+Progress: [████░░░░░░] 39%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4 min
-- Total execution time: 0.2 hours
+- Total plans completed: 5
+- Average duration: 3.8 min
+- Total execution time: 0.3 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [████░░░░░░] 36%
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 | 13 min | 4 min |
 | 02-version-management | 2/2 | 13 min | 6.5 min |
-| 03-ios-build-and-upload | 1/3 | 3 min | 3 min |
+| 03-ios-build-and-upload | 2/3 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (4m), 01-03 (3m), 02-01 (10m), 02-02 (3m), 03-01 (3m)
+- Last 5 plans: 01-03 (3m), 02-01 (10m), 02-02 (3m), 03-01 (3m), 03-02 (3m)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -71,6 +71,9 @@ Recent decisions affecting current work:
 - [03-01]: APPLE_ID_EMAIL env var drives appleIdEmail resolution (not APPLE_ID to avoid ambiguity with numeric appleId)
 - [03-01]: xcrun altool JSON output parsed defensively — non-JSON stdout treated as success (some Xcode versions omit JSON on clean runs)
 - [03-01]: Base64 .p8 key decoded to projectPath/.flutter-deploy/ (not global homedir) to keep temp keys project-scoped with mode 0o600
+- [03-02]: formatElapsed duplicated in ios-upload.ts (not imported from ios-build.ts) to avoid circular dependencies between utility modules
+- [03-02]: ExecaError.stdout/stderr cast via 'as unknown' — execa generic types resolve to 'never' under strict TypeScript without explicit options; safe with typeof string guard
+- [03-02]: saveFailureLog exported from ios-upload.ts; ios-build.ts has own private copy — keeps modules independently usable
 
 ### Pending Todos
 
@@ -85,5 +88,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-01-PLAN.md
-Resume file: .planning/phases/03-ios-build-and-upload/03-02-PLAN.md
+Stopped at: Completed 03-02-PLAN.md
+Resume file: .planning/phases/03-ios-build-and-upload/03-03-PLAN.md
