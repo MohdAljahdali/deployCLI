@@ -19,6 +19,16 @@ export interface ProjectConfig {
   appStoreKeyId?: string;
   appStoreIssuerId?: string;
   googlePlayKeyPath?: string;
+  /** Numeric App Store Connect app ID (required for --upload-package) */
+  appleId?: string;
+  /** iOS bundle identifier (e.g., com.example.app) */
+  bundleId?: string;
+  /** Explicit file path to .p8 key (user-provided) */
+  appStoreKeyPath?: string;
+  /** App-Specific Password for alternative auth via xcrun altool */
+  appleAppSpecificPassword?: string;
+  /** Apple ID email address (used with App-Specific Password auth) */
+  appleIdEmail?: string;
 }
 
 export interface GlobalConfig {

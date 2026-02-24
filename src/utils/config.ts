@@ -33,6 +33,9 @@ export async function loadProjectConfig(name: string): Promise<ProjectConfig> {
     appStoreKeyId: process.env['APP_STORE_KEY_ID'] ?? stored.appStoreKeyId,
     appStoreIssuerId: process.env['APP_STORE_ISSUER_ID'] ?? stored.appStoreIssuerId,
     googlePlayKeyPath: process.env['GOOGLE_PLAY_KEY_PATH'] ?? stored.googlePlayKeyPath,
+    appleId: process.env['APPLE_ID_NUMBER'] ?? stored.appleId,
+    bundleId: process.env['BUNDLE_ID'] ?? stored.bundleId,
+    appleAppSpecificPassword: process.env['APPLE_APP_SPECIFIC_PASSWORD'] ?? stored.appleAppSpecificPassword,
   };
 }
 
