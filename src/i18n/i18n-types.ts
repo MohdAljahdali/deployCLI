@@ -917,6 +917,55 @@ type RootTranslation = {
 		 */
 		bellAlert: string
 	}
+	changelog: {
+		/**
+		 * C​h​a​n​g​e​l​o​g
+		 */
+		title: string
+		/**
+		 * G​e​n​e​r​a​t​i​n​g​ ​c​h​a​n​g​e​l​o​g​.​.​.
+		 */
+		generating: string
+		/**
+		 * C​h​a​n​g​e​l​o​g​:​ ​{​s​u​m​m​a​r​y​}
+		 * @param {string} summary
+		 */
+		generated: RequiredParams<'summary'>
+		/**
+		 * C​h​a​n​g​e​l​o​g​ ​c​o​p​i​e​d​ ​t​o​ ​c​l​i​p​b​o​a​r​d​.
+		 */
+		copiedToClipboard: string
+		/**
+		 * C​o​u​l​d​ ​n​o​t​ ​c​o​p​y​ ​t​o​ ​c​l​i​p​b​o​a​r​d​.
+		 */
+		clipboardFailed: string
+		/**
+		 * N​o​ ​c​o​m​m​i​t​s​ ​f​o​u​n​d​ ​s​i​n​c​e​ ​l​a​s​t​ ​d​e​p​l​o​y​.
+		 */
+		noCommits: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​C​h​a​n​g​e​l​o​g​ ​p​r​e​v​i​e​w​:
+		 */
+		dryRunPreview: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​W​o​u​l​d​ ​g​e​n​e​r​a​t​e​ ​c​h​a​n​g​e​l​o​g​ ​(​n​o​ ​f​i​l​e​ ​w​r​i​t​t​e​n​,​ ​n​o​ ​c​l​i​p​b​o​a​r​d​ ​c​o​p​y​)​.
+		 */
+		dryRunSkip: string
+		/**
+		 * W​r​i​t​t​e​n​ ​t​o​:​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		fileWritten: RequiredParams<'path'>
+		/**
+		 * N​o​ ​p​r​e​v​i​o​u​s​ ​d​e​p​l​o​y​ ​f​o​u​n​d​ ​—​ ​i​n​c​l​u​d​i​n​g​ ​a​l​l​ ​c​o​m​m​i​t​s​.
+		 */
+		noPreviousDeploy: string
+		/**
+		 * C​h​a​n​g​e​l​o​g​ ​g​e​n​e​r​a​t​i​o​n​ ​f​a​i​l​e​d​:​ ​{​e​r​r​o​r​}
+		 * @param {string} error
+		 */
+		changelogError: RequiredParams<'error'>
+	}
 	deploy: {
 		/**
 		 * W​h​a​t​ ​w​o​u​l​d​ ​y​o​u​ ​l​i​k​e​ ​t​o​ ​d​o​?
@@ -1961,6 +2010,52 @@ export type TranslationFunctions = {
 		 * Done!
 		 */
 		bellAlert: () => LocalizedString
+	}
+	changelog: {
+		/**
+		 * Changelog
+		 */
+		title: () => LocalizedString
+		/**
+		 * Generating changelog...
+		 */
+		generating: () => LocalizedString
+		/**
+		 * Changelog: {summary}
+		 */
+		generated: (arg: { summary: string }) => LocalizedString
+		/**
+		 * Changelog copied to clipboard.
+		 */
+		copiedToClipboard: () => LocalizedString
+		/**
+		 * Could not copy to clipboard.
+		 */
+		clipboardFailed: () => LocalizedString
+		/**
+		 * No commits found since last deploy.
+		 */
+		noCommits: () => LocalizedString
+		/**
+		 * [DRY-RUN] Changelog preview:
+		 */
+		dryRunPreview: () => LocalizedString
+		/**
+		 * [DRY-RUN] Would generate changelog (no file written, no clipboard copy).
+		 */
+		dryRunSkip: () => LocalizedString
+		/**
+		 * Written to: {path}
+		 */
+		fileWritten: (arg: { path: string }) => LocalizedString
+		/**
+		 * No previous deploy found — including all commits.
+		 */
+		noPreviousDeploy: () => LocalizedString
+		/**
+		 * Changelog generation failed: {error}
+		 */
+		changelogError: (arg: { error: string }) => LocalizedString
 	}
 	deploy: {
 		/**

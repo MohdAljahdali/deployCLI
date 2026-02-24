@@ -281,6 +281,19 @@ const en: BaseTranslation = {
     // Completion
     bellAlert: 'Done!',
   },
+  changelog: {
+    title: 'Changelog',
+    generating: 'Generating changelog...',
+    generated: 'Changelog: {summary:string}',
+    copiedToClipboard: 'Changelog copied to clipboard.',
+    clipboardFailed: 'Could not copy to clipboard.',
+    noCommits: 'No commits found since last deploy.',
+    dryRunPreview: '[DRY-RUN] Changelog preview:',
+    dryRunSkip: '[DRY-RUN] Would generate changelog (no file written, no clipboard copy).',
+    fileWritten: 'Written to: {path:string}',
+    noPreviousDeploy: 'No previous deploy found — including all commits.',
+    changelogError: 'Changelog generation failed: {error:string}',
+  },
   deploy: {
     // Main menu
     menuTitle: 'What would you like to do?',

@@ -281,6 +281,19 @@ const ar: Translation = {
     // Completion
     bellAlert: '!تم',
   },
+  changelog: {
+    title: 'سجل التغييرات',
+    generating: 'جارٍ إنشاء سجل التغييرات...',
+    generated: 'سجل التغييرات: {summary}',
+    copiedToClipboard: 'تم نسخ سجل التغييرات إلى الحافظة.',
+    clipboardFailed: 'تعذّر النسخ إلى الحافظة.',
+    noCommits: 'لا توجد عمليات إيداع منذ آخر نشر.',
+    dryRunPreview: '[DRY-RUN] معاينة سجل التغييرات:',
+    dryRunSkip: '[DRY-RUN] سيتم إنشاء سجل التغييرات (لم يُكتب ملف، لم يُنسخ إلى الحافظة).',
+    fileWritten: 'كُتب إلى: {path}',
+    noPreviousDeploy: 'لا يوجد نشر سابق — يتم تضمين جميع عمليات الإيداع.',
+    changelogError: 'فشل إنشاء سجل التغييرات: {error}',
+  },
   deploy: {
     // Main menu
     menuTitle: 'ماذا تريد أن تفعل؟',
