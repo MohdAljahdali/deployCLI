@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 5 - TUI and Deployment Flows (in progress)
+**Current focus:** Phase 6 - Changelog (complete)
 
 ## Current Position
 
-Phase: 6 of 7 (Changelog) — IN PROGRESS
-Plan: 1 of 2 in current phase (1 complete)
-Status: Phase 6 Plan 1 complete — changelog core utility, clipboardy, i18n namespace, conventional commit parsing
-Last activity: 2026-02-24 — Phase 6 Plan 1 complete (changelog.ts, en/ar i18n, clipboardy)
+Phase: 6 of 7 (Changelog) — COMPLETE
+Plan: 2 of 2 in current phase (2 complete)
+Status: Phase 6 complete — changelog command, TUI menu entry, deploy orchestrator integration
+Last activity: 2026-02-24 — Phase 6 Plan 2 complete (changelog.ts command, menu.ts, index.ts, orchestrator Step 6)
 
-Progress: [█████████░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 3.8 min
-- Total execution time: 0.4 hours
+- Total plans completed: 7
+- Average duration: 3.9 min
+- Total execution time: 0.45 hours
 
 **By Phase:**
 
@@ -32,15 +32,15 @@ Progress: [█████████░] 80%
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
-| 06-changelog | 1/2 | 6 min | 6 min |
+| 06-changelog | 2/2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (2m), 05-01 (5m), 05-02 (5m), 05-03 (4m), 06-01 (6m)
+- Last 5 plans: 05-01 (5m), 05-02 (5m), 05-03 (4m), 06-01 (6m), 06-02 (3m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 13**
-**Average duration: 4.0 min**
-**Total execution time: ~0.87 hours**
+**Total plans completed: 14**
+**Average duration: 3.9 min**
+**Total execution time: ~0.90 hours**
 
 *Updated after each plan completion*
 
@@ -112,6 +112,10 @@ Recent decisions affecting current work:
 - [06-01]: clipboardy failure is non-fatal: caught in try/catch, clipboardCopied returns false without throwing
 - [06-01]: Stale SHA triggers recursive call with sinceSha=undefined — identical graceful degradation pattern to analyzeCommits in git.ts
 - [06-01]: ci/build/test commit types return null from getBucket() and are dropped entirely from all sections
+- [06-02]: previousDeployedSha captured before Step 5 mutation — changelog covers commits from PREVIOUS deploy SHA to current HEAD, not HEAD to HEAD
+- [06-02]: Changelog generation in orchestrator is wrapped in try/catch — failure is non-fatal after deploy succeeds
+- [06-02]: runChangelogFlow() always runs in non-dry-run mode — TUI users explicitly chose the action
+- [06-02]: changelogGenerated/changelogCopied added to deploy namespace for orchestrator use (not changelog namespace)
 
 ### Pending Todos
 
@@ -126,5 +130,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 6 Plan 1 complete (06-01: changelog.ts core utility, clipboardy, i18n changelog namespace)
-Resume file: .planning/phases/06-changelog/06-02-PLAN.md
+Stopped at: Phase 6 Plan 2 complete (06-02: changelog command, TUI menu entry, orchestrator Step 6)
+Resume file: .planning/phases/07-screenshots/07-01-PLAN.md

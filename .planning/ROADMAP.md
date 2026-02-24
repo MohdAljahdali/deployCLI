@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: iOS Build and Upload** - flutter build ipa, xcrun altool upload, Fastlane pilot alternative, .p8 key bootstrap (completed 2026-02-24)
 - [x] **Phase 4: Android Build and Upload** - flutter build appbundle, fastlane supply upload, versionCode cross-track validation (completed 2026-02-24)
 - [x] **Phase 5: TUI and Deployment Flows** - Interactive main menu, combined beta/release commands, dry-run mode, deployment confirmation (completed 2026-02-24)
-- [ ] **Phase 6: Changelog** - Git commit parsing, conventional commit categorization, SHA-anchored deduplication
+- [x] **Phase 6: Changelog** - Git commit parsing, conventional commit categorization, SHA-anchored deduplication (completed 2026-02-24)
 - [ ] **Phase 7: Screenshots** - iOS Simulator capture, Android emulator capture, device enumeration, language-routed output
 
 ## Phase Details
@@ -109,7 +109,7 @@ Plans:
   1. After a successful deployment, the CLI writes the deployed commit SHA to per-project config; on the next deployment, the changelog includes only commits since that SHA (no duplicates from previous releases)
   2. Changelog entries are categorized: feat commits appear under "Added", fix commits under "Fixed", and refactor/perf/style/chore commits under "Changed"
   3. Running a deployment on a project with no previously stored SHA still generates a changelog (falls back to reasonable range) without crashing
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 06-01-PLAN.md — Core changelog utility: git commit parsing, conventional commit categorization, markdown rendering, file writing, clipboard copy
 - [ ] 06-02-PLAN.md — Standalone changelog command, deploy orchestrator integration, TUI menu entry, CLI registration
@@ -138,5 +138,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. iOS Build and Upload | 2/3 | Complete    | 2026-02-24 |
 | 4. Android Build and Upload | 3/3 | Complete    | 2026-02-24 |
 | 5. TUI and Deployment Flows | 1/3 | Complete    | 2026-02-24 |
-| 6. Changelog | 0/TBD | Not started | - |
+| 6. Changelog | 2/2 | Complete   | 2026-02-24 |
 | 7. Screenshots | 0/TBD | Not started | - |

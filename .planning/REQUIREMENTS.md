@@ -65,7 +65,7 @@
 
 - [x] **LOG-01**: CLI generates changelog from git commits since last deployed commit SHA (no duplicates from previous releases)
 - [x] **LOG-02**: Commits categorized by conventional commit type: feat → Added, fix → Fixed, refactor/perf/style/chore → Changed
-- [ ] **LOG-03**: Last deployed commit SHA stored in per-project config and updated after successful deployment
+- [x] **LOG-03**: Last deployed commit SHA stored in per-project config and updated after successful deployment
 
 ### CLI Interface
 
@@ -165,7 +165,7 @@
 | CLI-06 | Phase 5 | Complete |
 | LOG-01 | Phase 6 | Complete |
 | LOG-02 | Phase 6 | Complete |
-| LOG-03 | Phase 6 | Pending |
+| LOG-03 | Phase 6 | Complete |
 | SHOT-01 | Phase 7 | Pending |
 | SHOT-02 | Phase 7 | Pending |
 | SHOT-03 | Phase 7 | Pending |
