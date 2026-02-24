@@ -4,6 +4,7 @@ import { getL, initLocale } from '../i18n/loader.js';
 import { theme } from './theme.js';
 import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
 import { runVersionFlow } from '../commands/version.js';
+import { runChangelogFlow } from '../commands/changelog.js';
 import {
   promptAddProject,
   promptSelectProject,
@@ -20,6 +21,7 @@ type MainMenuChoice =
   | 'beta'
   | 'release'
   | 'version'
+  | 'changelog'
   | 'screenshots'
   | 'projects'
   | 'language'
@@ -37,6 +39,7 @@ export async function showMainMenu(projectConfig: ProjectConfig): Promise<void> 
         { name: String(L.deploy.releaseDeploy()), value: 'release' as const },
         new Separator(String(L.deploy.groupTools())),
         { name: String(L.version.title()), value: 'version' as const },
+        { name: String(L.changelog.title()), value: 'changelog' as const },
         { name: String(L.deploy.screenshotsMenu()), value: 'screenshots' as const },
         new Separator(String(L.deploy.groupSettings())),
         { name: String(L.projects.title()), value: 'projects' as const },
@@ -85,6 +88,11 @@ async function handleMenuChoice(
 
       case 'version': {
         await runVersionFlow(projectConfig);
+        break;
+      }
+
+      case 'changelog': {
+        await runChangelogFlow(projectConfig);
         break;
       }
 

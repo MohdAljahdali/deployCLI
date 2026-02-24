@@ -4,6 +4,7 @@ import { startup, getStartupContext } from './startup.js';
 import { makeProjectsCommand } from './commands/projects.js';
 import { makeConfigCommand } from './commands/config.js';
 import { makeVersionCommand, runVersionFlow } from './commands/version.js';
+import { makeChangelogCommand } from './commands/changelog.js';
 import { makeIosCommand } from './commands/ios.js';
 import { makeAndroidCommand } from './commands/android.js';
 import { makeBetaCommand } from './commands/beta.js';
@@ -124,13 +125,15 @@ program.addCommand(makeBetaCommand());
 program.addCommand(makeReleaseCommand());
 // 8. screenshots
 program.addCommand(makeScreenshotsCommand());
-// 9. bump (interactive)
+// 9. changelog
+program.addCommand(makeChangelogCommand());
+// 10. bump (interactive)
 program.addCommand(makeBumpCommand('interactive'));
-// 10. bump-patch
+// 11. bump-patch
 program.addCommand(makeBumpCommand('patch'));
-// 11. bump-minor
+// 12. bump-minor
 program.addCommand(makeBumpCommand('minor'));
-// 12. bump-major
+// 13. bump-major
 program.addCommand(makeBumpCommand('major'));
 
 // ---------------------------------------------------------------------------
