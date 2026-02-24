@@ -86,6 +86,99 @@ const ar: Translation = {
     customPrompt: ':(X.Y.Z) أدخل الإصدار',
     never: 'لم يُنشر',
   },
+  ios: {
+    // Pre-build confirmation
+    confirmBuildTitle: 'بناء iOS',
+    confirmVersion: '{version} :الإصدار',
+    confirmPlatform: 'iOS (TestFlight) :المنصة',
+    confirmTarget: '{target} :الهدف',
+    confirmProceed: 'بدء البناء؟',
+
+    // Build stages
+    buildStarting: '...جارٍ بناء تطبيق iOS',
+    stageCompiling: 'تجميع',
+    stageSigning: 'توقيع',
+    stagePackaging: 'تغليف',
+
+    // Build success summary
+    buildSuccess: 'اكتمل البناء',
+    ipaPath: '{path} :IPA',
+    ipaSize: '{size} :الحجم',
+    buildTime: '{time} :الوقت',
+
+    // Build warnings
+    warningsTitle: ':تحذيرات',
+
+    // Upload method selection
+    uploadMethodTitle: ':اختر طريقة الرفع',
+    uploadMethodAltool: '(أداة Apple المدمجة) xcrun altool',
+    uploadMethodFastlane: 'Fastlane pilot',
+
+    // Pre-upload confirmation
+    confirmUpload: 'متابعة الرفع؟ (يُرسل إلى App Store Connect)',
+
+    // Upload stages
+    uploadStarting: '...جارٍ الرفع إلى TestFlight',
+    stageValidating: 'تحقق',
+    stageUploading: 'رفع',
+    stageConfirming: 'تأكيد',
+
+    // Upload success summary
+    uploadSuccess: 'اكتمل الرفع',
+    uploadVersion: '{version} :الإصدار',
+    uploadPlatform: 'iOS :المنصة',
+    uploadBuildTime: '{time} :وقت البناء',
+    uploadUploadTime: '{time} :وقت الرفع',
+    uploadIpaSize: '{size} :حجم IPA',
+    uploadTestFlight: '(تحقق من App Store Connect) TestFlight: جارٍ المعالجة',
+
+    // Error messages
+    buildFailed: 'فشل البناء',
+    uploadFailed: 'فشل الرفع',
+    retryOrCancel: 'إعادة المحاولة أم إلغاء؟',
+    retryChoice: 'إعادة المحاولة',
+    cancelChoice: 'إلغاء',
+    logSaved: '{path} :تم حفظ السجل الكامل في',
+
+    // Actionable error suggestions
+    errorSigning: '.تحقق من ملف التوفير وشهادة التوقيع في Xcode',
+    errorNetwork: '.تحقق من اتصال الإنترنت وحاول مرة أخرى',
+    errorAuth: '.(.p8 تحقق من بيانات مفتاح API (معرّف المفتاح، معرّف المُصدر، ملف',
+    errorAppPassword: '.تحقق من بريد Apple ID وكلمة المرور الخاصة بالتطبيق',
+    errorGeneric: '.راجع ملف السجل أعلاه للتفاصيل',
+
+    // Credential prompts
+    credentialMissing: ':مفتاح API غير موجود. لإنشاء واحد',
+    credentialInstructions: 'App Store Connect > Users and Access > Integrations > App Store Connect API اذهب إلى .1\nApp Manager أنشئ مفتاحاً جديداً بدور .2\n.p8 حمّل ملف .3',
+    credentialPromptPath: ':.p8 أدخل مسار ملف المفتاح',
+    credentialInvalid: '{error} :فشل التحقق من البيانات',
+    credentialValid: '.تم التحقق من البيانات',
+
+    // Auth method
+    authMethodTitle: ':اختر طريقة المصادقة',
+    authMethodApiKey: '(.p8) API مفتاح',
+    authMethodAppPassword: 'كلمة مرور خاصة بالتطبيق',
+    appPasswordMissing: '.بريد Apple ID أو كلمة المرور الخاصة بالتطبيق غير مُعدّة',
+    appPasswordInstructions: 'appleid.apple.com > تسجيل الدخول والأمان > كلمات المرور الخاصة بالتطبيقات اذهب إلى .1\nأنشئ كلمة مرور جديدة .2\nAPPLE_ID_EMAIL و APPLE_APP_SPECIFIC_PASSWORD عيّن متغيرات البيئة .3',
+
+    // Missing config prompts
+    promptAppleId: ':(App Store Connect > App Information) أدخل معرّف Apple الرقمي',
+    promptBundleId: ':(com.example.app :مثال) أدخل معرّف حزمة iOS',
+
+    // Fastlane errors
+    fastlaneNotInstalled: '.Fastlane غير مثبّت',
+    fastlaneInstallInstructions: 'gem install fastlane :التثبيت عبر\nbrew install fastlane :أو',
+
+    // Dry-run
+    dryRunPrefix: '[DRY-RUN]',
+    dryRunBuild: '[DRY-RUN] flutter build ipa --release',
+    dryRunUpload: '[DRY-RUN] xcrun altool --upload-package {path}',
+    dryRunFastlane: '[DRY-RUN] fastlane pilot upload --ipa {path}',
+    dryRunValidate: '[DRY-RUN] xcrun altool --list-providers',
+
+    // Completion
+    bellAlert: '!تم',
+  },
 };
 
 export default ar;

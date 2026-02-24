@@ -86,6 +86,99 @@ const en: BaseTranslation = {
     customPrompt: 'Enter version (X.Y.Z):',
     never: 'never',
   },
+  ios: {
+    // Pre-build confirmation
+    confirmBuildTitle: 'iOS Build',
+    confirmVersion: 'Version: {version:string}',
+    confirmPlatform: 'Platform: iOS (TestFlight)',
+    confirmTarget: 'Target: {target:string}',
+    confirmProceed: 'Start build?',
+
+    // Build stages
+    buildStarting: 'Building iOS app...',
+    stageCompiling: 'compiling',
+    stageSigning: 'signing',
+    stagePackaging: 'packaging',
+
+    // Build success summary
+    buildSuccess: 'Build complete',
+    ipaPath: 'IPA: {path:string}',
+    ipaSize: 'Size: {size:string}',
+    buildTime: 'Time: {time:string}',
+
+    // Build warnings
+    warningsTitle: 'Warnings:',
+
+    // Upload method selection
+    uploadMethodTitle: 'Select upload method:',
+    uploadMethodAltool: 'xcrun altool (Apple built-in)',
+    uploadMethodFastlane: 'Fastlane pilot',
+
+    // Pre-upload confirmation
+    confirmUpload: 'Proceed to upload? (sends to App Store Connect)',
+
+    // Upload stages
+    uploadStarting: 'Uploading to TestFlight...',
+    stageValidating: 'validating',
+    stageUploading: 'uploading',
+    stageConfirming: 'confirming',
+
+    // Upload success summary
+    uploadSuccess: 'Upload complete',
+    uploadVersion: 'Version: {version:string}',
+    uploadPlatform: 'Platform: iOS',
+    uploadBuildTime: 'Build time: {time:string}',
+    uploadUploadTime: 'Upload time: {time:string}',
+    uploadIpaSize: 'IPA size: {size:string}',
+    uploadTestFlight: 'TestFlight: build processing (check App Store Connect)',
+
+    // Error messages
+    buildFailed: 'Build failed',
+    uploadFailed: 'Upload failed',
+    retryOrCancel: 'Retry upload or cancel?',
+    retryChoice: 'Retry',
+    cancelChoice: 'Cancel',
+    logSaved: 'Full output saved to: {path:string}',
+
+    // Actionable error suggestions
+    errorSigning: 'Check your provisioning profile and signing certificate in Xcode.',
+    errorNetwork: 'Check your internet connection and try again.',
+    errorAuth: 'Check your API key credentials (key ID, issuer ID, .p8 file).',
+    errorAppPassword: 'Check your Apple ID email and App-Specific Password.',
+    errorGeneric: 'See the log file above for details.',
+
+    // Credential prompts
+    credentialMissing: 'API key not found. To create one:',
+    credentialInstructions: '1. Go to App Store Connect > Users and Access > Integrations > App Store Connect API\n2. Generate a new key with App Manager role\n3. Download the .p8 file',
+    credentialPromptPath: 'Enter the .p8 key file path:',
+    credentialInvalid: 'Credential validation failed: {error:string}',
+    credentialValid: 'Credentials verified.',
+
+    // Auth method
+    authMethodTitle: 'Select authentication method:',
+    authMethodApiKey: 'API Key (.p8)',
+    authMethodAppPassword: 'App-Specific Password',
+    appPasswordMissing: 'Apple ID email or App-Specific Password not configured.',
+    appPasswordInstructions: '1. Go to appleid.apple.com > Sign-In and Security > App-Specific Passwords\n2. Generate a new password\n3. Set APPLE_ID_EMAIL and APPLE_APP_SPECIFIC_PASSWORD environment variables',
+
+    // Missing config prompts
+    promptAppleId: 'Enter numeric Apple ID (App Store Connect > App Information):',
+    promptBundleId: 'Enter iOS bundle identifier (e.g., com.example.app):',
+
+    // Fastlane errors
+    fastlaneNotInstalled: 'Fastlane is not installed.',
+    fastlaneInstallInstructions: 'Install with: gem install fastlane\nOr: brew install fastlane',
+
+    // Dry-run
+    dryRunPrefix: '[DRY-RUN]',
+    dryRunBuild: '[DRY-RUN] flutter build ipa --release',
+    dryRunUpload: '[DRY-RUN] xcrun altool --upload-package {path:string}',
+    dryRunFastlane: '[DRY-RUN] fastlane pilot upload --ipa {path:string}',
+    dryRunValidate: '[DRY-RUN] xcrun altool --list-providers',
+
+    // Completion
+    bellAlert: 'Done!',
+  },
 };
 
 export default en;
