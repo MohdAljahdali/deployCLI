@@ -19,6 +19,8 @@ export interface ProjectConfig {
   appStoreKeyId?: string;
   appStoreIssuerId?: string;
   googlePlayKeyPath?: string;
+  /** Android package name (e.g., com.example.app) — required for Google Play upload */
+  androidPackageName?: string;
   /** Numeric App Store Connect app ID (required for --upload-package) */
   appleId?: string;
   /** iOS bundle identifier (e.g., com.example.app) */
