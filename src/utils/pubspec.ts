@@ -4,7 +4,7 @@ import * as path from 'path';
 
 interface PubspecData {
   name?: string;
-  version?: string;
+  version?: string | number;
 }
 
 export async function readPubspecVersion(
@@ -20,6 +20,26 @@ export async function readPubspecVersion(
   if (doc.version === undefined) {
     return null;
   }
-  const [version, buildNumber = '1'] = doc.version.split('+');
-  return { version: version ?? doc.version, buildNumber, fullVersion: doc.version };
+  // js-yaml can parse `version: 1.0` as a JavaScript number — coerce to string first
+  const versionStr = String(doc.version);
+  const [version, buildNumber = '1'] = versionStr.split('+');
+  return { version: version ?? versionStr, buildNumber, fullVersion: versionStr };
+}
+
+export async function writePubspecVersion(
+  projectPath: string,
+  newVersion: string  // e.g. "1.2.4+6"
+): Promise<void> {
+  const pubspecPath = path.join(projectPath, 'pubspec.yaml');
+  // Read raw UTF-8 text — NOT through yaml.load (would corrupt Flutter-specific YAML formatting)
+  const content = await fs.readFile(pubspecPath, 'utf8');
+  // Replace only the version line using regex — preserves all other pubspec.yaml content
+  const updated = content.replace(/^([ \t]*version:[ \t]*)\S+/m, '$1' + newVersion);
+  if (updated === content) {
+    throw new Error('version: line not found in pubspec.yaml');
+  }
+  // Atomic write: write to tmp then rename — same pattern as saveProjectConfig in config.ts
+  const tmp = pubspecPath + '.tmp';
+  await fs.writeFile(tmp, updated, 'utf8');
+  await fs.rename(tmp, pubspecPath);
 }

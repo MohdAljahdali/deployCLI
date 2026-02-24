@@ -12,6 +12,9 @@ export interface ProjectConfig {
   lastBumpPreference?: 'build' | 'patch' | 'minor' | 'major';
   lastDeployedCommitSha?: string;
   lastDeployedAt?: string;
+  lastPublishedVersion?: string;              // e.g. "1.2.2+4"
+  lastPublishedIosBuildNumber?: number;       // e.g. 7
+  lastPublishedAndroidBuildNumber?: number;   // e.g. 5
   iosUploader: 'altool' | 'fastlane';
   appStoreKeyId?: string;
   appStoreIssuerId?: string;
