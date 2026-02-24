@@ -14,6 +14,7 @@ import { readPubspecVersion, writePubspecVersion } from './pubspec.js';
 import { computeBumpResult, type BumpType } from './version.js';
 import { saveProjectConfig } from './config.js';
 import { analyzeCommits } from './git.js';
+import { generateAndWriteChangelog } from './changelog.js';
 import { getL } from '../i18n/loader.js';
 import { theme } from '../ui/theme.js';
 
@@ -41,6 +42,10 @@ export async function runCombinedDeployFlow(
   const { projectConfig, mode, dryRun, platforms, versionBump } = options;
   const L = getL();
   const Ld = L.deploy;
+
+  // Capture the SHA BEFORE Step 5 mutates projectConfig.lastDeployedCommitSha
+  // This ensures the changelog covers commits from the PREVIOUS deploy to THIS deploy.
+  const previousDeployedSha = projectConfig.lastDeployedCommitSha;
 
   // -------------------------------------------------------------------------
   // Step 1: Version bump
@@ -410,10 +415,47 @@ export async function runCombinedDeployFlow(
     }
   } else if (dryRun) {
     console.log(theme.dim(String(Ld.dryRunSaveSkip())));
+    console.log(theme.dim('[DRY-RUN] Would generate changelog (no file written, no clipboard copy).'));
   }
 
   // -------------------------------------------------------------------------
-  // Step 6: Deploy summary and store URLs
+  // Step 6: Changelog generation (after successful upload — non-fatal)
+  // -------------------------------------------------------------------------
+
+  if (!dryRun && hasAnySuccess) {
+    try {
+      const changelogResult = await generateAndWriteChangelog({
+        projectPath: projectConfig.path,
+        appName: projectConfig.displayName,
+        version: versionInfo.version,
+        sinceSha: previousDeployedSha,
+      });
+      const totalEntries =
+        changelogResult.sections.breaking.length +
+        changelogResult.sections.added.length +
+        changelogResult.sections.fixed.length +
+        changelogResult.sections.changed.length +
+        changelogResult.sections.other.length;
+      if (totalEntries > 0) {
+        console.log(
+          theme.success(
+            String(Ld.changelogGenerated?.({ summary: changelogResult.summary }) ?? `Changelog: ${changelogResult.summary}`)
+          )
+        );
+        if (changelogResult.clipboardCopied) {
+          console.log(
+            theme.dim(String(Ld.changelogCopied?.() ?? 'Changelog copied to clipboard.'))
+          );
+        }
+      }
+    } catch {
+      // Changelog failure is non-fatal — deploy already succeeded
+      console.log(theme.dim('Changelog generation skipped (error).'));
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Step 7: Deploy summary and store URLs
   // -------------------------------------------------------------------------
 
   const summary = renderDeploySummary(results);

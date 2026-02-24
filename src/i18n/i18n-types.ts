@@ -1167,6 +1167,15 @@ type RootTranslation = {
 		 * S​c​r​e​e​n​s​h​o​t​s​:​ ​c​o​m​i​n​g​ ​s​o​o​n​.
 		 */
 		screenshotsComingSoon: string
+		/**
+		 * C​h​a​n​g​e​l​o​g​:​ ​{​s​u​m​m​a​r​y​}
+		 * @param {string} summary
+		 */
+		changelogGenerated: RequiredParams<'summary'>
+		/**
+		 * C​h​a​n​g​e​l​o​g​ ​c​o​p​i​e​d​ ​t​o​ ​c​l​i​p​b​o​a​r​d​.
+		 */
+		changelogCopied: string
 	}
 }
 
@@ -2246,6 +2255,14 @@ export type TranslationFunctions = {
 		 * Screenshots: coming soon.
 		 */
 		screenshotsComingSoon: () => LocalizedString
+		/**
+		 * Changelog: {summary}
+		 */
+		changelogGenerated: (arg: { summary: string }) => LocalizedString
+		/**
+		 * Changelog copied to clipboard.
+		 */
+		changelogCopied: () => LocalizedString
 	}
 }
 

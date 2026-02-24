@@ -359,6 +359,10 @@ const ar: Translation = {
 
     // Screenshots stub
     screenshotsComingSoon: '.لقطات الشاشة: قريباً',
+
+    // Changelog (generated in orchestrator after successful deploy)
+    changelogGenerated: 'سجل التغييرات: {summary}',
+    changelogCopied: 'تم نسخ سجل التغييرات إلى الحافظة.',
   },
 };
 

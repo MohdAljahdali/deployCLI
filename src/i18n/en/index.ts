@@ -359,6 +359,10 @@ const en: BaseTranslation = {
 
     // Screenshots stub
     screenshotsComingSoon: 'Screenshots: coming soon.',
+
+    // Changelog (generated in orchestrator after successful deploy)
+    changelogGenerated: 'Changelog: {summary:string}',
+    changelogCopied: 'Changelog copied to clipboard.',
   },
 };
 
