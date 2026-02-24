@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 4 - Android Build and Upload (in progress)
+**Current focus:** Phase 5 - TUI Menu (next)
 
 ## Current Position
 
-Phase: 4 of 7 (Android Build and Upload) — IN PROGRESS
-Plan: 2 of 3 in current phase (2 complete)
-Status: Phase 4 Plans 1-2 complete, Plan 3 (android.ts command handler) remaining
-Last activity: 2026-02-24 — Phase 4 Plan 2 complete (android-build.ts + android-upload.ts: Flutter AAB build with multi-stage spinner, Google Play API edit workflow upload, fastlane supply alternative)
+Phase: 4 of 7 (Android Build and Upload) — COMPLETE
+Plan: 3 of 3 in current phase (3 complete)
+Status: Phase 4 complete — all 3 plans delivered; Phase 5 (TUI Menu) is next
+Last activity: 2026-02-24 — Phase 4 Plan 3 complete (android.ts command handler: full build-to-Google Play upload orchestration with credential validation, versionCode cross-track check, upload method selection, retry/cancel, dry-run, --track flag)
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 57%
 
 ## Performance Metrics
 
@@ -30,15 +30,15 @@ Progress: [█████░░░░░] 50%
 | 01-foundation | 3/3 | 13 min | 4 min |
 | 02-version-management | 2/2 | 13 min | 6.5 min |
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
-| 04-android-build-and-upload | 2/3 | 3 min (so far) | ~1.5 min |
+| 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (3m), 03-01 (3m), 03-02 (3m), 03-03 (2m), 04-02 (3m)
+- Last 5 plans: 03-02 (3m), 03-03 (2m), 04-01 (6m), 04-02 (3m), 04-03 (2m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 8**
+**Total plans completed: 9**
 **Average duration: 3.4 min**
-**Total execution time: ~0.38 hours**
+**Total execution time: ~0.51 hours**
 
 *Updated after each plan completion*
 
@@ -92,6 +92,10 @@ Recent decisions affecting current work:
 - [04-02]: AAB path is fixed (build/app/outputs/bundle/release/app.aab) unlike IPA which requires readdir — direct pathExists check sufficient
 - [04-02]: Uncommitted edits deleted in catch block (not finally) to prevent edit accumulation — Google Play limits concurrent uncommitted edits to ~100
 - [04-02]: All four --skip_upload_* flags required for fastlane supply — without them supply fails looking for a fastlane/ directory
+- [04-03]: First-time upload (isFirstUpload) detected at two points: during validatePlayCredentials (Step 2) and during upload failure — both show step-by-step manual guidance and exit
+- [04-03]: versionCode conflict prompts accept/cancel with suggested fix; if declined, returns with temp key cleanup — user must update pubspec manually before re-running
+- [04-03]: Temp Service Account JSON key (isTemp:true) cleaned up at every exit path including process.exit calls and upload cancel
+- [04-03]: buildResult typed as AndroidBuildResult (success variant) after TypeScript narrowing — eliminates non-null assertions on aabPath and other result fields
 
 ### Pending Todos
 
@@ -106,5 +110,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 4 Plan 1 complete (04-01 re-executed: play-key.ts, androidPackageName config, bilingual android i18n namespace)
-Resume file: .planning/phases/04-android-build-and-upload/04-03-PLAN.md
+Stopped at: Phase 4 Plan 3 complete (04-03: android.ts command handler + index.ts registration — Phase 4 fully complete)
+Resume file: .planning/phases/05-tui-menu/ (Phase 5 next)

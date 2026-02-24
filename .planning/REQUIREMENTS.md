@@ -51,7 +51,7 @@
 - [x] **AND-03**: CLI uploads AAB to Google Play production track for release command
 - [x] **AND-04**: CLI detects first-time upload scenario and shows clear guidance (manual first upload required)
 - [x] **AND-05**: CLI validates versionCode is greater than max across all Google Play tracks
-- [ ] **AND-06**: User can deploy to Google Play only (android command)
+- [x] **AND-06**: User can deploy to Google Play only (android command)
 
 ### Deployment Flows
 
@@ -151,7 +151,7 @@
 | AND-03 | Phase 4 | Complete |
 | AND-04 | Phase 4 | Complete |
 | AND-05 | Phase 4 | Complete |
-| AND-06 | Phase 4 | Pending |
+| AND-06 | Phase 4 | Complete |
 | DEP-01 | Phase 5 | Pending |
 | DEP-02 | Phase 5 | Pending |
 | DEP-03 | Phase 5 | Pending |
