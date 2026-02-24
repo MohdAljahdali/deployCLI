@@ -95,5 +95,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-03-PLAN.md
-Resume file: .planning/phases/04-android-build-and-upload/04-01-PLAN.md
+Stopped at: Phase 4 context gathered
+Resume file: .planning/phases/04-android-build-and-upload/04-CONTEXT.md
