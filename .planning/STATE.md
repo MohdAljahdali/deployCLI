@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 1 - Foundation (complete)
+**Current focus:** Phase 2 - Version Management (in progress)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation)
-Plan: 3 of 3 in current phase
-Status: Phase 1 complete
-Last activity: 2026-02-24 — Completed 01-03 (startup pipeline, CLI entry point, projects/config commands)
+Phase: 2 of 7 (Version Management)
+Plan: 1 of 3 in current phase (02-01 complete)
+Status: Phase 2 in progress
+Last activity: 2026-02-24 — Completed 02-01 (version management data layer: pubspec, version computation, git analysis)
 
-Progress: [███░░░░░░░] 14%
+Progress: [████░░░░░░] 19%
 
 ## Performance Metrics
 
@@ -28,10 +28,11 @@ Progress: [███░░░░░░░] 14%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 | 13 min | 4 min |
+| 02-version-management | 1/3 | 10 min | 10 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (6m), 01-02 (4m), 01-03 (3m)
-- Trend: improving
+- Last 5 plans: 01-01 (6m), 01-02 (4m), 01-03 (3m), 02-01 (10m)
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -57,6 +58,11 @@ Recent decisions affecting current work:
 - [01-03]: isDefault:true menu command used for default action (not deprecated '*' glob syntax per Commander research)
 - [01-03]: actionCommandName === 'add' bypass in selectOrResolveProject — only way for new users to add first project when zero projects registered
 - [01-03]: Header shown before prereq checks (Step 4 before Step 5) — user sees context even when checks fail
+- [02-01]: Build number NEVER resets on version bumps — max(currentBuild, lastPublished)+1 applies to ALL bump types
+- [02-01]: writePubspecVersion uses regex line replacement not yaml.dump — yaml.dump corrupts Flutter YAML (strips single quotes from publish_to: 'none')
+- [02-01]: String() coercion before split('+') in readPubspecVersion — js-yaml parses version:1.0 as JS number
+- [02-01]: analyzeCommits falls back to full history when sinceSha is stale (graceful degradation)
+- [02-01]: @types/semver installed as devDependency — semver@7 has no built-in TypeScript declarations
 
 ### Pending Todos
 
@@ -71,5 +77,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-version-management/02-CONTEXT.md
+Stopped at: Completed 02-01-PLAN.md (version management data layer)
+Resume file: .planning/phases/02-version-management/02-02-PLAN.md

@@ -50,7 +50,7 @@ Plans:
   5. The CLI shows a warning (non-blocking) when git commits since the last tag include conventional commit types that suggest a higher bump level than selected
 **Plans:** 2 plans
 Plans:
-- [ ] 02-01-PLAN.md — Version data layer: config type extensions, pubspec read/write, bump computation, git analysis
+- [x] 02-01-PLAN.md — Version data layer: config type extensions, pubspec read/write, bump computation, git analysis
 - [ ] 02-02-PLAN.md — Version command: i18n strings, interactive bump flow, CLI registration
 
 ### Phase 3: iOS Build and Upload
@@ -119,7 +119,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-02-23 |
-| 2. Version Management | 0/2 | In progress | - |
+| 2. Version Management | 1/2 | In progress | - |
 | 3. iOS Build and Upload | 0/TBD | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
 | 5. TUI and Deployment Flows | 0/TBD | Not started | - |

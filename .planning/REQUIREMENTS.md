@@ -23,17 +23,17 @@
 
 ### Version Management
 
-- [ ] **VER-01**: CLI reads version from pubspec.yaml (format: X.Y.Z+buildNumber) using YAML parser (not regex)
-- [ ] **VER-02**: User can bump build number only (1.0.0+1 → 1.0.0+2)
-- [ ] **VER-03**: User can bump patch version (1.0.0 → 1.0.1, build number resets)
-- [ ] **VER-04**: User can bump minor version (1.0.0 → 1.1.0, build number resets)
-- [ ] **VER-05**: User can bump major version (1.0.0 → 2.0.0, build number resets)
-- [ ] **VER-06**: User can enter a custom version manually
-- [ ] **VER-07**: CLI validates build number is greater than last published (stored in config)
-- [ ] **VER-08**: CLI auto-fixes build number if current ≤ last published
+- [x] **VER-01**: CLI reads version from pubspec.yaml (format: X.Y.Z+buildNumber) using YAML parser (not regex)
+- [x] **VER-02**: User can bump build number only (1.0.0+1 → 1.0.0+2)
+- [x] **VER-03**: User can bump patch version (1.0.0 → 1.0.1, build number resets)
+- [x] **VER-04**: User can bump minor version (1.0.0 → 1.1.0, build number resets)
+- [x] **VER-05**: User can bump major version (1.0.0 → 2.0.0, build number resets)
+- [x] **VER-06**: User can enter a custom version manually
+- [x] **VER-07**: CLI validates build number is greater than last published (stored in config)
+- [x] **VER-08**: CLI auto-fixes build number if current ≤ last published
 - [ ] **VER-09**: CLI remembers last bump type preference per project
 - [ ] **VER-10**: CLI shows version selection prompt with remembered default (skipped if --version flag provided)
-- [ ] **VER-11**: CLI analyzes git commits since last tag and warns if bump level seems insufficient (feat → suggest minor, BREAKING → suggest major)
+- [x] **VER-11**: CLI analyzes git commits since last tag and warns if bump level seems insufficient (feat → suggest minor, BREAKING → suggest major)
 - [ ] **VER-12**: Smart bump warning is informational only — does not block deployment
 
 ### iOS Build & Upload
@@ -129,17 +129,17 @@
 | PROJ-04 | Phase 1 | Complete |
 | PROJ-05 | Phase 1 | Complete |
 | PROJ-06 | Phase 1 | Complete |
-| VER-01 | Phase 2 | Pending |
-| VER-02 | Phase 2 | Pending |
-| VER-03 | Phase 2 | Pending |
-| VER-04 | Phase 2 | Pending |
-| VER-05 | Phase 2 | Pending |
-| VER-06 | Phase 2 | Pending |
-| VER-07 | Phase 2 | Pending |
-| VER-08 | Phase 2 | Pending |
+| VER-01 | Phase 2 | Complete (02-01) |
+| VER-02 | Phase 2 | Complete (02-01) |
+| VER-03 | Phase 2 | Complete (02-01) |
+| VER-04 | Phase 2 | Complete (02-01) |
+| VER-05 | Phase 2 | Complete (02-01) |
+| VER-06 | Phase 2 | Complete (02-01) |
+| VER-07 | Phase 2 | Complete (02-01) |
+| VER-08 | Phase 2 | Complete (02-01) |
 | VER-09 | Phase 2 | Pending |
 | VER-10 | Phase 2 | Pending |
-| VER-11 | Phase 2 | Pending |
+| VER-11 | Phase 2 | Complete (02-01) |
 | VER-12 | Phase 2 | Pending |
 | IOS-01 | Phase 3 | Pending |
 | IOS-02 | Phase 3 | Pending |
@@ -182,4 +182,4 @@
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-23 after roadmap creation*
+*Last updated: 2026-02-24 after 02-01 completion (VER-01..08, VER-11 complete)*
