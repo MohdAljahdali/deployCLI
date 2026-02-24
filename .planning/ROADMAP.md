@@ -52,7 +52,6 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — Version data layer: config type extensions, pubspec read/write, bump computation, git analysis
 - [x] 02-02-PLAN.md — Version command: i18n strings, interactive bump flow, CLI registration
-- [ ] 02-03-PLAN.md — (TBD)
 
 ### Phase 3: iOS Build and Upload
 **Goal**: Users can build a Flutter iOS app and upload it to TestFlight with one command, with robust error detection regardless of xcrun altool's exit code behavior
