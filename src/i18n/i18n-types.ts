@@ -227,6 +227,138 @@ type RootTranslation = {
 		 */
 		nameExists: RequiredParams<'name'>
 	}
+	version: {
+		/**
+		 * V​e​r​s​i​o​n​ ​M​a​n​a​g​e​m​e​n​t
+		 */
+		title: string
+		/**
+		 * C​u​r​r​e​n​t​:
+		 */
+		currentLabel: string
+		/**
+		 * P​u​b​l​i​s​h​e​d​:
+		 */
+		publishedLabel: string
+		/**
+		 * C​o​m​m​i​t​s​:
+		 */
+		commitsLabel: string
+		/**
+		 * L​a​s​t​ ​d​e​p​l​o​y​:
+		 */
+		lastDeployLabel: string
+		/**
+		 * F​i​l​e​:
+		 */
+		fileLabel: string
+		/**
+		 * —​ ​(​n​o​ ​p​u​b​l​i​s​h​e​d​ ​v​e​r​s​i​o​n​)
+		 */
+		noPublished: string
+		/**
+		 * {​v​e​r​s​i​o​n​}​ ​(​i​O​S​:​ ​{​i​o​s​}​,​ ​A​n​d​r​o​i​d​:​ ​{​a​n​d​r​o​i​d​}​)
+		 * @param {string} android
+		 * @param {string} ios
+		 * @param {string} version
+		 */
+		publishedDetail: RequiredParams<'android' | 'ios' | 'version'>
+		/**
+		 * {​c​o​u​n​t​}​ ​s​i​n​c​e​ ​l​a​s​t​ ​d​e​p​l​o​y
+		 * @param {number} count
+		 */
+		commitsSince: RequiredParams<'count'>
+		/**
+		 * {​c​o​u​n​t​}​ ​c​o​m​m​i​t​s​ ​s​i​n​c​e​ ​l​a​s​t​ ​v​e​r​s​i​o​n​ ​c​h​a​n​g​e
+		 * @param {number} count
+		 */
+		commitsSinceVersion: RequiredParams<'count'>
+		/**
+		 * B​u​m​p​ ​v​e​r​s​i​o​n​?
+		 */
+		bumpQuestion: string
+		/**
+		 * N​o​ ​v​e​r​s​i​o​n​ ​c​h​a​n​g​e​.
+		 */
+		noBump: string
+		/**
+		 * S​e​l​e​c​t​ ​b​u​m​p​ ​t​y​p​e​:
+		 */
+		bumpTitle: string
+		/**
+		 * (​l​a​s​t​ ​u​s​e​d​)
+		 */
+		lastUsed: string
+		/**
+		 * ←​ ​s​u​g​g​e​s​t​e​d
+		 */
+		suggested: string
+		/**
+		 * T​y​p​e​:
+		 */
+		confirmType: string
+		/**
+		 * C​u​r​r​e​n​t​:
+		 */
+		confirmCurrent: string
+		/**
+		 * N​e​w​:
+		 */
+		confirmNew: string
+		/**
+		 * A​p​p​l​y​?
+		 */
+		confirmApply: string
+		/**
+		 * ⚠​ ​C​o​m​m​i​t​s​ ​s​u​g​g​e​s​t​ ​{​s​u​g​g​e​s​t​e​d​}
+		 * @param {string} suggested
+		 */
+		warningLower: RequiredParams<'suggested'>
+		/**
+		 * B​u​i​l​d​ ​n​u​m​b​e​r​ ​c​o​n​f​l​i​c​t​ ​d​e​t​e​c​t​e​d
+		 */
+		buildConflictWarning: string
+		/**
+		 * L​a​s​t​ ​p​u​b​l​i​s​h​e​d​:​ ​{​b​u​i​l​d​}​ ​(​i​O​S​:​ ​{​i​o​s​}​,​ ​A​n​d​r​o​i​d​:​ ​{​a​n​d​r​o​i​d​}​)
+		 * @param {number} android
+		 * @param {number} build
+		 * @param {number} ios
+		 */
+		buildConflictDetail: RequiredParams<'android' | 'build' | 'ios'>
+		/**
+		 * A​u​t​o​-​c​o​r​r​e​c​t​ ​b​u​i​l​d​ ​n​u​m​b​e​r​?
+		 */
+		buildConflictConfirm: string
+		/**
+		 * ℹ​ ​N​o​ ​p​u​b​l​i​s​h​e​d​ ​b​u​i​l​d​ ​n​u​m​b​e​r​ ​s​t​o​r​e​d​ ​—​ ​p​r​o​t​e​c​t​i​o​n​ ​i​n​a​c​t​i​v​e
+		 */
+		buildNoProtection: string
+		/**
+		 * ℹ​ ​N​o​ ​c​o​n​v​e​n​t​i​o​n​a​l​ ​c​o​m​m​i​t​s​ ​f​o​u​n​d​ ​—​ ​s​u​g​g​e​s​t​i​o​n​ ​u​n​a​v​a​i​l​a​b​l​e
+		 */
+		noConventional: string
+		/**
+		 * C​o​m​m​i​t​s​:​ ​{​f​e​a​t​s​}​ ​f​e​a​t​,​ ​{​f​i​x​e​s​}​ ​f​i​x​ ​→​ ​s​u​g​g​e​s​t​e​d​ ​{​s​u​g​g​e​s​t​e​d​}
+		 * @param {number} feats
+		 * @param {number} fixes
+		 * @param {string} suggested
+		 */
+		commitAnalysis: RequiredParams<'feats' | 'fixes' | 'suggested'>
+		/**
+		 * ✓​ ​V​e​r​s​i​o​n​ ​u​p​d​a​t​e​d​:​ ​{​f​r​o​m​}​ ​→​ ​{​t​o​}
+		 * @param {string} from
+		 * @param {string} to
+		 */
+		versionUpdated: RequiredParams<'from' | 'to'>
+		/**
+		 * E​n​t​e​r​ ​v​e​r​s​i​o​n​ ​(​X​.​Y​.​Z​)​:
+		 */
+		customPrompt: string
+		/**
+		 * n​e​v​e​r
+		 */
+		never: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -427,6 +559,124 @@ export type TranslationFunctions = {
 		 * A project with name '{name}' already exists.
 		 */
 		nameExists: (arg: { name: string }) => LocalizedString
+	}
+	version: {
+		/**
+		 * Version Management
+		 */
+		title: () => LocalizedString
+		/**
+		 * Current:
+		 */
+		currentLabel: () => LocalizedString
+		/**
+		 * Published:
+		 */
+		publishedLabel: () => LocalizedString
+		/**
+		 * Commits:
+		 */
+		commitsLabel: () => LocalizedString
+		/**
+		 * Last deploy:
+		 */
+		lastDeployLabel: () => LocalizedString
+		/**
+		 * File:
+		 */
+		fileLabel: () => LocalizedString
+		/**
+		 * — (no published version)
+		 */
+		noPublished: () => LocalizedString
+		/**
+		 * {version} (iOS: {ios}, Android: {android})
+		 */
+		publishedDetail: (arg: { android: string, ios: string, version: string }) => LocalizedString
+		/**
+		 * {count} since last deploy
+		 */
+		commitsSince: (arg: { count: number }) => LocalizedString
+		/**
+		 * {count} commits since last version change
+		 */
+		commitsSinceVersion: (arg: { count: number }) => LocalizedString
+		/**
+		 * Bump version?
+		 */
+		bumpQuestion: () => LocalizedString
+		/**
+		 * No version change.
+		 */
+		noBump: () => LocalizedString
+		/**
+		 * Select bump type:
+		 */
+		bumpTitle: () => LocalizedString
+		/**
+		 * (last used)
+		 */
+		lastUsed: () => LocalizedString
+		/**
+		 * ← suggested
+		 */
+		suggested: () => LocalizedString
+		/**
+		 * Type:
+		 */
+		confirmType: () => LocalizedString
+		/**
+		 * Current:
+		 */
+		confirmCurrent: () => LocalizedString
+		/**
+		 * New:
+		 */
+		confirmNew: () => LocalizedString
+		/**
+		 * Apply?
+		 */
+		confirmApply: () => LocalizedString
+		/**
+		 * ⚠ Commits suggest {suggested}
+		 */
+		warningLower: (arg: { suggested: string }) => LocalizedString
+		/**
+		 * Build number conflict detected
+		 */
+		buildConflictWarning: () => LocalizedString
+		/**
+		 * Last published: {build} (iOS: {ios}, Android: {android})
+		 */
+		buildConflictDetail: (arg: { android: number, build: number, ios: number }) => LocalizedString
+		/**
+		 * Auto-correct build number?
+		 */
+		buildConflictConfirm: () => LocalizedString
+		/**
+		 * ℹ No published build number stored — protection inactive
+		 */
+		buildNoProtection: () => LocalizedString
+		/**
+		 * ℹ No conventional commits found — suggestion unavailable
+		 */
+		noConventional: () => LocalizedString
+		/**
+		 * Commits: {feats} feat, {fixes} fix → suggested {suggested}
+		 */
+		commitAnalysis: (arg: { feats: number, fixes: number, suggested: string }) => LocalizedString
+		/**
+		 * ✓ Version updated: {from} → {to}
+		 */
+		versionUpdated: (arg: { from: string, to: string }) => LocalizedString
+		/**
+		 * Enter version (X.Y.Z):
+		 */
+		customPrompt: () => LocalizedString
+		/**
+		 * never
+		 */
+		never: () => LocalizedString
 	}
 }
 
