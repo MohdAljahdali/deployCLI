@@ -55,10 +55,10 @@
 
 ### Deployment Flows
 
-- [ ] **DEP-01**: User can deploy beta (TestFlight + Google Play internal) with one command
-- [ ] **DEP-02**: User can deploy release (App Store + Google Play production) with one command
-- [ ] **DEP-03**: Full deployment flow: show version → ask strategy → smart warning → confirm → bump pubspec → build → upload → save state → show success with store URLs
-- [ ] **DEP-04**: Dry-run mode prints all commands with [DRY-RUN] prefix without executing or modifying files
+- [x] **DEP-01**: User can deploy beta (TestFlight + Google Play internal) with one command
+- [x] **DEP-02**: User can deploy release (App Store + Google Play production) with one command
+- [x] **DEP-03**: Full deployment flow: show version → ask strategy → smart warning → confirm → bump pubspec → build → upload → save state → show success with store URLs
+- [x] **DEP-04**: Dry-run mode prints all commands with [DRY-RUN] prefix without executing or modifying files
 - [x] **DEP-05**: Deployment confirmation prompt shows exact version and target platforms before proceeding
 
 ### Changelog
@@ -71,7 +71,7 @@
 
 - [ ] **CLI-01**: Interactive TUI menu shown when CLI runs with no arguments (deployment types, version management, screenshots, project management, exit)
 - [ ] **CLI-02**: Direct commands: beta, release, ios, android, screenshots, version, bump, bump-patch, bump-minor, bump-major
-- [ ] **CLI-03**: Flags: --dry-run, --version (patch|minor|major|keep|X.Y.Z), --platform (ios|android|all)
+- [x] **CLI-03**: Flags: --dry-run, --version (patch|minor|major|keep|X.Y.Z), --platform (ios|android|all)
 - [x] **CLI-04**: Progress spinners during build and upload operations
 - [x] **CLI-05**: Actionable error messages with remediation hints for all failure modes
 - [x] **CLI-06**: Header box showing tool name and current project version on startup
@@ -152,14 +152,14 @@
 | AND-04 | Phase 4 | Complete |
 | AND-05 | Phase 4 | Complete |
 | AND-06 | Phase 4 | Complete |
-| DEP-01 | Phase 5 | Pending |
-| DEP-02 | Phase 5 | Pending |
-| DEP-03 | Phase 5 | Pending |
-| DEP-04 | Phase 5 | Pending |
+| DEP-01 | Phase 5 | Complete |
+| DEP-02 | Phase 5 | Complete |
+| DEP-03 | Phase 5 | Complete |
+| DEP-04 | Phase 5 | Complete |
 | DEP-05 | Phase 5 | Complete |
 | CLI-01 | Phase 5 | Pending |
 | CLI-02 | Phase 5 | Pending |
-| CLI-03 | Phase 5 | Pending |
+| CLI-03 | Phase 5 | Complete |
 | CLI-04 | Phase 5 | Complete |
 | CLI-05 | Phase 5 | Complete |
 | CLI-06 | Phase 5 | Complete |
