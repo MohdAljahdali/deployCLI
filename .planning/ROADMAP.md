@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - TypeScript scaffold, bilingual i18n, per-project config, and environment prerequisite checks
 - [x] **Phase 2: Version Management** - Read/write pubspec.yaml, semver bump operations, build number validation, smart bump warnings (completed 2026-02-24)
-- [ ] **Phase 3: iOS Build and Upload** - flutter build ipa, xcrun altool upload, Fastlane pilot alternative, .p8 key bootstrap
+- [x] **Phase 3: iOS Build and Upload** - flutter build ipa, xcrun altool upload, Fastlane pilot alternative, .p8 key bootstrap (completed 2026-02-24)
 - [ ] **Phase 4: Android Build and Upload** - flutter build appbundle, fastlane supply upload, versionCode cross-track validation
 - [ ] **Phase 5: TUI and Deployment Flows** - Interactive main menu, combined beta/release commands, dry-run mode, deployment confirmation
 - [ ] **Phase 6: Changelog** - Git commit parsing, conventional commit categorization, SHA-anchored deduplication
@@ -63,7 +63,7 @@ Plans:
   3. User can configure Fastlane pilot as the iOS uploader per project and the CLI uses it instead of xcrun altool
   4. If the App Store Connect .p8 API key is in an environment variable as base64, the CLI decodes it to disk at the correct path before upload
   5. Running `ios --dry-run` prints all commands with [DRY-RUN] prefix without building or uploading anything
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [ ] 03-01-PLAN.md — Config type extensions, .p8 API key resolution and credential validation, bilingual i18n ios namespace
 - [ ] 03-02-PLAN.md — Flutter IPA build with multi-stage spinner, xcrun altool upload with JSON error parsing, Fastlane pilot upload
@@ -79,7 +79,11 @@ Plans:
   3. Before building, the CLI validates that the current versionCode is greater than the max versionCode across all Google Play tracks (not just the target track); if not, it warns and stops
   4. When a first-time upload is detected (404 from Play API), the CLI shows clear guidance that the first upload must be done manually via the Play Console web interface
   5. Running `android --dry-run` prints all commands with [DRY-RUN] prefix without building or uploading anything
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 04-01-PLAN.md — Config extensions, googleapis install, Service Account JSON key resolution, credential validation, versionCode cross-track validation, bilingual i18n android namespace
+- [ ] 04-02-PLAN.md — Flutter AAB build with multi-stage spinner, Google Play API direct upload, fastlane supply upload, error classification
+- [ ] 04-03-PLAN.md — Android command handler with full interactive flow, confirmation gates, track selection, dry-run mode, CLI registration
 
 ### Phase 5: TUI and Deployment Flows
 **Goal**: Users can deploy to both stores with one command from either the interactive menu or the CLI, with a full deployment confirmation screen and platform selector
@@ -124,8 +128,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-02-23 |
 | 2. Version Management | 2/2 | Complete   | 2026-02-24 |
-| 3. iOS Build and Upload | 2/3 | In Progress|  |
-| 4. Android Build and Upload | 0/TBD | Not started | - |
+| 3. iOS Build and Upload | 2/3 | Complete    | 2026-02-24 |
+| 4. Android Build and Upload | 0/3 | Not started | - |
 | 5. TUI and Deployment Flows | 0/TBD | Not started | - |
 | 6. Changelog | 0/TBD | Not started | - |
 | 7. Screenshots | 0/TBD | Not started | - |
