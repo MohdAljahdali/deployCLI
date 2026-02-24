@@ -82,6 +82,10 @@ Recent decisions affecting current work:
 - [Phase 03-ios-build-and-upload]: i18n-types.ts auto-generated file committed with ios.ts — was regenerated from Plan 01 ios namespace but not yet committed
 - [Phase 03-ios-build-and-upload]: Fastlane upload requires API key auth only — app-password + Fastlane combination exits with error, altool supports both auth methods
 - [Phase 03-ios-build-and-upload]: Dry-run mock BuildResult uses placeholder path and dash strings for size/time to allow upload dry-run display without real build
+- [04-01]: GOOGLE_PLAY_SERVICE_ACCOUNT_KEY env var: value starting with / or . treated as file path, otherwise treated as base64-encoded JSON decoded to projectPath/.flutter-deploy/play-service-account.json with mode 0o600
+- [04-01]: Credential validation performs edits.insert+delete round-trip — applicationNotFound 404 signals isFirstUpload=true (credentials valid, app not yet on Play)
+- [04-01]: versionCode check is blocking — if Play API is unreachable, upload must fail (no upload without versionCode verification)
+- [04-01]: versionCodes from googleapis edits.tracks.list are string[] in int64 format — always parseInt(vcStr, 10) before comparison
 - [04-02]: googleapis installed as new dependency for Google Play Developer API (edits workflow for upload and versionCode validation)
 - [04-02]: formatElapsed and formatFileSize duplicated in android-build.ts (not imported from ios-build.ts) to avoid circular dependencies — same pattern as ios modules
 - [04-02]: createReadStream from Node.js built-in fs (not fs-extra) for googleapis media.body — requires a Readable stream
@@ -102,5 +106,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 4 Plan 2 complete (android-build.ts + android-upload.ts)
+Stopped at: Phase 4 Plan 1 complete (04-01 re-executed: play-key.ts, androidPackageName config, bilingual android i18n namespace)
 Resume file: .planning/phases/04-android-build-and-upload/04-03-PLAN.md
