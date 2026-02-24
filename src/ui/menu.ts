@@ -1,0 +1,216 @@
+import { select, Separator } from '@inquirer/prompts';
+import type { ProjectConfig } from '../types/config.js';
+import { getL, initLocale } from '../i18n/loader.js';
+import { theme } from './theme.js';
+import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
+import { runVersionFlow } from '../commands/version.js';
+import {
+  promptAddProject,
+  promptSelectProject,
+} from './prompts.js';
+import {
+  saveProjectConfig,
+  deleteProjectConfig,
+  loadProjectConfig,
+  listProjectNames,
+  saveGlobalConfig,
+} from '../utils/config.js';
+
+type MainMenuChoice =
+  | 'beta'
+  | 'release'
+  | 'version'
+  | 'screenshots'
+  | 'projects'
+  | 'language'
+  | 'exit';
+
+export async function showMainMenu(projectConfig: ProjectConfig): Promise<void> {
+  while (true) {
+    const L = getL(); // fresh reference each iteration for language toggle support
+
+    const choice = await select<MainMenuChoice>({
+      message: String(L.deploy.menuTitle()),
+      choices: [
+        new Separator(String(L.deploy.groupDeploy())),
+        { name: String(L.deploy.betaDeploy()), value: 'beta' as const },
+        { name: String(L.deploy.releaseDeploy()), value: 'release' as const },
+        new Separator(String(L.deploy.groupTools())),
+        { name: String(L.version.title()), value: 'version' as const },
+        { name: String(L.deploy.screenshotsMenu()), value: 'screenshots' as const },
+        new Separator(String(L.deploy.groupSettings())),
+        { name: String(L.projects.title()), value: 'projects' as const },
+        { name: String(L.deploy.languageMenu()), value: 'language' as const },
+        { name: String(L.deploy.exitMenu()), value: 'exit' as const },
+      ],
+      loop: false,
+    });
+
+    if (choice === 'exit') {
+      process.exit(0);
+    }
+
+    await handleMenuChoice(choice, projectConfig);
+    // Loop continues — returns to menu automatically per locked decision
+  }
+}
+
+async function handleMenuChoice(
+  choice: Exclude<MainMenuChoice, 'exit'>,
+  projectConfig: ProjectConfig
+): Promise<void> {
+  try {
+    switch (choice) {
+      case 'beta': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'beta',
+          dryRun: false,
+          platforms: ['ios', 'android'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
+      case 'release': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'release',
+          dryRun: false,
+          platforms: ['ios', 'android'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
+      case 'version': {
+        await runVersionFlow(projectConfig);
+        break;
+      }
+
+      case 'screenshots': {
+        const L = getL();
+        console.log(theme.dim(String(L.deploy.screenshotsComingSoon())));
+        break;
+      }
+
+      case 'projects': {
+        await handleProjectsSubMenu();
+        break;
+      }
+
+      case 'language': {
+        await handleLanguageToggle();
+        break;
+      }
+    }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(theme.error(message));
+    // Continue — menu loop re-displays
+  }
+}
+
+async function handleProjectsSubMenu(): Promise<void> {
+  const L = getL();
+
+  const action = await select<'add' | 'list' | 'remove' | 'back'>({
+    message: String(L.projects.title()),
+    choices: [
+      { name: String(L.projects.add()), value: 'add' as const },
+      { name: String(L.projects.list()), value: 'list' as const },
+      { name: String(L.projects.remove()), value: 'remove' as const },
+      { name: String(L.projects.back()), value: 'back' as const },
+    ],
+  });
+
+  if (action === 'back') {
+    return;
+  }
+
+  if (action === 'add') {
+    const { displayName, name, path: projectPath } = await promptAddProject();
+    const config: ProjectConfig = {
+      name,
+      displayName,
+      path: projectPath,
+      screenshotScreens: [],
+      iosUploader: 'altool',
+    };
+    await saveProjectConfig(config);
+    console.log(theme.success(String(L.projectAdded({ name: displayName }))));
+    return;
+  }
+
+  if (action === 'list') {
+    const names = await listProjectNames();
+    if (names.length === 0) {
+      console.log(String(L.noProjects()));
+      return;
+    }
+    console.log(theme.title(String(L.projects.title())));
+    for (const n of names) {
+      try {
+        const config = await loadProjectConfig(n);
+        console.log(theme.primary(config.displayName) + theme.dim(` (${n})`));
+      } catch {
+        console.log(theme.dim(n + ' (error loading config)'));
+      }
+    }
+    return;
+  }
+
+  if (action === 'remove') {
+    const names = await listProjectNames();
+    if (names.length === 0) {
+      console.log(String(L.noProjects()));
+      return;
+    }
+
+    const projectInfos = await Promise.all(
+      names.map(async (n) => {
+        try {
+          const config = await loadProjectConfig(n);
+          return { name: n, displayName: config.displayName };
+        } catch {
+          return { name: n, displayName: n };
+        }
+      })
+    );
+
+    const selectedName = await promptSelectProject(projectInfos);
+    const { confirm } = await import('@inquirer/prompts');
+    const confirmed = await confirm({
+      message: String(L.confirmDelete({ name: selectedName })),
+      default: false,
+    });
+
+    if (confirmed) {
+      await deleteProjectConfig(selectedName);
+      console.log(theme.success(String(L.projectDeleted({ name: selectedName }))));
+    } else {
+      console.log(theme.dim('Cancelled.'));
+    }
+    return;
+  }
+}
+
+async function handleLanguageToggle(): Promise<void> {
+  const L = getL();
+
+  const chosen = await select<'en' | 'ar'>({
+    message: String(L.selectLanguage()),
+    choices: [
+      { name: 'English', value: 'en' as const },
+      { name: 'العربية', value: 'ar' as const },
+    ],
+  });
+
+  await saveGlobalConfig({ language: chosen });
+  initLocale(chosen);
+
+  // Get fresh L after locale update
+  const LNew = getL();
+  console.log(theme.success(String(LNew.languageSwitched({ language: chosen }))));
+  // Next while(true) iteration calls getL() fresh, so menu renders in new language
+}
