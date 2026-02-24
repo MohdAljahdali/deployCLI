@@ -5,21 +5,21 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 2 - Version Management (complete)
+**Current focus:** Phase 3 - iOS Build and Upload (in progress)
 
 ## Current Position
 
-Phase: 2 of 7 (Version Management)
-Plan: 2 of 2 in current phase (all complete)
-Status: Phase 2 complete
-Last activity: 2026-02-24 — Phase 2 verified and complete (17/17 must-haves passed)
+Phase: 3 of 7 (iOS Build and Upload)
+Plan: 1 of 3 in current phase (1 complete)
+Status: Phase 3 in progress
+Last activity: 2026-02-24 — Phase 3 Plan 1 complete (iOS foundation: config, credentials, i18n)
 
-Progress: [███░░░░░░░] 29%
+Progress: [████░░░░░░] 36%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 4
 - Average duration: 4 min
 - Total execution time: 0.2 hours
 
@@ -29,9 +29,10 @@ Progress: [███░░░░░░░] 29%
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 | 13 min | 4 min |
 | 02-version-management | 2/2 | 13 min | 6.5 min |
+| 03-ios-build-and-upload | 1/3 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (6m), 01-02 (4m), 01-03 (3m), 02-01 (10m), 02-02 (3m)
+- Last 5 plans: 01-02 (4m), 01-03 (3m), 02-01 (10m), 02-02 (3m), 03-01 (3m)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -66,6 +67,10 @@ Recent decisions affecting current work:
 - [Phase 02-02]: effectiveLastPublished passes raw maxPublished to computeBumpResult — not protectedBuild — to prevent double +1 counting
 - [Phase 02-02]: Custom bump type does not update lastBumpPreference — keeps previous preference
 - [Phase 02-02]: formatDeployDate local helper produces 'X days ago (Feb 22)' format — richer than formatTimeAgo from prompts.ts
+- [03-01]: appleIdEmail added as separate field from appleId — appleId is numeric App Store Connect app ID, appleIdEmail is email for App-Specific Password auth
+- [03-01]: APPLE_ID_EMAIL env var drives appleIdEmail resolution (not APPLE_ID to avoid ambiguity with numeric appleId)
+- [03-01]: xcrun altool JSON output parsed defensively — non-JSON stdout treated as success (some Xcode versions omit JSON on clean runs)
+- [03-01]: Base64 .p8 key decoded to projectPath/.flutter-deploy/ (not global homedir) to keep temp keys project-scoped with mode 0o600
 
 ### Pending Todos
 
@@ -80,5 +85,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-ios-build-and-upload/03-CONTEXT.md
+Stopped at: Completed 03-01-PLAN.md
+Resume file: .planning/phases/03-ios-build-and-upload/03-02-PLAN.md

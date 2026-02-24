@@ -41,7 +41,7 @@
 - [ ] **IOS-01**: CLI builds iOS app with `flutter build ipa --release`
 - [ ] **IOS-02**: CLI uploads IPA to TestFlight via xcrun altool with JSON output parsing for error detection
 - [ ] **IOS-03**: CLI supports Fastlane pilot as alternative iOS uploader (configurable per project)
-- [ ] **IOS-04**: CLI handles .p8 API key file bootstrap (base64 decode from env var to disk if needed)
+- [x] **IOS-04**: CLI handles .p8 API key file bootstrap (base64 decode from env var to disk if needed)
 - [ ] **IOS-05**: User can deploy to TestFlight only (ios command)
 
 ### Android Build & Upload
@@ -144,7 +144,7 @@
 | IOS-01 | Phase 3 | Pending |
 | IOS-02 | Phase 3 | Pending |
 | IOS-03 | Phase 3 | Pending |
-| IOS-04 | Phase 3 | Pending |
+| IOS-04 | Phase 3 | Complete |
 | IOS-05 | Phase 3 | Pending |
 | AND-01 | Phase 4 | Pending |
 | AND-02 | Phase 4 | Pending |
