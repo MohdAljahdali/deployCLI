@@ -179,6 +179,108 @@ const ar: Translation = {
     // Completion
     bellAlert: '!تم',
   },
+  android: {
+    // Pre-build confirmation
+    confirmBuildTitle: 'بناء Android',
+    confirmVersion: '{version} :الإصدار',
+    confirmPlatform: 'Android (Google Play) :المنصة',
+    confirmTrack: '{track} :المسار',
+    confirmProceed: 'بدء البناء؟',
+
+    // Build stages
+    buildStarting: '...جارٍ بناء تطبيق Android',
+    stageCompiling: 'تجميع',
+    stageBundling: 'تجميع الحزمة',
+    stagePackaging: 'تغليف',
+
+    // Build success summary
+    buildSuccess: 'اكتمل البناء',
+    aabPath: '{path} :AAB',
+    aabSize: '{size} :الحجم',
+    buildTime: '{time} :الوقت',
+
+    // Build warnings
+    warningsTitle: ':تحذيرات',
+
+    // Upload method selection
+    uploadMethodTitle: ':اختر طريقة الرفع',
+    uploadMethodSupply: 'fastlane supply',
+    uploadMethodApi: '(مباشر) Google Play API',
+
+    // Pre-upload confirmation
+    confirmUpload: 'متابعة الرفع؟ (يُرسل إلى Google Play)',
+
+    // Upload stages
+    uploadStarting: '...جارٍ الرفع إلى Google Play',
+    stageValidating: 'تحقق',
+    stageUploading: 'رفع',
+    stageProcessing: 'معالجة',
+
+    // Upload success summary
+    uploadSuccess: 'اكتمل الرفع',
+    uploadVersion: '{version} :الإصدار',
+    uploadVersionCode: '{code} :رمز الإصدار',
+    uploadPlatform: 'Android :المنصة',
+    uploadTrack: '{track} :المسار',
+    uploadBuildTime: '{time} :وقت البناء',
+    uploadUploadTime: '{time} :وقت الرفع',
+    uploadAabSize: '{size} :حجم AAB',
+
+    // Error messages
+    buildFailed: 'فشل البناء',
+    uploadFailed: 'فشل الرفع',
+    retryOrCancel: 'إعادة المحاولة أم إلغاء؟',
+    retryChoice: 'إعادة المحاولة',
+    cancelChoice: 'إلغاء',
+    logSaved: '{path} :تم حفظ السجل الكامل في',
+
+    // Actionable error suggestions
+    errorKeystore: '.android/key.properties تحقق من إعدادات التوقيع في',
+    errorNetwork: '.تحقق من اتصال الإنترنت وحاول مرة أخرى',
+    errorAuth: '.تحقق من ملف مفتاح JSON لحساب الخدمة وصلاحيات Play Console',
+    errorVersion: '.تحقق من رمز الإصدار — Google Play يتطلب رموز فريدة عبر جميع المسارات',
+    errorGeneric: '.راجع ملف السجل أعلاه للتفاصيل',
+
+    // Credential prompts
+    credentialMissing: ':مفتاح JSON لحساب الخدمة غير موجود. لإنشاء واحد',
+    credentialInstructions: 'Google Cloud Console > IAM & Admin > Service Accounts اذهب إلى .1\nأنشئ حساب خدمة أو اختر واحداً موجوداً .2\nأنشئ مفتاح JSON وحمّله .3\nادعُ بريد حساب الخدمة :Play Console > Users and permissions في .4\n"Release to production" و "Release to testing tracks" امنح صلاحيات .5',
+    credentialPromptPath: ':أدخل مسار ملف مفتاح JSON لحساب الخدمة',
+    credentialInvalid: '{error} :فشل التحقق من البيانات',
+    credentialValid: '.تم التحقق من البيانات',
+
+    // First-time upload guidance
+    firstUploadTitle: 'مطلوب رفع أول',
+    firstUploadMessage: ':لم يتم نشر هذا التطبيق على Google Play بعد\n:يجب رفع الإصدار الأول يدوياً عبر Play Console',
+    firstUploadSteps: 'https://play.google.com/console اذهب إلى .1\nاضغط "إنشاء تطبيق" واملأ تفاصيل التطبيق .2\nRelease > Testing > Internal testing انتقل إلى .3\nاضغط "إنشاء إصدار جديد" .4\n(flutter build appbundle --release :ارفع ملف AAB يدوياً (ابنِه أولاً بـ .5\nbuild/app/outputs/bundle/release/app.aab :ملف AAB في\nأكمل الإصدار وأرسله .6\nبعد الموافقة على رفعك الأول، أعد تشغيل هذا الأمر لرفع الإصدارات المستقبلية .7',
+    firstUploadServiceAccount: ':يجب منح حساب الخدمة صلاحية الوصول في Play Console :ملاحظة\n[بريد حساب الخدمة] > Users and permissions > Invite new users\nRelease to production, releases to testing :الصلاحيات',
+
+    // versionCode validation
+    versionCodeConflict: '({track} في) {max} <= الأقصى عبر المسارات {current} :تعارض رمز الإصدار: الحالي',
+    versionCodeSuggested: '{suggested} :المقترح',
+    versionCodeAccept: '{code} هل تريد المتابعة برمز الإصدار',
+    versionCodeBlocked: '.لا يمكن التحقق من رمز الإصدار — واجهة Google Play غير متاحة. تم حظر الرفع',
+
+    // Track selection
+    trackFlag: 'internal|alpha|beta|production :مسار الرفع',
+
+    // Missing config prompts
+    promptPackageName: ':(com.example.app :مثال) أدخل اسم حزمة Android',
+
+    // Fastlane errors
+    fastlaneNotInstalled: '.Fastlane غير مثبّت',
+    fastlaneInstallInstructions: 'gem install fastlane :التثبيت عبر\nbrew install fastlane :أو',
+
+    // Dry-run
+    dryRunPrefix: '[DRY-RUN]',
+    dryRunBuild: '[DRY-RUN] flutter build appbundle --release',
+    dryRunUploadApi: '[DRY-RUN] Google Play API: رفع AAB إلى مسار {track}',
+    dryRunUploadSupply: '[DRY-RUN] fastlane supply --aab {path} --track {track}',
+    dryRunValidate: '[DRY-RUN] التحقق من بيانات Google Play',
+    dryRunVersionCode: '[DRY-RUN] استعلام مسارات Google Play للتحقق من رمز الإصدار',
+
+    // Completion
+    bellAlert: '!تم',
+  },
 };
 
 export default ar;

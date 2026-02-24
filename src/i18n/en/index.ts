@@ -179,6 +179,108 @@ const en: BaseTranslation = {
     // Completion
     bellAlert: 'Done!',
   },
+  android: {
+    // Pre-build confirmation
+    confirmBuildTitle: 'Android Build',
+    confirmVersion: 'Version: {version:string}',
+    confirmPlatform: 'Platform: Android (Google Play)',
+    confirmTrack: 'Track: {track:string}',
+    confirmProceed: 'Start build?',
+
+    // Build stages
+    buildStarting: 'Building Android app...',
+    stageCompiling: 'compiling',
+    stageBundling: 'bundling',
+    stagePackaging: 'packaging',
+
+    // Build success summary
+    buildSuccess: 'Build complete',
+    aabPath: 'AAB: {path:string}',
+    aabSize: 'Size: {size:string}',
+    buildTime: 'Time: {time:string}',
+
+    // Build warnings
+    warningsTitle: 'Warnings:',
+
+    // Upload method selection
+    uploadMethodTitle: 'Select upload method:',
+    uploadMethodSupply: 'fastlane supply',
+    uploadMethodApi: 'Google Play API (direct)',
+
+    // Pre-upload confirmation
+    confirmUpload: 'Proceed to upload? (sends to Google Play)',
+
+    // Upload stages
+    uploadStarting: 'Uploading to Google Play...',
+    stageValidating: 'validating',
+    stageUploading: 'uploading',
+    stageProcessing: 'processing',
+
+    // Upload success summary
+    uploadSuccess: 'Upload complete',
+    uploadVersion: 'Version: {version:string}',
+    uploadVersionCode: 'versionCode: {code:string}',
+    uploadPlatform: 'Platform: Android',
+    uploadTrack: 'Track: {track:string}',
+    uploadBuildTime: 'Build time: {time:string}',
+    uploadUploadTime: 'Upload time: {time:string}',
+    uploadAabSize: 'AAB size: {size:string}',
+
+    // Error messages
+    buildFailed: 'Build failed',
+    uploadFailed: 'Upload failed',
+    retryOrCancel: 'Retry upload or cancel?',
+    retryChoice: 'Retry',
+    cancelChoice: 'Cancel',
+    logSaved: 'Full output saved to: {path:string}',
+
+    // Actionable error suggestions
+    errorKeystore: 'Check your Android keystore configuration in android/key.properties.',
+    errorNetwork: 'Check your internet connection and try again.',
+    errorAuth: 'Check your Service Account JSON key file and Play Console permissions.',
+    errorVersion: 'Check versionCode — Google Play requires unique codes across all tracks.',
+    errorGeneric: 'See the log file above for details.',
+
+    // Credential prompts
+    credentialMissing: 'Service Account JSON key not found. To create one:',
+    credentialInstructions: '1. Go to Google Cloud Console > IAM & Admin > Service Accounts\n2. Create a service account or select an existing one\n3. Create a JSON key and download it\n4. In Play Console: Users and permissions > Invite the service account email\n5. Grant "Release to production" and "Release to testing tracks" permissions',
+    credentialPromptPath: 'Enter the Service Account JSON key file path:',
+    credentialInvalid: 'Credential validation failed: {error:string}',
+    credentialValid: 'Credentials verified.',
+
+    // First-time upload guidance
+    firstUploadTitle: 'First Upload Required',
+    firstUploadMessage: 'This app hasn\'t been published to Google Play yet.\nThe first upload must be done manually through the Play Console:',
+    firstUploadSteps: '1. Go to https://play.google.com/console\n2. Click "Create app" and fill in the app details\n3. Navigate to: Release > Testing > Internal testing\n4. Click "Create new release"\n5. Upload your AAB file manually (build it first with: flutter build appbundle --release)\n   The AAB is at: build/app/outputs/bundle/release/app.aab\n6. Complete the release and submit\n7. After your first upload is approved, re-run this command to upload future versions',
+    firstUploadServiceAccount: 'Note: Your Service Account must be granted access in Play Console:\n   Users and permissions > Invite new users > [service-account-email]\n   Permissions: Release to production, releases to testing',
+
+    // versionCode validation
+    versionCodeConflict: 'versionCode conflict: current {current:string} <= max across tracks {max:string} (in {track:string})',
+    versionCodeSuggested: 'Suggested: {suggested:string}',
+    versionCodeAccept: 'Continue with versionCode {code:string}?',
+    versionCodeBlocked: 'Cannot verify versionCode — Google Play API is unreachable. Upload blocked.',
+
+    // Track selection
+    trackFlag: 'Upload track: internal|alpha|beta|production',
+
+    // Missing config prompts
+    promptPackageName: 'Enter Android package name (e.g., com.example.app):',
+
+    // Fastlane errors
+    fastlaneNotInstalled: 'Fastlane is not installed.',
+    fastlaneInstallInstructions: 'Install with: gem install fastlane\nOr: brew install fastlane',
+
+    // Dry-run
+    dryRunPrefix: '[DRY-RUN]',
+    dryRunBuild: '[DRY-RUN] flutter build appbundle --release',
+    dryRunUploadApi: '[DRY-RUN] Google Play API: upload AAB to {track:string} track',
+    dryRunUploadSupply: '[DRY-RUN] fastlane supply --aab {path:string} --track {track:string}',
+    dryRunValidate: '[DRY-RUN] Validating Google Play credentials',
+    dryRunVersionCode: '[DRY-RUN] Querying Google Play tracks for versionCode validation',
+
+    // Completion
+    bellAlert: 'Done!',
+  },
 };
 
 export default en;

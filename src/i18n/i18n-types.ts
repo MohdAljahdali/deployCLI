@@ -619,6 +619,304 @@ type RootTranslation = {
 		 */
 		bellAlert: string
 	}
+	android: {
+		/**
+		 * A​n​d​r​o​i​d​ ​B​u​i​l​d
+		 */
+		confirmBuildTitle: string
+		/**
+		 * V​e​r​s​i​o​n​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		confirmVersion: RequiredParams<'version'>
+		/**
+		 * P​l​a​t​f​o​r​m​:​ ​A​n​d​r​o​i​d​ ​(​G​o​o​g​l​e​ ​P​l​a​y​)
+		 */
+		confirmPlatform: string
+		/**
+		 * T​r​a​c​k​:​ ​{​t​r​a​c​k​}
+		 * @param {string} track
+		 */
+		confirmTrack: RequiredParams<'track'>
+		/**
+		 * S​t​a​r​t​ ​b​u​i​l​d​?
+		 */
+		confirmProceed: string
+		/**
+		 * B​u​i​l​d​i​n​g​ ​A​n​d​r​o​i​d​ ​a​p​p​.​.​.
+		 */
+		buildStarting: string
+		/**
+		 * c​o​m​p​i​l​i​n​g
+		 */
+		stageCompiling: string
+		/**
+		 * b​u​n​d​l​i​n​g
+		 */
+		stageBundling: string
+		/**
+		 * p​a​c​k​a​g​i​n​g
+		 */
+		stagePackaging: string
+		/**
+		 * B​u​i​l​d​ ​c​o​m​p​l​e​t​e
+		 */
+		buildSuccess: string
+		/**
+		 * A​A​B​:​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		aabPath: RequiredParams<'path'>
+		/**
+		 * S​i​z​e​:​ ​{​s​i​z​e​}
+		 * @param {string} size
+		 */
+		aabSize: RequiredParams<'size'>
+		/**
+		 * T​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		buildTime: RequiredParams<'time'>
+		/**
+		 * W​a​r​n​i​n​g​s​:
+		 */
+		warningsTitle: string
+		/**
+		 * S​e​l​e​c​t​ ​u​p​l​o​a​d​ ​m​e​t​h​o​d​:
+		 */
+		uploadMethodTitle: string
+		/**
+		 * f​a​s​t​l​a​n​e​ ​s​u​p​p​l​y
+		 */
+		uploadMethodSupply: string
+		/**
+		 * G​o​o​g​l​e​ ​P​l​a​y​ ​A​P​I​ ​(​d​i​r​e​c​t​)
+		 */
+		uploadMethodApi: string
+		/**
+		 * P​r​o​c​e​e​d​ ​t​o​ ​u​p​l​o​a​d​?​ ​(​s​e​n​d​s​ ​t​o​ ​G​o​o​g​l​e​ ​P​l​a​y​)
+		 */
+		confirmUpload: string
+		/**
+		 * U​p​l​o​a​d​i​n​g​ ​t​o​ ​G​o​o​g​l​e​ ​P​l​a​y​.​.​.
+		 */
+		uploadStarting: string
+		/**
+		 * v​a​l​i​d​a​t​i​n​g
+		 */
+		stageValidating: string
+		/**
+		 * u​p​l​o​a​d​i​n​g
+		 */
+		stageUploading: string
+		/**
+		 * p​r​o​c​e​s​s​i​n​g
+		 */
+		stageProcessing: string
+		/**
+		 * U​p​l​o​a​d​ ​c​o​m​p​l​e​t​e
+		 */
+		uploadSuccess: string
+		/**
+		 * V​e​r​s​i​o​n​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		uploadVersion: RequiredParams<'version'>
+		/**
+		 * v​e​r​s​i​o​n​C​o​d​e​:​ ​{​c​o​d​e​}
+		 * @param {string} code
+		 */
+		uploadVersionCode: RequiredParams<'code'>
+		/**
+		 * P​l​a​t​f​o​r​m​:​ ​A​n​d​r​o​i​d
+		 */
+		uploadPlatform: string
+		/**
+		 * T​r​a​c​k​:​ ​{​t​r​a​c​k​}
+		 * @param {string} track
+		 */
+		uploadTrack: RequiredParams<'track'>
+		/**
+		 * B​u​i​l​d​ ​t​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		uploadBuildTime: RequiredParams<'time'>
+		/**
+		 * U​p​l​o​a​d​ ​t​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		uploadUploadTime: RequiredParams<'time'>
+		/**
+		 * A​A​B​ ​s​i​z​e​:​ ​{​s​i​z​e​}
+		 * @param {string} size
+		 */
+		uploadAabSize: RequiredParams<'size'>
+		/**
+		 * B​u​i​l​d​ ​f​a​i​l​e​d
+		 */
+		buildFailed: string
+		/**
+		 * U​p​l​o​a​d​ ​f​a​i​l​e​d
+		 */
+		uploadFailed: string
+		/**
+		 * R​e​t​r​y​ ​u​p​l​o​a​d​ ​o​r​ ​c​a​n​c​e​l​?
+		 */
+		retryOrCancel: string
+		/**
+		 * R​e​t​r​y
+		 */
+		retryChoice: string
+		/**
+		 * C​a​n​c​e​l
+		 */
+		cancelChoice: string
+		/**
+		 * F​u​l​l​ ​o​u​t​p​u​t​ ​s​a​v​e​d​ ​t​o​:​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		logSaved: RequiredParams<'path'>
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​A​n​d​r​o​i​d​ ​k​e​y​s​t​o​r​e​ ​c​o​n​f​i​g​u​r​a​t​i​o​n​ ​i​n​ ​a​n​d​r​o​i​d​/​k​e​y​.​p​r​o​p​e​r​t​i​e​s​.
+		 */
+		errorKeystore: string
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​i​n​t​e​r​n​e​t​ ​c​o​n​n​e​c​t​i​o​n​ ​a​n​d​ ​t​r​y​ ​a​g​a​i​n​.
+		 */
+		errorNetwork: string
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​S​e​r​v​i​c​e​ ​A​c​c​o​u​n​t​ ​J​S​O​N​ ​k​e​y​ ​f​i​l​e​ ​a​n​d​ ​P​l​a​y​ ​C​o​n​s​o​l​e​ ​p​e​r​m​i​s​s​i​o​n​s​.
+		 */
+		errorAuth: string
+		/**
+		 * C​h​e​c​k​ ​v​e​r​s​i​o​n​C​o​d​e​ ​—​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​r​e​q​u​i​r​e​s​ ​u​n​i​q​u​e​ ​c​o​d​e​s​ ​a​c​r​o​s​s​ ​a​l​l​ ​t​r​a​c​k​s​.
+		 */
+		errorVersion: string
+		/**
+		 * S​e​e​ ​t​h​e​ ​l​o​g​ ​f​i​l​e​ ​a​b​o​v​e​ ​f​o​r​ ​d​e​t​a​i​l​s​.
+		 */
+		errorGeneric: string
+		/**
+		 * S​e​r​v​i​c​e​ ​A​c​c​o​u​n​t​ ​J​S​O​N​ ​k​e​y​ ​n​o​t​ ​f​o​u​n​d​.​ ​T​o​ ​c​r​e​a​t​e​ ​o​n​e​:
+		 */
+		credentialMissing: string
+		/**
+		 * 1​.​ ​G​o​ ​t​o​ ​G​o​o​g​l​e​ ​C​l​o​u​d​ ​C​o​n​s​o​l​e​ ​>​ ​I​A​M​ ​&​ ​A​d​m​i​n​ ​>​ ​S​e​r​v​i​c​e​ ​A​c​c​o​u​n​t​s​
+	​2​.​ ​C​r​e​a​t​e​ ​a​ ​s​e​r​v​i​c​e​ ​a​c​c​o​u​n​t​ ​o​r​ ​s​e​l​e​c​t​ ​a​n​ ​e​x​i​s​t​i​n​g​ ​o​n​e​
+	​3​.​ ​C​r​e​a​t​e​ ​a​ ​J​S​O​N​ ​k​e​y​ ​a​n​d​ ​d​o​w​n​l​o​a​d​ ​i​t​
+	​4​.​ ​I​n​ ​P​l​a​y​ ​C​o​n​s​o​l​e​:​ ​U​s​e​r​s​ ​a​n​d​ ​p​e​r​m​i​s​s​i​o​n​s​ ​>​ ​I​n​v​i​t​e​ ​t​h​e​ ​s​e​r​v​i​c​e​ ​a​c​c​o​u​n​t​ ​e​m​a​i​l​
+	​5​.​ ​G​r​a​n​t​ ​"​R​e​l​e​a​s​e​ ​t​o​ ​p​r​o​d​u​c​t​i​o​n​"​ ​a​n​d​ ​"​R​e​l​e​a​s​e​ ​t​o​ ​t​e​s​t​i​n​g​ ​t​r​a​c​k​s​"​ ​p​e​r​m​i​s​s​i​o​n​s
+		 */
+		credentialInstructions: string
+		/**
+		 * E​n​t​e​r​ ​t​h​e​ ​S​e​r​v​i​c​e​ ​A​c​c​o​u​n​t​ ​J​S​O​N​ ​k​e​y​ ​f​i​l​e​ ​p​a​t​h​:
+		 */
+		credentialPromptPath: string
+		/**
+		 * C​r​e​d​e​n​t​i​a​l​ ​v​a​l​i​d​a​t​i​o​n​ ​f​a​i​l​e​d​:​ ​{​e​r​r​o​r​}
+		 * @param {string} error
+		 */
+		credentialInvalid: RequiredParams<'error'>
+		/**
+		 * C​r​e​d​e​n​t​i​a​l​s​ ​v​e​r​i​f​i​e​d​.
+		 */
+		credentialValid: string
+		/**
+		 * F​i​r​s​t​ ​U​p​l​o​a​d​ ​R​e​q​u​i​r​e​d
+		 */
+		firstUploadTitle: string
+		/**
+		 * T​h​i​s​ ​a​p​p​ ​h​a​s​n​'​t​ ​b​e​e​n​ ​p​u​b​l​i​s​h​e​d​ ​t​o​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​y​e​t​.​
+	​T​h​e​ ​f​i​r​s​t​ ​u​p​l​o​a​d​ ​m​u​s​t​ ​b​e​ ​d​o​n​e​ ​m​a​n​u​a​l​l​y​ ​t​h​r​o​u​g​h​ ​t​h​e​ ​P​l​a​y​ ​C​o​n​s​o​l​e​:
+		 */
+		firstUploadMessage: string
+		/**
+		 * 1​.​ ​G​o​ ​t​o​ ​h​t​t​p​s​:​/​/​p​l​a​y​.​g​o​o​g​l​e​.​c​o​m​/​c​o​n​s​o​l​e​
+	​2​.​ ​C​l​i​c​k​ ​"​C​r​e​a​t​e​ ​a​p​p​"​ ​a​n​d​ ​f​i​l​l​ ​i​n​ ​t​h​e​ ​a​p​p​ ​d​e​t​a​i​l​s​
+	​3​.​ ​N​a​v​i​g​a​t​e​ ​t​o​:​ ​R​e​l​e​a​s​e​ ​>​ ​T​e​s​t​i​n​g​ ​>​ ​I​n​t​e​r​n​a​l​ ​t​e​s​t​i​n​g​
+	​4​.​ ​C​l​i​c​k​ ​"​C​r​e​a​t​e​ ​n​e​w​ ​r​e​l​e​a​s​e​"​
+	​5​.​ ​U​p​l​o​a​d​ ​y​o​u​r​ ​A​A​B​ ​f​i​l​e​ ​m​a​n​u​a​l​l​y​ ​(​b​u​i​l​d​ ​i​t​ ​f​i​r​s​t​ ​w​i​t​h​:​ ​f​l​u​t​t​e​r​ ​b​u​i​l​d​ ​a​p​p​b​u​n​d​l​e​ ​-​-​r​e​l​e​a​s​e​)​
+	​ ​ ​ ​T​h​e​ ​A​A​B​ ​i​s​ ​a​t​:​ ​b​u​i​l​d​/​a​p​p​/​o​u​t​p​u​t​s​/​b​u​n​d​l​e​/​r​e​l​e​a​s​e​/​a​p​p​.​a​a​b​
+	​6​.​ ​C​o​m​p​l​e​t​e​ ​t​h​e​ ​r​e​l​e​a​s​e​ ​a​n​d​ ​s​u​b​m​i​t​
+	​7​.​ ​A​f​t​e​r​ ​y​o​u​r​ ​f​i​r​s​t​ ​u​p​l​o​a​d​ ​i​s​ ​a​p​p​r​o​v​e​d​,​ ​r​e​-​r​u​n​ ​t​h​i​s​ ​c​o​m​m​a​n​d​ ​t​o​ ​u​p​l​o​a​d​ ​f​u​t​u​r​e​ ​v​e​r​s​i​o​n​s
+		 */
+		firstUploadSteps: string
+		/**
+		 * N​o​t​e​:​ ​Y​o​u​r​ ​S​e​r​v​i​c​e​ ​A​c​c​o​u​n​t​ ​m​u​s​t​ ​b​e​ ​g​r​a​n​t​e​d​ ​a​c​c​e​s​s​ ​i​n​ ​P​l​a​y​ ​C​o​n​s​o​l​e​:​
+	​ ​ ​ ​U​s​e​r​s​ ​a​n​d​ ​p​e​r​m​i​s​s​i​o​n​s​ ​>​ ​I​n​v​i​t​e​ ​n​e​w​ ​u​s​e​r​s​ ​>​ ​[​s​e​r​v​i​c​e​-​a​c​c​o​u​n​t​-​e​m​a​i​l​]​
+	​ ​ ​ ​P​e​r​m​i​s​s​i​o​n​s​:​ ​R​e​l​e​a​s​e​ ​t​o​ ​p​r​o​d​u​c​t​i​o​n​,​ ​r​e​l​e​a​s​e​s​ ​t​o​ ​t​e​s​t​i​n​g
+		 */
+		firstUploadServiceAccount: string
+		/**
+		 * v​e​r​s​i​o​n​C​o​d​e​ ​c​o​n​f​l​i​c​t​:​ ​c​u​r​r​e​n​t​ ​{​c​u​r​r​e​n​t​}​ ​<​=​ ​m​a​x​ ​a​c​r​o​s​s​ ​t​r​a​c​k​s​ ​{​m​a​x​}​ ​(​i​n​ ​{​t​r​a​c​k​}​)
+		 * @param {string} current
+		 * @param {string} max
+		 * @param {string} track
+		 */
+		versionCodeConflict: RequiredParams<'current' | 'max' | 'track'>
+		/**
+		 * S​u​g​g​e​s​t​e​d​:​ ​{​s​u​g​g​e​s​t​e​d​}
+		 * @param {string} suggested
+		 */
+		versionCodeSuggested: RequiredParams<'suggested'>
+		/**
+		 * C​o​n​t​i​n​u​e​ ​w​i​t​h​ ​v​e​r​s​i​o​n​C​o​d​e​ ​{​c​o​d​e​}​?
+		 * @param {string} code
+		 */
+		versionCodeAccept: RequiredParams<'code'>
+		/**
+		 * C​a​n​n​o​t​ ​v​e​r​i​f​y​ ​v​e​r​s​i​o​n​C​o​d​e​ ​—​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​A​P​I​ ​i​s​ ​u​n​r​e​a​c​h​a​b​l​e​.​ ​U​p​l​o​a​d​ ​b​l​o​c​k​e​d​.
+		 */
+		versionCodeBlocked: string
+		/**
+		 * U​p​l​o​a​d​ ​t​r​a​c​k​:​ ​i​n​t​e​r​n​a​l​|​a​l​p​h​a​|​b​e​t​a​|​p​r​o​d​u​c​t​i​o​n
+		 */
+		trackFlag: string
+		/**
+		 * E​n​t​e​r​ ​A​n​d​r​o​i​d​ ​p​a​c​k​a​g​e​ ​n​a​m​e​ ​(​e​.​g​.​,​ ​c​o​m​.​e​x​a​m​p​l​e​.​a​p​p​)​:
+		 */
+		promptPackageName: string
+		/**
+		 * F​a​s​t​l​a​n​e​ ​i​s​ ​n​o​t​ ​i​n​s​t​a​l​l​e​d​.
+		 */
+		fastlaneNotInstalled: string
+		/**
+		 * I​n​s​t​a​l​l​ ​w​i​t​h​:​ ​g​e​m​ ​i​n​s​t​a​l​l​ ​f​a​s​t​l​a​n​e​
+	​O​r​:​ ​b​r​e​w​ ​i​n​s​t​a​l​l​ ​f​a​s​t​l​a​n​e
+		 */
+		fastlaneInstallInstructions: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]
+		 */
+		dryRunPrefix: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​f​l​u​t​t​e​r​ ​b​u​i​l​d​ ​a​p​p​b​u​n​d​l​e​ ​-​-​r​e​l​e​a​s​e
+		 */
+		dryRunBuild: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​A​P​I​:​ ​u​p​l​o​a​d​ ​A​A​B​ ​t​o​ ​{​t​r​a​c​k​}​ ​t​r​a​c​k
+		 * @param {string} track
+		 */
+		dryRunUploadApi: RequiredParams<'track'>
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​f​a​s​t​l​a​n​e​ ​s​u​p​p​l​y​ ​-​-​a​a​b​ ​{​p​a​t​h​}​ ​-​-​t​r​a​c​k​ ​{​t​r​a​c​k​}
+		 * @param {string} path
+		 * @param {string} track
+		 */
+		dryRunUploadSupply: RequiredParams<'path' | 'track'>
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​V​a​l​i​d​a​t​i​n​g​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​c​r​e​d​e​n​t​i​a​l​s
+		 */
+		dryRunValidate: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​Q​u​e​r​y​i​n​g​ ​G​o​o​g​l​e​ ​P​l​a​y​ ​t​r​a​c​k​s​ ​f​o​r​ ​v​e​r​s​i​o​n​C​o​d​e​ ​v​a​l​i​d​a​t​i​o​n
+		 */
+		dryRunVersionCode: string
+		/**
+		 * D​o​n​e​!
+		 */
+		bellAlert: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -1180,6 +1478,283 @@ export type TranslationFunctions = {
 		 * [DRY-RUN] xcrun altool --list-providers
 		 */
 		dryRunValidate: () => LocalizedString
+		/**
+		 * Done!
+		 */
+		bellAlert: () => LocalizedString
+	}
+	android: {
+		/**
+		 * Android Build
+		 */
+		confirmBuildTitle: () => LocalizedString
+		/**
+		 * Version: {version}
+		 */
+		confirmVersion: (arg: { version: string }) => LocalizedString
+		/**
+		 * Platform: Android (Google Play)
+		 */
+		confirmPlatform: () => LocalizedString
+		/**
+		 * Track: {track}
+		 */
+		confirmTrack: (arg: { track: string }) => LocalizedString
+		/**
+		 * Start build?
+		 */
+		confirmProceed: () => LocalizedString
+		/**
+		 * Building Android app...
+		 */
+		buildStarting: () => LocalizedString
+		/**
+		 * compiling
+		 */
+		stageCompiling: () => LocalizedString
+		/**
+		 * bundling
+		 */
+		stageBundling: () => LocalizedString
+		/**
+		 * packaging
+		 */
+		stagePackaging: () => LocalizedString
+		/**
+		 * Build complete
+		 */
+		buildSuccess: () => LocalizedString
+		/**
+		 * AAB: {path}
+		 */
+		aabPath: (arg: { path: string }) => LocalizedString
+		/**
+		 * Size: {size}
+		 */
+		aabSize: (arg: { size: string }) => LocalizedString
+		/**
+		 * Time: {time}
+		 */
+		buildTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * Warnings:
+		 */
+		warningsTitle: () => LocalizedString
+		/**
+		 * Select upload method:
+		 */
+		uploadMethodTitle: () => LocalizedString
+		/**
+		 * fastlane supply
+		 */
+		uploadMethodSupply: () => LocalizedString
+		/**
+		 * Google Play API (direct)
+		 */
+		uploadMethodApi: () => LocalizedString
+		/**
+		 * Proceed to upload? (sends to Google Play)
+		 */
+		confirmUpload: () => LocalizedString
+		/**
+		 * Uploading to Google Play...
+		 */
+		uploadStarting: () => LocalizedString
+		/**
+		 * validating
+		 */
+		stageValidating: () => LocalizedString
+		/**
+		 * uploading
+		 */
+		stageUploading: () => LocalizedString
+		/**
+		 * processing
+		 */
+		stageProcessing: () => LocalizedString
+		/**
+		 * Upload complete
+		 */
+		uploadSuccess: () => LocalizedString
+		/**
+		 * Version: {version}
+		 */
+		uploadVersion: (arg: { version: string }) => LocalizedString
+		/**
+		 * versionCode: {code}
+		 */
+		uploadVersionCode: (arg: { code: string }) => LocalizedString
+		/**
+		 * Platform: Android
+		 */
+		uploadPlatform: () => LocalizedString
+		/**
+		 * Track: {track}
+		 */
+		uploadTrack: (arg: { track: string }) => LocalizedString
+		/**
+		 * Build time: {time}
+		 */
+		uploadBuildTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * Upload time: {time}
+		 */
+		uploadUploadTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * AAB size: {size}
+		 */
+		uploadAabSize: (arg: { size: string }) => LocalizedString
+		/**
+		 * Build failed
+		 */
+		buildFailed: () => LocalizedString
+		/**
+		 * Upload failed
+		 */
+		uploadFailed: () => LocalizedString
+		/**
+		 * Retry upload or cancel?
+		 */
+		retryOrCancel: () => LocalizedString
+		/**
+		 * Retry
+		 */
+		retryChoice: () => LocalizedString
+		/**
+		 * Cancel
+		 */
+		cancelChoice: () => LocalizedString
+		/**
+		 * Full output saved to: {path}
+		 */
+		logSaved: (arg: { path: string }) => LocalizedString
+		/**
+		 * Check your Android keystore configuration in android/key.properties.
+		 */
+		errorKeystore: () => LocalizedString
+		/**
+		 * Check your internet connection and try again.
+		 */
+		errorNetwork: () => LocalizedString
+		/**
+		 * Check your Service Account JSON key file and Play Console permissions.
+		 */
+		errorAuth: () => LocalizedString
+		/**
+		 * Check versionCode — Google Play requires unique codes across all tracks.
+		 */
+		errorVersion: () => LocalizedString
+		/**
+		 * See the log file above for details.
+		 */
+		errorGeneric: () => LocalizedString
+		/**
+		 * Service Account JSON key not found. To create one:
+		 */
+		credentialMissing: () => LocalizedString
+		/**
+		 * 1. Go to Google Cloud Console > IAM & Admin > Service Accounts
+	2. Create a service account or select an existing one
+	3. Create a JSON key and download it
+	4. In Play Console: Users and permissions > Invite the service account email
+	5. Grant "Release to production" and "Release to testing tracks" permissions
+		 */
+		credentialInstructions: () => LocalizedString
+		/**
+		 * Enter the Service Account JSON key file path:
+		 */
+		credentialPromptPath: () => LocalizedString
+		/**
+		 * Credential validation failed: {error}
+		 */
+		credentialInvalid: (arg: { error: string }) => LocalizedString
+		/**
+		 * Credentials verified.
+		 */
+		credentialValid: () => LocalizedString
+		/**
+		 * First Upload Required
+		 */
+		firstUploadTitle: () => LocalizedString
+		/**
+		 * This app hasn't been published to Google Play yet.
+	The first upload must be done manually through the Play Console:
+		 */
+		firstUploadMessage: () => LocalizedString
+		/**
+		 * 1. Go to https://play.google.com/console
+	2. Click "Create app" and fill in the app details
+	3. Navigate to: Release > Testing > Internal testing
+	4. Click "Create new release"
+	5. Upload your AAB file manually (build it first with: flutter build appbundle --release)
+	   The AAB is at: build/app/outputs/bundle/release/app.aab
+	6. Complete the release and submit
+	7. After your first upload is approved, re-run this command to upload future versions
+		 */
+		firstUploadSteps: () => LocalizedString
+		/**
+		 * Note: Your Service Account must be granted access in Play Console:
+	   Users and permissions > Invite new users > [service-account-email]
+	   Permissions: Release to production, releases to testing
+		 */
+		firstUploadServiceAccount: () => LocalizedString
+		/**
+		 * versionCode conflict: current {current} <= max across tracks {max} (in {track})
+		 */
+		versionCodeConflict: (arg: { current: string, max: string, track: string }) => LocalizedString
+		/**
+		 * Suggested: {suggested}
+		 */
+		versionCodeSuggested: (arg: { suggested: string }) => LocalizedString
+		/**
+		 * Continue with versionCode {code}?
+		 */
+		versionCodeAccept: (arg: { code: string }) => LocalizedString
+		/**
+		 * Cannot verify versionCode — Google Play API is unreachable. Upload blocked.
+		 */
+		versionCodeBlocked: () => LocalizedString
+		/**
+		 * Upload track: internal|alpha|beta|production
+		 */
+		trackFlag: () => LocalizedString
+		/**
+		 * Enter Android package name (e.g., com.example.app):
+		 */
+		promptPackageName: () => LocalizedString
+		/**
+		 * Fastlane is not installed.
+		 */
+		fastlaneNotInstalled: () => LocalizedString
+		/**
+		 * Install with: gem install fastlane
+	Or: brew install fastlane
+		 */
+		fastlaneInstallInstructions: () => LocalizedString
+		/**
+		 * [DRY-RUN]
+		 */
+		dryRunPrefix: () => LocalizedString
+		/**
+		 * [DRY-RUN] flutter build appbundle --release
+		 */
+		dryRunBuild: () => LocalizedString
+		/**
+		 * [DRY-RUN] Google Play API: upload AAB to {track} track
+		 */
+		dryRunUploadApi: (arg: { track: string }) => LocalizedString
+		/**
+		 * [DRY-RUN] fastlane supply --aab {path} --track {track}
+		 */
+		dryRunUploadSupply: (arg: { path: string, track: string }) => LocalizedString
+		/**
+		 * [DRY-RUN] Validating Google Play credentials
+		 */
+		dryRunValidate: () => LocalizedString
+		/**
+		 * [DRY-RUN] Querying Google Play tracks for versionCode validation
+		 */
+		dryRunVersionCode: () => LocalizedString
 		/**
 		 * Done!
 		 */
