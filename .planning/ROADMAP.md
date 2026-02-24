@@ -48,7 +48,10 @@ Plans:
   3. The CLI remembers the last bump type per project and pre-selects it as the default in the version selection prompt
   4. If the current build number is less than or equal to the last published build number stored in config, the CLI auto-corrects it and informs the user
   5. The CLI shows a warning (non-blocking) when git commits since the last tag include conventional commit types that suggest a higher bump level than selected
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 02-01-PLAN.md — Version data layer: config type extensions, pubspec read/write, bump computation, git analysis
+- [ ] 02-02-PLAN.md — Version command: i18n strings, interactive bump flow, CLI registration
 
 ### Phase 3: iOS Build and Upload
 **Goal**: Users can build a Flutter iOS app and upload it to TestFlight with one command, with robust error detection regardless of xcrun altool's exit code behavior
@@ -116,7 +119,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-02-23 |
-| 2. Version Management | 0/TBD | Not started | - |
+| 2. Version Management | 0/2 | In progress | - |
 | 3. iOS Build and Upload | 0/TBD | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
 | 5. TUI and Deployment Flows | 0/TBD | Not started | - |
