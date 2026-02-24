@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 4 - Android Build and Upload (next)
+**Current focus:** Phase 4 - Android Build and Upload (in progress)
 
 ## Current Position
 
-Phase: 3 of 7 (iOS Build and Upload) — COMPLETE
-Plan: 3 of 3 in current phase (3 complete)
-Status: Phase 3 complete, ready for Phase 4
-Last activity: 2026-02-24 — Phase 3 Plan 3 complete (ios.ts command handler: full build-to-TestFlight CLI flow with auth selection, confirmation gates, retry/cancel, dry-run mode)
+Phase: 4 of 7 (Android Build and Upload) — IN PROGRESS
+Plan: 2 of 3 in current phase (2 complete)
+Status: Phase 4 Plans 1-2 complete, Plan 3 (android.ts command handler) remaining
+Last activity: 2026-02-24 — Phase 4 Plan 2 complete (android-build.ts + android-upload.ts: Flutter AAB build with multi-stage spinner, Google Play API edit workflow upload, fastlane supply alternative)
 
-Progress: [████░░░░░░] 43%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -30,14 +30,15 @@ Progress: [████░░░░░░] 43%
 | 01-foundation | 3/3 | 13 min | 4 min |
 | 02-version-management | 2/2 | 13 min | 6.5 min |
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
+| 04-android-build-and-upload | 2/3 | 3 min (so far) | ~1.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (10m), 02-02 (3m), 03-01 (3m), 03-02 (3m), 03-03 (2m)
-- Trend: stable (accelerating slightly)
+- Last 5 plans: 02-02 (3m), 03-01 (3m), 03-02 (3m), 03-03 (2m), 04-02 (3m)
+- Trend: stable (fast execution)
 
-**Total plans completed: 6**
-**Average duration: 3.5 min**
-**Total execution time: ~0.35 hours**
+**Total plans completed: 8**
+**Average duration: 3.4 min**
+**Total execution time: ~0.38 hours**
 
 *Updated after each plan completion*
 
@@ -81,6 +82,12 @@ Recent decisions affecting current work:
 - [Phase 03-ios-build-and-upload]: i18n-types.ts auto-generated file committed with ios.ts — was regenerated from Plan 01 ios namespace but not yet committed
 - [Phase 03-ios-build-and-upload]: Fastlane upload requires API key auth only — app-password + Fastlane combination exits with error, altool supports both auth methods
 - [Phase 03-ios-build-and-upload]: Dry-run mock BuildResult uses placeholder path and dash strings for size/time to allow upload dry-run display without real build
+- [04-02]: googleapis installed as new dependency for Google Play Developer API (edits workflow for upload and versionCode validation)
+- [04-02]: formatElapsed and formatFileSize duplicated in android-build.ts (not imported from ios-build.ts) to avoid circular dependencies — same pattern as ios modules
+- [04-02]: createReadStream from Node.js built-in fs (not fs-extra) for googleapis media.body — requires a Readable stream
+- [04-02]: AAB path is fixed (build/app/outputs/bundle/release/app.aab) unlike IPA which requires readdir — direct pathExists check sufficient
+- [04-02]: Uncommitted edits deleted in catch block (not finally) to prevent edit accumulation — Google Play limits concurrent uncommitted edits to ~100
+- [04-02]: All four --skip_upload_* flags required for fastlane supply — without them supply fails looking for a fastlane/ directory
 
 ### Pending Todos
 
@@ -95,5 +102,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-android-build-and-upload/04-CONTEXT.md
+Stopped at: Phase 4 Plan 2 complete (android-build.ts + android-upload.ts)
+Resume file: .planning/phases/04-android-build-and-upload/04-03-PLAN.md

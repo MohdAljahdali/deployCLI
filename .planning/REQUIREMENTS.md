@@ -46,9 +46,9 @@
 
 ### Android Build & Upload
 
-- [ ] **AND-01**: CLI builds Android app with `flutter build appbundle --release`
-- [ ] **AND-02**: CLI uploads AAB to Google Play internal track via fastlane supply
-- [ ] **AND-03**: CLI uploads AAB to Google Play production track for release command
+- [x] **AND-01**: CLI builds Android app with `flutter build appbundle --release`
+- [x] **AND-02**: CLI uploads AAB to Google Play internal track via fastlane supply
+- [x] **AND-03**: CLI uploads AAB to Google Play production track for release command
 - [ ] **AND-04**: CLI detects first-time upload scenario and shows clear guidance (manual first upload required)
 - [ ] **AND-05**: CLI validates versionCode is greater than max across all Google Play tracks
 - [ ] **AND-06**: User can deploy to Google Play only (android command)
@@ -146,9 +146,9 @@
 | IOS-03 | Phase 3 | Complete |
 | IOS-04 | Phase 3 | Complete |
 | IOS-05 | Phase 3 | Complete |
-| AND-01 | Phase 4 | Pending |
-| AND-02 | Phase 4 | Pending |
-| AND-03 | Phase 4 | Pending |
+| AND-01 | Phase 4 | Complete |
+| AND-02 | Phase 4 | Complete |
+| AND-03 | Phase 4 | Complete |
 | AND-04 | Phase 4 | Pending |
 | AND-05 | Phase 4 | Pending |
 | AND-06 | Phase 4 | Pending |
