@@ -80,5 +80,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 2 complete, verified, ready for Phase 3
-Resume file: .planning/ROADMAP.md
+Stopped at: Phase 3 context gathered
+Resume file: .planning/phases/03-ios-build-and-upload/03-CONTEXT.md
