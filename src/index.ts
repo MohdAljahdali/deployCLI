@@ -3,6 +3,7 @@ import { startup } from './startup.js';
 import { makeProjectsCommand } from './commands/projects.js';
 import { makeConfigCommand } from './commands/config.js';
 import { makeVersionCommand } from './commands/version.js';
+import { makeIosCommand } from './commands/ios.js';
 
 const program = new Command();
 
@@ -20,6 +21,7 @@ program
 program.addCommand(makeProjectsCommand());
 program.addCommand(makeConfigCommand());
 program.addCommand(makeVersionCommand());
+program.addCommand(makeIosCommand());
 
 // Default action (no subcommand): placeholder for Phase 5 TUI menu
 program
