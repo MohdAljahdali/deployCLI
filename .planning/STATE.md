@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 5 of 7 (TUI and Deployment Flows) — IN PROGRESS
-Plan: 2 of 4 in current phase (2 complete)
-Status: Phase 5 Plan 2 complete — iOS/Android deploy extraction, runCombinedDeployFlow orchestrator, beta/release commands delivered
-Last activity: 2026-02-24 — Phase 5 Plan 2 complete (deploy-ios.ts, deploy-android.ts, deploy-orchestrator.ts, beta.ts, release.ts)
+Plan: 3 of 4 in current phase (3 complete)
+Status: Phase 5 Plan 3 complete — TUI main menu, runVersionFlow extraction, bump shortcuts, all 12 commands wired
+Last activity: 2026-02-24 — Phase 5 Plan 3 complete (menu.ts, version.ts refactor, index.ts wiring)
 
-Progress: [████████░░] 67%
+Progress: [█████████░] 75%
 
 ## Performance Metrics
 
@@ -31,15 +31,15 @@ Progress: [████████░░] 67%
 | 02-version-management | 2/2 | 13 min | 6.5 min |
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
-| 05-tui-and-deployment-flows | 2/4 | 10 min | 5 min |
+| 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (6m), 04-02 (3m), 04-03 (2m), 05-01 (5m), 05-02 (5m)
+- Last 5 plans: 04-02 (3m), 04-03 (2m), 05-01 (5m), 05-02 (5m), 05-03 (4m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 11**
+**Total plans completed: 12**
 **Average duration: 3.8 min**
-**Total execution time: ~0.65 hours**
+**Total execution time: ~0.75 hours**
 
 *Updated after each plan completion*
 
@@ -103,6 +103,9 @@ Recent decisions affecting current work:
 - [05-02]: skipConfirmation:true used for orchestrator calls — skips per-platform confirmation/upload method prompts, uses altool/api as defaults for combined deploy
 - [05-02]: skipCredentialPrompt kept false in orchestrator calls — credential resolution happens inside each platform flow (orchestrator does not pre-validate)
 - [05-02]: Interactive version bump in orchestrator offers patch/minor/major only (not 'build') — custom semver handled via --version X.Y.Z flag
+- [Phase 05-tui-and-deployment-flows]: runVersionFlow extracted from makeVersionCommand — single implementation reused by both version command and TUI menu
+- [Phase 05-tui-and-deployment-flows]: bump command calls runVersionFlow directly — identical behavior to flutter-deploy version, not a redirect
+- [Phase 05-tui-and-deployment-flows]: menu.ts try/catch around handleMenuChoice — errors print and menu re-displays, never crashes out of TUI
 
 ### Pending Todos
 
@@ -117,5 +120,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 5 Plan 2 complete (05-02: deploy-ios.ts, deploy-android.ts, deploy-orchestrator.ts, beta.ts, release.ts)
-Resume file: .planning/phases/05-tui-and-deployment-flows/05-03-PLAN.md
+Stopped at: Phase 5 Plan 3 complete (05-03: menu.ts, version.ts runVersionFlow extraction, index.ts full command wiring)
+Resume file: .planning/phases/05-tui-and-deployment-flows/ (Plan 04 if it exists, or Phase 6)

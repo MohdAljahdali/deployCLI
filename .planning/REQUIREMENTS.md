@@ -69,8 +69,8 @@
 
 ### CLI Interface
 
-- [ ] **CLI-01**: Interactive TUI menu shown when CLI runs with no arguments (deployment types, version management, screenshots, project management, exit)
-- [ ] **CLI-02**: Direct commands: beta, release, ios, android, screenshots, version, bump, bump-patch, bump-minor, bump-major
+- [x] **CLI-01**: Interactive TUI menu shown when CLI runs with no arguments (deployment types, version management, screenshots, project management, exit)
+- [x] **CLI-02**: Direct commands: beta, release, ios, android, screenshots, version, bump, bump-patch, bump-minor, bump-major
 - [x] **CLI-03**: Flags: --dry-run, --version (patch|minor|major|keep|X.Y.Z), --platform (ios|android|all)
 - [x] **CLI-04**: Progress spinners during build and upload operations
 - [x] **CLI-05**: Actionable error messages with remediation hints for all failure modes
@@ -157,8 +157,8 @@
 | DEP-03 | Phase 5 | Complete |
 | DEP-04 | Phase 5 | Complete |
 | DEP-05 | Phase 5 | Complete |
-| CLI-01 | Phase 5 | Pending |
-| CLI-02 | Phase 5 | Pending |
+| CLI-01 | Phase 5 | Complete |
+| CLI-02 | Phase 5 | Complete |
 | CLI-03 | Phase 5 | Complete |
 | CLI-04 | Phase 5 | Complete |
 | CLI-05 | Phase 5 | Complete |
