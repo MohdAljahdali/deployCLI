@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 2 of 7 (Version Management)
-Plan: 1 of 3 in current phase (02-01 complete)
+Plan: 2 of 3 in current phase (02-02 complete)
 Status: Phase 2 in progress
-Last activity: 2026-02-24 — Completed 02-01 (version management data layer: pubspec, version computation, git analysis)
+Last activity: 2026-02-24 — Completed 02-02 (version command UI: interactive flow, bilingual i18n, CLI registration)
 
-Progress: [████░░░░░░] 19%
+Progress: [█████░░░░░] 29%
 
 ## Performance Metrics
 
@@ -28,10 +28,10 @@ Progress: [████░░░░░░] 19%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 | 13 min | 4 min |
-| 02-version-management | 1/3 | 10 min | 10 min |
+| 02-version-management | 2/2 | 13 min | 6.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (6m), 01-02 (4m), 01-03 (3m), 02-01 (10m)
+- Last 5 plans: 01-01 (6m), 01-02 (4m), 01-03 (3m), 02-01 (10m), 02-02 (3m)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -63,6 +63,9 @@ Recent decisions affecting current work:
 - [02-01]: String() coercion before split('+') in readPubspecVersion — js-yaml parses version:1.0 as JS number
 - [02-01]: analyzeCommits falls back to full history when sinceSha is stale (graceful degradation)
 - [02-01]: @types/semver installed as devDependency — semver@7 has no built-in TypeScript declarations
+- [Phase 02-02]: effectiveLastPublished passes raw maxPublished to computeBumpResult — not protectedBuild — to prevent double +1 counting
+- [Phase 02-02]: Custom bump type does not update lastBumpPreference — keeps previous preference
+- [Phase 02-02]: formatDeployDate local helper produces 'X days ago (Feb 22)' format — richer than formatTimeAgo from prompts.ts
 
 ### Pending Todos
 
@@ -77,5 +80,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 02-01-PLAN.md (version management data layer)
-Resume file: .planning/phases/02-version-management/02-02-PLAN.md
+Stopped at: Completed 02-02-PLAN.md (version command UI: interactive flow, bilingual i18n, CLI registration)
+Resume file: .planning/phases/02-version-management/02-03-PLAN.md

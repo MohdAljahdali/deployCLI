@@ -31,10 +31,10 @@
 - [x] **VER-06**: User can enter a custom version manually
 - [x] **VER-07**: CLI validates build number is greater than last published (stored in config)
 - [x] **VER-08**: CLI auto-fixes build number if current ≤ last published
-- [ ] **VER-09**: CLI remembers last bump type preference per project
-- [ ] **VER-10**: CLI shows version selection prompt with remembered default (skipped if --version flag provided)
+- [x] **VER-09**: CLI remembers last bump type preference per project
+- [x] **VER-10**: CLI shows version selection prompt with remembered default (skipped if --version flag provided)
 - [x] **VER-11**: CLI analyzes git commits since last tag and warns if bump level seems insufficient (feat → suggest minor, BREAKING → suggest major)
-- [ ] **VER-12**: Smart bump warning is informational only — does not block deployment
+- [x] **VER-12**: Smart bump warning is informational only — does not block deployment
 
 ### iOS Build & Upload
 
@@ -137,10 +137,10 @@
 | VER-06 | Phase 2 | Complete (02-01) |
 | VER-07 | Phase 2 | Complete (02-01) |
 | VER-08 | Phase 2 | Complete (02-01) |
-| VER-09 | Phase 2 | Pending |
-| VER-10 | Phase 2 | Pending |
+| VER-09 | Phase 2 | Complete |
+| VER-10 | Phase 2 | Complete |
 | VER-11 | Phase 2 | Complete (02-01) |
-| VER-12 | Phase 2 | Pending |
+| VER-12 | Phase 2 | Complete |
 | IOS-01 | Phase 3 | Pending |
 | IOS-02 | Phase 3 | Pending |
 | IOS-03 | Phase 3 | Pending |

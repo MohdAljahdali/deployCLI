@@ -13,7 +13,7 @@ Building a Node.js TypeScript CLI that replaces an existing bash deployment scri
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - TypeScript scaffold, bilingual i18n, per-project config, and environment prerequisite checks
-- [ ] **Phase 2: Version Management** - Read/write pubspec.yaml, semver bump operations, build number validation, smart bump warnings
+- [x] **Phase 2: Version Management** - Read/write pubspec.yaml, semver bump operations, build number validation, smart bump warnings (completed 2026-02-24)
 - [ ] **Phase 3: iOS Build and Upload** - flutter build ipa, xcrun altool upload, Fastlane pilot alternative, .p8 key bootstrap
 - [ ] **Phase 4: Android Build and Upload** - flutter build appbundle, fastlane supply upload, versionCode cross-track validation
 - [ ] **Phase 5: TUI and Deployment Flows** - Interactive main menu, combined beta/release commands, dry-run mode, deployment confirmation
@@ -48,10 +48,11 @@ Plans:
   3. The CLI remembers the last bump type per project and pre-selects it as the default in the version selection prompt
   4. If the current build number is less than or equal to the last published build number stored in config, the CLI auto-corrects it and informs the user
   5. The CLI shows a warning (non-blocking) when git commits since the last tag include conventional commit types that suggest a higher bump level than selected
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
 - [x] 02-01-PLAN.md — Version data layer: config type extensions, pubspec read/write, bump computation, git analysis
-- [ ] 02-02-PLAN.md — Version command: i18n strings, interactive bump flow, CLI registration
+- [x] 02-02-PLAN.md — Version command: i18n strings, interactive bump flow, CLI registration
+- [ ] 02-03-PLAN.md — (TBD)
 
 ### Phase 3: iOS Build and Upload
 **Goal**: Users can build a Flutter iOS app and upload it to TestFlight with one command, with robust error detection regardless of xcrun altool's exit code behavior
@@ -119,7 +120,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-02-23 |
-| 2. Version Management | 1/2 | In progress | - |
+| 2. Version Management | 2/2 | Complete   | 2026-02-24 |
 | 3. iOS Build and Upload | 0/TBD | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
 | 5. TUI and Deployment Flows | 0/TBD | Not started | - |
