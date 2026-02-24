@@ -63,7 +63,11 @@ Plans:
   3. User can configure Fastlane pilot as the iOS uploader per project and the CLI uses it instead of xcrun altool
   4. If the App Store Connect .p8 API key is in an environment variable as base64, the CLI decodes it to disk at the correct path before upload
   5. Running `ios --dry-run` prints all commands with [DRY-RUN] prefix without building or uploading anything
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 03-01-PLAN.md — Config type extensions, .p8 API key resolution and credential validation, bilingual i18n ios namespace
+- [ ] 03-02-PLAN.md — Flutter IPA build with multi-stage spinner, xcrun altool upload with JSON error parsing, Fastlane pilot upload
+- [ ] 03-03-PLAN.md — iOS command handler with full interactive flow, confirmation gates, dry-run mode, CLI registration
 
 ### Phase 4: Android Build and Upload
 **Goal**: Users can build a Flutter Android app and upload it to Google Play with one command, with correct versionCode validation across all tracks
@@ -120,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete    | 2026-02-23 |
 | 2. Version Management | 2/2 | Complete   | 2026-02-24 |
-| 3. iOS Build and Upload | 0/TBD | Not started | - |
+| 3. iOS Build and Upload | 0/3 | Not started | - |
 | 4. Android Build and Upload | 0/TBD | Not started | - |
 | 5. TUI and Deployment Flows | 0/TBD | Not started | - |
 | 6. Changelog | 0/TBD | Not started | - |
