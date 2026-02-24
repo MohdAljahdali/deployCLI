@@ -359,6 +359,266 @@ type RootTranslation = {
 		 */
 		never: string
 	}
+	ios: {
+		/**
+		 * i​O​S​ ​B​u​i​l​d
+		 */
+		confirmBuildTitle: string
+		/**
+		 * V​e​r​s​i​o​n​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		confirmVersion: RequiredParams<'version'>
+		/**
+		 * P​l​a​t​f​o​r​m​:​ ​i​O​S​ ​(​T​e​s​t​F​l​i​g​h​t​)
+		 */
+		confirmPlatform: string
+		/**
+		 * T​a​r​g​e​t​:​ ​{​t​a​r​g​e​t​}
+		 * @param {string} target
+		 */
+		confirmTarget: RequiredParams<'target'>
+		/**
+		 * S​t​a​r​t​ ​b​u​i​l​d​?
+		 */
+		confirmProceed: string
+		/**
+		 * B​u​i​l​d​i​n​g​ ​i​O​S​ ​a​p​p​.​.​.
+		 */
+		buildStarting: string
+		/**
+		 * c​o​m​p​i​l​i​n​g
+		 */
+		stageCompiling: string
+		/**
+		 * s​i​g​n​i​n​g
+		 */
+		stageSigning: string
+		/**
+		 * p​a​c​k​a​g​i​n​g
+		 */
+		stagePackaging: string
+		/**
+		 * B​u​i​l​d​ ​c​o​m​p​l​e​t​e
+		 */
+		buildSuccess: string
+		/**
+		 * I​P​A​:​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		ipaPath: RequiredParams<'path'>
+		/**
+		 * S​i​z​e​:​ ​{​s​i​z​e​}
+		 * @param {string} size
+		 */
+		ipaSize: RequiredParams<'size'>
+		/**
+		 * T​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		buildTime: RequiredParams<'time'>
+		/**
+		 * W​a​r​n​i​n​g​s​:
+		 */
+		warningsTitle: string
+		/**
+		 * S​e​l​e​c​t​ ​u​p​l​o​a​d​ ​m​e​t​h​o​d​:
+		 */
+		uploadMethodTitle: string
+		/**
+		 * x​c​r​u​n​ ​a​l​t​o​o​l​ ​(​A​p​p​l​e​ ​b​u​i​l​t​-​i​n​)
+		 */
+		uploadMethodAltool: string
+		/**
+		 * F​a​s​t​l​a​n​e​ ​p​i​l​o​t
+		 */
+		uploadMethodFastlane: string
+		/**
+		 * P​r​o​c​e​e​d​ ​t​o​ ​u​p​l​o​a​d​?​ ​(​s​e​n​d​s​ ​t​o​ ​A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​)
+		 */
+		confirmUpload: string
+		/**
+		 * U​p​l​o​a​d​i​n​g​ ​t​o​ ​T​e​s​t​F​l​i​g​h​t​.​.​.
+		 */
+		uploadStarting: string
+		/**
+		 * v​a​l​i​d​a​t​i​n​g
+		 */
+		stageValidating: string
+		/**
+		 * u​p​l​o​a​d​i​n​g
+		 */
+		stageUploading: string
+		/**
+		 * c​o​n​f​i​r​m​i​n​g
+		 */
+		stageConfirming: string
+		/**
+		 * U​p​l​o​a​d​ ​c​o​m​p​l​e​t​e
+		 */
+		uploadSuccess: string
+		/**
+		 * V​e​r​s​i​o​n​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		uploadVersion: RequiredParams<'version'>
+		/**
+		 * P​l​a​t​f​o​r​m​:​ ​i​O​S
+		 */
+		uploadPlatform: string
+		/**
+		 * B​u​i​l​d​ ​t​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		uploadBuildTime: RequiredParams<'time'>
+		/**
+		 * U​p​l​o​a​d​ ​t​i​m​e​:​ ​{​t​i​m​e​}
+		 * @param {string} time
+		 */
+		uploadUploadTime: RequiredParams<'time'>
+		/**
+		 * I​P​A​ ​s​i​z​e​:​ ​{​s​i​z​e​}
+		 * @param {string} size
+		 */
+		uploadIpaSize: RequiredParams<'size'>
+		/**
+		 * T​e​s​t​F​l​i​g​h​t​:​ ​b​u​i​l​d​ ​p​r​o​c​e​s​s​i​n​g​ ​(​c​h​e​c​k​ ​A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​)
+		 */
+		uploadTestFlight: string
+		/**
+		 * B​u​i​l​d​ ​f​a​i​l​e​d
+		 */
+		buildFailed: string
+		/**
+		 * U​p​l​o​a​d​ ​f​a​i​l​e​d
+		 */
+		uploadFailed: string
+		/**
+		 * R​e​t​r​y​ ​u​p​l​o​a​d​ ​o​r​ ​c​a​n​c​e​l​?
+		 */
+		retryOrCancel: string
+		/**
+		 * R​e​t​r​y
+		 */
+		retryChoice: string
+		/**
+		 * C​a​n​c​e​l
+		 */
+		cancelChoice: string
+		/**
+		 * F​u​l​l​ ​o​u​t​p​u​t​ ​s​a​v​e​d​ ​t​o​:​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		logSaved: RequiredParams<'path'>
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​p​r​o​v​i​s​i​o​n​i​n​g​ ​p​r​o​f​i​l​e​ ​a​n​d​ ​s​i​g​n​i​n​g​ ​c​e​r​t​i​f​i​c​a​t​e​ ​i​n​ ​X​c​o​d​e​.
+		 */
+		errorSigning: string
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​i​n​t​e​r​n​e​t​ ​c​o​n​n​e​c​t​i​o​n​ ​a​n​d​ ​t​r​y​ ​a​g​a​i​n​.
+		 */
+		errorNetwork: string
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​A​P​I​ ​k​e​y​ ​c​r​e​d​e​n​t​i​a​l​s​ ​(​k​e​y​ ​I​D​,​ ​i​s​s​u​e​r​ ​I​D​,​ ​.​p​8​ ​f​i​l​e​)​.
+		 */
+		errorAuth: string
+		/**
+		 * C​h​e​c​k​ ​y​o​u​r​ ​A​p​p​l​e​ ​I​D​ ​e​m​a​i​l​ ​a​n​d​ ​A​p​p​-​S​p​e​c​i​f​i​c​ ​P​a​s​s​w​o​r​d​.
+		 */
+		errorAppPassword: string
+		/**
+		 * S​e​e​ ​t​h​e​ ​l​o​g​ ​f​i​l​e​ ​a​b​o​v​e​ ​f​o​r​ ​d​e​t​a​i​l​s​.
+		 */
+		errorGeneric: string
+		/**
+		 * A​P​I​ ​k​e​y​ ​n​o​t​ ​f​o​u​n​d​.​ ​T​o​ ​c​r​e​a​t​e​ ​o​n​e​:
+		 */
+		credentialMissing: string
+		/**
+		 * 1​.​ ​G​o​ ​t​o​ ​A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​ ​>​ ​U​s​e​r​s​ ​a​n​d​ ​A​c​c​e​s​s​ ​>​ ​I​n​t​e​g​r​a​t​i​o​n​s​ ​>​ ​A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​ ​A​P​I​
+	​2​.​ ​G​e​n​e​r​a​t​e​ ​a​ ​n​e​w​ ​k​e​y​ ​w​i​t​h​ ​A​p​p​ ​M​a​n​a​g​e​r​ ​r​o​l​e​
+	​3​.​ ​D​o​w​n​l​o​a​d​ ​t​h​e​ ​.​p​8​ ​f​i​l​e
+		 */
+		credentialInstructions: string
+		/**
+		 * E​n​t​e​r​ ​t​h​e​ ​.​p​8​ ​k​e​y​ ​f​i​l​e​ ​p​a​t​h​:
+		 */
+		credentialPromptPath: string
+		/**
+		 * C​r​e​d​e​n​t​i​a​l​ ​v​a​l​i​d​a​t​i​o​n​ ​f​a​i​l​e​d​:​ ​{​e​r​r​o​r​}
+		 * @param {string} error
+		 */
+		credentialInvalid: RequiredParams<'error'>
+		/**
+		 * C​r​e​d​e​n​t​i​a​l​s​ ​v​e​r​i​f​i​e​d​.
+		 */
+		credentialValid: string
+		/**
+		 * S​e​l​e​c​t​ ​a​u​t​h​e​n​t​i​c​a​t​i​o​n​ ​m​e​t​h​o​d​:
+		 */
+		authMethodTitle: string
+		/**
+		 * A​P​I​ ​K​e​y​ ​(​.​p​8​)
+		 */
+		authMethodApiKey: string
+		/**
+		 * A​p​p​-​S​p​e​c​i​f​i​c​ ​P​a​s​s​w​o​r​d
+		 */
+		authMethodAppPassword: string
+		/**
+		 * A​p​p​l​e​ ​I​D​ ​e​m​a​i​l​ ​o​r​ ​A​p​p​-​S​p​e​c​i​f​i​c​ ​P​a​s​s​w​o​r​d​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​.
+		 */
+		appPasswordMissing: string
+		/**
+		 * 1​.​ ​G​o​ ​t​o​ ​a​p​p​l​e​i​d​.​a​p​p​l​e​.​c​o​m​ ​>​ ​S​i​g​n​-​I​n​ ​a​n​d​ ​S​e​c​u​r​i​t​y​ ​>​ ​A​p​p​-​S​p​e​c​i​f​i​c​ ​P​a​s​s​w​o​r​d​s​
+	​2​.​ ​G​e​n​e​r​a​t​e​ ​a​ ​n​e​w​ ​p​a​s​s​w​o​r​d​
+	​3​.​ ​S​e​t​ ​A​P​P​L​E​_​I​D​_​E​M​A​I​L​ ​a​n​d​ ​A​P​P​L​E​_​A​P​P​_​S​P​E​C​I​F​I​C​_​P​A​S​S​W​O​R​D​ ​e​n​v​i​r​o​n​m​e​n​t​ ​v​a​r​i​a​b​l​e​s
+		 */
+		appPasswordInstructions: string
+		/**
+		 * E​n​t​e​r​ ​n​u​m​e​r​i​c​ ​A​p​p​l​e​ ​I​D​ ​(​A​p​p​ ​S​t​o​r​e​ ​C​o​n​n​e​c​t​ ​>​ ​A​p​p​ ​I​n​f​o​r​m​a​t​i​o​n​)​:
+		 */
+		promptAppleId: string
+		/**
+		 * E​n​t​e​r​ ​i​O​S​ ​b​u​n​d​l​e​ ​i​d​e​n​t​i​f​i​e​r​ ​(​e​.​g​.​,​ ​c​o​m​.​e​x​a​m​p​l​e​.​a​p​p​)​:
+		 */
+		promptBundleId: string
+		/**
+		 * F​a​s​t​l​a​n​e​ ​i​s​ ​n​o​t​ ​i​n​s​t​a​l​l​e​d​.
+		 */
+		fastlaneNotInstalled: string
+		/**
+		 * I​n​s​t​a​l​l​ ​w​i​t​h​:​ ​g​e​m​ ​i​n​s​t​a​l​l​ ​f​a​s​t​l​a​n​e​
+	​O​r​:​ ​b​r​e​w​ ​i​n​s​t​a​l​l​ ​f​a​s​t​l​a​n​e
+		 */
+		fastlaneInstallInstructions: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]
+		 */
+		dryRunPrefix: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​f​l​u​t​t​e​r​ ​b​u​i​l​d​ ​i​p​a​ ​-​-​r​e​l​e​a​s​e
+		 */
+		dryRunBuild: string
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​x​c​r​u​n​ ​a​l​t​o​o​l​ ​-​-​u​p​l​o​a​d​-​p​a​c​k​a​g​e​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		dryRunUpload: RequiredParams<'path'>
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​f​a​s​t​l​a​n​e​ ​p​i​l​o​t​ ​u​p​l​o​a​d​ ​-​-​i​p​a​ ​{​p​a​t​h​}
+		 * @param {string} path
+		 */
+		dryRunFastlane: RequiredParams<'path'>
+		/**
+		 * [​D​R​Y​-​R​U​N​]​ ​x​c​r​u​n​ ​a​l​t​o​o​l​ ​-​-​l​i​s​t​-​p​r​o​v​i​d​e​r​s
+		 */
+		dryRunValidate: string
+		/**
+		 * D​o​n​e​!
+		 */
+		bellAlert: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -677,6 +937,253 @@ export type TranslationFunctions = {
 		 * never
 		 */
 		never: () => LocalizedString
+	}
+	ios: {
+		/**
+		 * iOS Build
+		 */
+		confirmBuildTitle: () => LocalizedString
+		/**
+		 * Version: {version}
+		 */
+		confirmVersion: (arg: { version: string }) => LocalizedString
+		/**
+		 * Platform: iOS (TestFlight)
+		 */
+		confirmPlatform: () => LocalizedString
+		/**
+		 * Target: {target}
+		 */
+		confirmTarget: (arg: { target: string }) => LocalizedString
+		/**
+		 * Start build?
+		 */
+		confirmProceed: () => LocalizedString
+		/**
+		 * Building iOS app...
+		 */
+		buildStarting: () => LocalizedString
+		/**
+		 * compiling
+		 */
+		stageCompiling: () => LocalizedString
+		/**
+		 * signing
+		 */
+		stageSigning: () => LocalizedString
+		/**
+		 * packaging
+		 */
+		stagePackaging: () => LocalizedString
+		/**
+		 * Build complete
+		 */
+		buildSuccess: () => LocalizedString
+		/**
+		 * IPA: {path}
+		 */
+		ipaPath: (arg: { path: string }) => LocalizedString
+		/**
+		 * Size: {size}
+		 */
+		ipaSize: (arg: { size: string }) => LocalizedString
+		/**
+		 * Time: {time}
+		 */
+		buildTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * Warnings:
+		 */
+		warningsTitle: () => LocalizedString
+		/**
+		 * Select upload method:
+		 */
+		uploadMethodTitle: () => LocalizedString
+		/**
+		 * xcrun altool (Apple built-in)
+		 */
+		uploadMethodAltool: () => LocalizedString
+		/**
+		 * Fastlane pilot
+		 */
+		uploadMethodFastlane: () => LocalizedString
+		/**
+		 * Proceed to upload? (sends to App Store Connect)
+		 */
+		confirmUpload: () => LocalizedString
+		/**
+		 * Uploading to TestFlight...
+		 */
+		uploadStarting: () => LocalizedString
+		/**
+		 * validating
+		 */
+		stageValidating: () => LocalizedString
+		/**
+		 * uploading
+		 */
+		stageUploading: () => LocalizedString
+		/**
+		 * confirming
+		 */
+		stageConfirming: () => LocalizedString
+		/**
+		 * Upload complete
+		 */
+		uploadSuccess: () => LocalizedString
+		/**
+		 * Version: {version}
+		 */
+		uploadVersion: (arg: { version: string }) => LocalizedString
+		/**
+		 * Platform: iOS
+		 */
+		uploadPlatform: () => LocalizedString
+		/**
+		 * Build time: {time}
+		 */
+		uploadBuildTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * Upload time: {time}
+		 */
+		uploadUploadTime: (arg: { time: string }) => LocalizedString
+		/**
+		 * IPA size: {size}
+		 */
+		uploadIpaSize: (arg: { size: string }) => LocalizedString
+		/**
+		 * TestFlight: build processing (check App Store Connect)
+		 */
+		uploadTestFlight: () => LocalizedString
+		/**
+		 * Build failed
+		 */
+		buildFailed: () => LocalizedString
+		/**
+		 * Upload failed
+		 */
+		uploadFailed: () => LocalizedString
+		/**
+		 * Retry upload or cancel?
+		 */
+		retryOrCancel: () => LocalizedString
+		/**
+		 * Retry
+		 */
+		retryChoice: () => LocalizedString
+		/**
+		 * Cancel
+		 */
+		cancelChoice: () => LocalizedString
+		/**
+		 * Full output saved to: {path}
+		 */
+		logSaved: (arg: { path: string }) => LocalizedString
+		/**
+		 * Check your provisioning profile and signing certificate in Xcode.
+		 */
+		errorSigning: () => LocalizedString
+		/**
+		 * Check your internet connection and try again.
+		 */
+		errorNetwork: () => LocalizedString
+		/**
+		 * Check your API key credentials (key ID, issuer ID, .p8 file).
+		 */
+		errorAuth: () => LocalizedString
+		/**
+		 * Check your Apple ID email and App-Specific Password.
+		 */
+		errorAppPassword: () => LocalizedString
+		/**
+		 * See the log file above for details.
+		 */
+		errorGeneric: () => LocalizedString
+		/**
+		 * API key not found. To create one:
+		 */
+		credentialMissing: () => LocalizedString
+		/**
+		 * 1. Go to App Store Connect > Users and Access > Integrations > App Store Connect API
+	2. Generate a new key with App Manager role
+	3. Download the .p8 file
+		 */
+		credentialInstructions: () => LocalizedString
+		/**
+		 * Enter the .p8 key file path:
+		 */
+		credentialPromptPath: () => LocalizedString
+		/**
+		 * Credential validation failed: {error}
+		 */
+		credentialInvalid: (arg: { error: string }) => LocalizedString
+		/**
+		 * Credentials verified.
+		 */
+		credentialValid: () => LocalizedString
+		/**
+		 * Select authentication method:
+		 */
+		authMethodTitle: () => LocalizedString
+		/**
+		 * API Key (.p8)
+		 */
+		authMethodApiKey: () => LocalizedString
+		/**
+		 * App-Specific Password
+		 */
+		authMethodAppPassword: () => LocalizedString
+		/**
+		 * Apple ID email or App-Specific Password not configured.
+		 */
+		appPasswordMissing: () => LocalizedString
+		/**
+		 * 1. Go to appleid.apple.com > Sign-In and Security > App-Specific Passwords
+	2. Generate a new password
+	3. Set APPLE_ID_EMAIL and APPLE_APP_SPECIFIC_PASSWORD environment variables
+		 */
+		appPasswordInstructions: () => LocalizedString
+		/**
+		 * Enter numeric Apple ID (App Store Connect > App Information):
+		 */
+		promptAppleId: () => LocalizedString
+		/**
+		 * Enter iOS bundle identifier (e.g., com.example.app):
+		 */
+		promptBundleId: () => LocalizedString
+		/**
+		 * Fastlane is not installed.
+		 */
+		fastlaneNotInstalled: () => LocalizedString
+		/**
+		 * Install with: gem install fastlane
+	Or: brew install fastlane
+		 */
+		fastlaneInstallInstructions: () => LocalizedString
+		/**
+		 * [DRY-RUN]
+		 */
+		dryRunPrefix: () => LocalizedString
+		/**
+		 * [DRY-RUN] flutter build ipa --release
+		 */
+		dryRunBuild: () => LocalizedString
+		/**
+		 * [DRY-RUN] xcrun altool --upload-package {path}
+		 */
+		dryRunUpload: (arg: { path: string }) => LocalizedString
+		/**
+		 * [DRY-RUN] fastlane pilot upload --ipa {path}
+		 */
+		dryRunFastlane: (arg: { path: string }) => LocalizedString
+		/**
+		 * [DRY-RUN] xcrun altool --list-providers
+		 */
+		dryRunValidate: () => LocalizedString
+		/**
+		 * Done!
+		 */
+		bellAlert: () => LocalizedString
 	}
 }
 
