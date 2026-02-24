@@ -59,7 +59,7 @@
 - [ ] **DEP-02**: User can deploy release (App Store + Google Play production) with one command
 - [ ] **DEP-03**: Full deployment flow: show version → ask strategy → smart warning → confirm → bump pubspec → build → upload → save state → show success with store URLs
 - [ ] **DEP-04**: Dry-run mode prints all commands with [DRY-RUN] prefix without executing or modifying files
-- [ ] **DEP-05**: Deployment confirmation prompt shows exact version and target platforms before proceeding
+- [x] **DEP-05**: Deployment confirmation prompt shows exact version and target platforms before proceeding
 
 ### Changelog
 
@@ -72,9 +72,9 @@
 - [ ] **CLI-01**: Interactive TUI menu shown when CLI runs with no arguments (deployment types, version management, screenshots, project management, exit)
 - [ ] **CLI-02**: Direct commands: beta, release, ios, android, screenshots, version, bump, bump-patch, bump-minor, bump-major
 - [ ] **CLI-03**: Flags: --dry-run, --version (patch|minor|major|keep|X.Y.Z), --platform (ios|android|all)
-- [ ] **CLI-04**: Progress spinners during build and upload operations
-- [ ] **CLI-05**: Actionable error messages with remediation hints for all failure modes
-- [ ] **CLI-06**: Header box showing tool name and current project version on startup
+- [x] **CLI-04**: Progress spinners during build and upload operations
+- [x] **CLI-05**: Actionable error messages with remediation hints for all failure modes
+- [x] **CLI-06**: Header box showing tool name and current project version on startup
 
 ### Screenshots
 
@@ -156,13 +156,13 @@
 | DEP-02 | Phase 5 | Pending |
 | DEP-03 | Phase 5 | Pending |
 | DEP-04 | Phase 5 | Pending |
-| DEP-05 | Phase 5 | Pending |
+| DEP-05 | Phase 5 | Complete |
 | CLI-01 | Phase 5 | Pending |
 | CLI-02 | Phase 5 | Pending |
 | CLI-03 | Phase 5 | Pending |
-| CLI-04 | Phase 5 | Pending |
-| CLI-05 | Phase 5 | Pending |
-| CLI-06 | Phase 5 | Pending |
+| CLI-04 | Phase 5 | Complete |
+| CLI-05 | Phase 5 | Complete |
+| CLI-06 | Phase 5 | Complete |
 | LOG-01 | Phase 6 | Pending |
 | LOG-02 | Phase 6 | Pending |
 | LOG-03 | Phase 6 | Pending |

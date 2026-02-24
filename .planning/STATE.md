@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 5 - TUI Menu (next)
+**Current focus:** Phase 5 - TUI and Deployment Flows (in progress)
 
 ## Current Position
 
-Phase: 4 of 7 (Android Build and Upload) — COMPLETE
-Plan: 3 of 3 in current phase (3 complete)
-Status: Phase 4 complete — all 3 plans delivered; Phase 5 (TUI Menu) is next
-Last activity: 2026-02-24 — Phase 4 Plan 3 complete (android.ts command handler: full build-to-Google Play upload orchestration with credential validation, versionCode cross-track check, upload method selection, retry/cancel, dry-run, --track flag)
+Phase: 5 of 7 (TUI and Deployment Flows) — IN PROGRESS
+Plan: 1 of 4 in current phase (1 complete)
+Status: Phase 5 Plan 1 complete — deploy i18n namespace, shared types, and deploy UI components delivered
+Last activity: 2026-02-24 — Phase 5 Plan 1 complete (deploy i18n namespace, PlatformDeployResult types, showDeployConfirmation/showReleaseConfirmation/renderDeploySummary UI components)
 
-Progress: [██████░░░░] 57%
+Progress: [███████░░░] 62%
 
 ## Performance Metrics
 
@@ -31,14 +31,15 @@ Progress: [██████░░░░] 57%
 | 02-version-management | 2/2 | 13 min | 6.5 min |
 | 03-ios-build-and-upload | 3/3 | 8 min | 2.7 min |
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
+| 05-tui-and-deployment-flows | 1/4 | 5 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (3m), 03-03 (2m), 04-01 (6m), 04-02 (3m), 04-03 (2m)
+- Last 5 plans: 03-03 (2m), 04-01 (6m), 04-02 (3m), 04-03 (2m), 05-01 (5m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 9**
-**Average duration: 3.4 min**
-**Total execution time: ~0.51 hours**
+**Total plans completed: 10**
+**Average duration: 3.6 min**
+**Total execution time: ~0.60 hours**
 
 *Updated after each plan completion*
 
@@ -96,6 +97,9 @@ Recent decisions affecting current work:
 - [04-03]: versionCode conflict prompts accept/cancel with suggested fix; if declined, returns with temp key cleanup — user must update pubspec manually before re-running
 - [04-03]: Temp Service Account JSON key (isTemp:true) cleaned up at every exit path including process.exit calls and upload cancel
 - [04-03]: buildResult typed as AndroidBuildResult (success variant) after TypeScript narrowing — eliminates non-null assertions on aabPath and other result fields
+- [05-01]: formatElapsed and formatDeployDate duplicated in deploy-shared.ts (not imported from ios-build.ts / commands/version.ts) — consistent with anti-circular-dependency pattern established in ios-upload.ts and android-build.ts
+- [05-01]: showDeployConfirmation uses yellow border for release, cyan for beta — yellow signals production-level caution, cyan matches existing header/summary style
+- [05-01]: Status symbols ✓/✗/–/○ mapped to success/failed/skipped/not_reached consistently with theme.success/error/warning/dim
 
 ### Pending Todos
 
@@ -110,5 +114,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Phase 4 Plan 3 complete (04-03: android.ts command handler + index.ts registration — Phase 4 fully complete)
-Resume file: .planning/phases/05-tui-menu/ (Phase 5 next)
+Stopped at: Phase 5 Plan 1 complete (05-01: deploy i18n namespace, deploy-shared.ts types, deploy-confirm.ts UI components)
+Resume file: .planning/phases/05-tui-and-deployment-flows/05-02-PLAN.md

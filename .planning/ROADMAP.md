@@ -95,7 +95,7 @@ Plans:
   3. The `--platform ios|android|all` flag limits deployment to the specified platform; `--dry-run` prints all commands with [DRY-RUN] prefix across the full flow without executing or modifying files
   4. Progress spinners appear during build and upload operations; error messages for all known failure modes include specific remediation hints
   5. A header box showing the tool name and current project version appears on startup in the terminal
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 Plans:
 - [ ] 05-01-PLAN.md — i18n deploy namespace, shared deploy types, deploy confirmation screen and summary UI
 - [ ] 05-02-PLAN.md — Extract iOS/Android deploy logic, combined beta/release commands with orchestration
@@ -134,6 +134,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Version Management | 2/2 | Complete   | 2026-02-24 |
 | 3. iOS Build and Upload | 2/3 | Complete    | 2026-02-24 |
 | 4. Android Build and Upload | 3/3 | Complete    | 2026-02-24 |
-| 5. TUI and Deployment Flows | 0/3 | Not started | - |
+| 5. TUI and Deployment Flows | 1/3 | In Progress|  |
 | 6. Changelog | 0/TBD | Not started | - |
 | 7. Screenshots | 0/TBD | Not started | - |
