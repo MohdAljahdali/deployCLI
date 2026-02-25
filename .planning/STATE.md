@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 7 - Screenshots (in progress)
+**Current focus:** Phase 7 - Screenshots (COMPLETE)
 
 ## Current Position
 
-Phase: 7 of 7 (Screenshots) — IN PROGRESS
-Plan: 3 of 4 in current phase (3 complete)
-Status: Phase 7 Plan 3 complete — Custom reorder prompt, renderSessionHeader, and manage-screens TUI loop
-Last activity: 2026-02-25 — Phase 7 Plan 3 complete (screenshot-tui.ts: reorderScreensPrompt, renderSessionHeader, runManageScreensTui)
+Phase: 7 of 7 (Screenshots) — COMPLETE
+Plan: 4 of 4 in current phase (4 complete)
+Status: Phase 7 Plan 4 complete — Interactive screenshots command, CLI/TUI integration, terminal-image thumbnail preview
+Last activity: 2026-02-25 — Phase 7 Plan 4 complete (screenshots.ts: runScreenshotsFlow, makeScreenshotsCommand; index.ts + menu.ts wired)
 
-Progress: [█████████░] 97%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -33,15 +33,15 @@ Progress: [█████████░] 97%
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
 | 06-changelog | 2/2 | 9 min | 4.5 min |
-| 07-screenshots | 3/4 | 9 min | 3 min |
+| 07-screenshots | 4/4 | 21 min | 5.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-02 (3m), 07-01 (5m), 07-02 (2m), 07-03 (2m)
-- Trend: stable (fast execution)
+- Last 5 plans: 07-01 (5m), 07-02 (2m), 07-03 (2m), 07-04 (12m)
+- Trend: stable
 
-**Total plans completed: 17**
-**Average duration: 3.7 min**
-**Total execution time: ~1.05 hours**
+**Total plans completed: 18**
+**Average duration: 4.0 min**
+**Total execution time: ~1.2 hours**
 
 *Updated after each plan completion*
 
@@ -128,6 +128,9 @@ Recent decisions affecting current work:
 - [07-03]: setDragging(!dragging) used instead of functional updater — @inquirer/core useState only accepts direct values, not updater functions
 - [07-03]: Explicit undefined guards (if a !== undefined && b !== undefined) required for array swap in strict TypeScript — plain destructuring causes TS2322
 - [07-03]: reorder option only shown when screens.length > 1 — single-item reorder is meaningless; guard prevents presenting it
+- [Phase 07-04]: terminal-image kept external (CJS transitive deps prevent noExternal bundling) — dynamic import() in try/catch used instead
+- [Phase 07-04]: @inquirer/core added to package.json as explicit dep — was transitive-only, tsup bundled it causing mute-stream CJS runtime error
+- [Phase 07-04]: readSingleKey() uses NodeJS.ReadStream intersection type cast for setRawMode — not on base Readable interface in strict TypeScript
 
 ### Pending Todos
 
@@ -142,5 +145,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Phase 7 Plan 3 complete (07-03: screenshot-tui.ts with reorderScreensPrompt, renderSessionHeader, runManageScreensTui)
-Resume file: .planning/phases/07-screenshots/07-04-PLAN.md
+Stopped at: Phase 7 Plan 4 complete (07-04: screenshots.ts with runScreenshotsFlow, makeScreenshotsCommand; index.ts + menu.ts wired; terminal-image + @inquirer/core deps)
+Resume file: All phases complete — Phase 7 was the final phase.
