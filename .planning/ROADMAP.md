@@ -40,7 +40,10 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
   1. User can run `deploy` from any terminal directory and the CLI starts (in addition to `flutter-deploy`)
   2. The `ProjectConfig` type includes `lastDeployedIosVersion` and `lastDeployedAndroidVersion` optional string fields that TypeScript accepts without errors
   3. Both bin entries resolve to the same compiled output with no duplicate code
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 08-01-PLAN.md — bin alias + SyncState type + sync writes + legacy notice
 
 ### Phase 9: Version Sync & Deploy Fixes
 **Goal**: iOS and Android standalone deploy commands share the same version+build number, and the saved `iosUploader` preference is honored without re-prompting
@@ -76,6 +79,6 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 | 5. TUI and Deployment Flows | v1.0 | 3/3 | Complete | 2026-02-24 |
 | 6. Changelog | v1.0 | 2/2 | Complete | 2026-02-24 |
 | 7. Screenshots | v1.0 | 4/4 | Complete | 2026-02-25 |
-| 8. Config Foundation | v1.1 | 0/? | Not started | - |
+| 8. Config Foundation | v1.1 | 0/1 | In planning | - |
 | 9. Version Sync & Deploy Fixes | v1.1 | 0/? | Not started | - |
 | 10. Guards, Edit & UI Polish | v1.1 | 0/? | Not started | - |
