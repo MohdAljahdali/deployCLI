@@ -156,3 +156,51 @@ export function renderDeploySummary(results: PlatformDeployResult[]): string {
     titleAlignment: 'center',
   });
 }
+
+// ---------------------------------------------------------------------------
+// Deploy result card (per-platform success/failure receipt)
+// ---------------------------------------------------------------------------
+
+export interface DeployResultCardParams {
+  platform: 'iOS' | 'Android';
+  success: boolean;
+  version: string;       // e.g., "2.1.0+15"
+  durationMs: number;    // combined build + upload duration in milliseconds
+}
+
+/**
+ * Renders a compact deploy result card using a double-line Unicode box.
+ * Falls back to plain text when stdout is not a TTY (piped output).
+ *
+ * Line 1: status icon + platform + outcome
+ * Line 2: version + formatted duration
+ *
+ * Success: green ✔ icon
+ * Failure: red ✘ icon
+ *
+ * TTY fallback: "iOS Deploy: SUCCESS 2.1.0+15 (3m 42s)"
+ */
+export function renderDeployResultCard(params: DeployResultCardParams): string {
+  const { platform, success, version, durationMs } = params;
+  const durationStr = formatElapsed(durationMs);
+
+  // TTY detection — isTTY is undefined (not false) when piped
+  if (!process.stdout.isTTY) {
+    const status = success ? 'SUCCESS' : 'FAILED';
+    return `${platform} Deploy: ${status} ${version} (${durationStr})`;
+  }
+
+  const statusIcon = success ? theme.success('✔') : theme.error('✘');
+  const statusWord = success ? 'Success' : 'Failed';
+
+  // Line 1: status icon + platform name + outcome word
+  // Line 2: version and duration (dim — secondary info)
+  const line1 = `${statusIcon} ${platform} Deploy — ${statusWord}`;
+  const line2 = theme.dim(`${version} · ${durationStr}`);
+
+  return boxen(line1 + '\n' + line2, {
+    padding: { top: 0, bottom: 0, left: 2, right: 2 },
+    borderStyle: 'double',
+    margin: { top: 1, bottom: 1, left: 0, right: 0 },
+  });
+}
