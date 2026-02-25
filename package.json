@@ -4,7 +4,8 @@
   "description": "A production-ready CLI for deploying Flutter apps to the App Store and Google Play",
   "type": "module",
   "bin": {
-    "flutter-deploy": "dist/index.js"
+    "flutter-deploy": "dist/index.js",
+    "deploy": "dist/index.js"
   },
   "scripts": {
     "build": "typesafe-i18n && tsup",

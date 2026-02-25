@@ -8,6 +8,11 @@ export interface ScreenConfig {
   platform?: string[];                    // optional, default ["ios","android"] — platform filter
 }
 
+export interface SyncState {
+  ios?: string;
+  android?: string;
+}
+
 export interface ProjectConfig {
   name: string;
   displayName: string;
@@ -27,6 +32,8 @@ export interface ProjectConfig {
   lastPublishedVersion?: string;              // e.g. "1.2.2+4"
   lastPublishedIosBuildNumber?: number;       // e.g. 7
   lastPublishedAndroidBuildNumber?: number;   // e.g. 5
+  /** نسخة آخر نشر ناجح لكل منصة — تُكتب بعد كل رفع ناجح (SYNC-03) */
+  sync?: SyncState;
   iosUploader: 'altool' | 'fastlane';
   appStoreKeyId?: string;
   appStoreIssuerId?: string;
