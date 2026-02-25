@@ -1,8 +1,8 @@
 # Architecture Research
 
-**Domain:** Node.js TypeScript CLI deployment tool
-**Researched:** 2026-02-23
-**Confidence:** HIGH — patterns verified against Context7 (commander.js), real-world CLI repositories (mobilecli, cli-typescript-starter), and official documentation
+**Domain:** Flutter Deploy CLI — v1.1 feature integration into existing TypeScript CLI
+**Researched:** 2026-02-25
+**Confidence:** HIGH (derived from direct codebase inspection of all relevant source files)
 
 ---
 
@@ -11,456 +11,522 @@
 ### System Overview
 
 ```
-┌────────────────────────────────────────────────────────────────────┐
-│                         Entry Point Layer                           │
-│                                                                     │
-│   bin/flutter-deploy  →  src/index.ts  →  Commander program setup  │
-│                                                                     │
-├────────────────────────────────────────────────────────────────────┤
-│                          Command Layer                              │
-│                                                                     │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌─────────┐  │
-│  │  beta    │ │ release  │ │   ios    │ │ android  │ │ version │  │
-│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬────┘  │
-│       │            │            │             │            │       │
-│  ┌────┴────────────┴────────────┴─────────────┴────────────┘       │
-│  │                                                                  │
-│  ├──────────────┐ ┌───────────────┐                                 │
-│  │ screenshots  │ │     bump      │                                 │
-│  └──────────────┘ └───────────────┘                                 │
-│                                                                     │
-├────────────────────────────────────────────────────────────────────┤
-│                           UI Layer                                  │
-│                                                                     │
-│  ┌─────────────┐  ┌─────────────┐  ┌────────────────────────────┐  │
-│  │    menu     │  │   header    │  │         prompts            │  │
-│  │ (@inquirer) │  │  (chalk/    │  │  (@inquirer/prompts forms) │  │
-│  │             │  │   boxen)    │  │                            │  │
-│  └─────────────┘  └─────────────┘  └────────────────────────────┘  │
-│                                                                     │
-├────────────────────────────────────────────────────────────────────┤
-│                         Service / Util Layer                        │
-│                                                                     │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌─────────┐  │
-│  │  config  │ │  pubspec │ │   git    │ │  flutter │ │ upload  │  │
-│  │ (fs-     │ │  (yaml   │ │ (execa/  │ │ (execa   │ │(xcrun / │  │
-│  │  extra)  │ │  parse)  │ │  log)    │ │  build)  │ │ pilot)  │  │
-│  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └─────────┘  │
-│                                                                     │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐                            │
-│  │ version  │ │  prefs   │ │  checks  │                            │
-│  │ (semver) │ │(configst │ │ (pre-run │                            │
-│  │          │ │  ore)    │ │  guards) │                            │
-│  └──────────┘ └──────────┘ └──────────┘                            │
-│                                                                     │
-├────────────────────────────────────────────────────────────────────┤
-│                       Shell Execution Layer                         │
-│                                                                     │
-│           execa — wraps flutter, xcrun, adb, fastlane               │
-│                   (array args, no shell injection)                  │
-│                                                                     │
-└────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│                      Entry Layer                                 │
+│  src/index.ts — Commander setup, bin registration, preAction     │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │ startup hook (preAction)
+┌──────────────────────────▼──────────────────────────────────────┐
+│                      Startup Pipeline                            │
+│  src/startup.ts — color/locale/first-run/header/checks/project  │
+│    └── exports: startup(), getStartupContext()                   │
+└──────────────┬─────────────────────────────┬────────────────────┘
+               │ commands read context        │ ui display
+┌──────────────▼──────────┐   ┌──────────────▼──────────────────┐
+│  src/commands/          │   │  src/ui/                         │
+│  ├── ios.ts             │   │  ├── header.ts  (boxen banner)   │
+│  ├── android.ts         │   │  ├── table.ts   (check results)  │
+│  ├── beta.ts            │   │  ├── menu.ts    (TUI loop)       │
+│  ├── release.ts         │   │  ├── prompts.ts (shared prompts) │
+│  ├── projects.ts        │   │  ├── theme.ts   (chalk helpers)  │
+│  ├── version.ts         │   │  └── deploy-confirm.ts           │
+│  ├── changelog.ts       │   └──────────────────────────────────┘
+│  └── screenshots.ts     │
+└──────────────┬──────────┘
+               │ delegates to utils
+┌──────────────▼──────────────────────────────────────────────────┐
+│  src/utils/                                                      │
+│  ├── deploy-ios.ts       — iOS build+upload orchestration        │
+│  ├── deploy-android.ts   — Android build+upload orchestration    │
+│  ├── deploy-orchestrator.ts — combined iOS+Android flow          │
+│  ├── ios-build.ts        — flutter build ipa subprocess          │
+│  ├── ios-upload.ts       — xcrun altool / fastlane upload        │
+│  ├── android-build.ts    — flutter build appbundle subprocess    │
+│  ├── android-upload.ts   — Google Play API / fastlane upload     │
+│  ├── api-key.ts          — iOS credential chain resolution       │
+│  ├── play-key.ts         — Android credential chain resolution   │
+│  ├── config.ts           — atomic r/w of ~/.flutter-deploy/*.json│
+│  ├── checks.ts           — tool availability checks              │
+│  └── pubspec.ts          — pubspec.yaml version read/write       │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
 ### Component Responsibilities
 
-| Component | Responsibility | Communicates With |
-|-----------|----------------|-------------------|
-| `src/index.ts` | Entry point. Registers all Commander subcommands, sets global options (--dry-run, --lang, --project). Parses argv. | All command modules |
-| `src/commands/beta.ts` | Orchestrates a full beta deployment: loads config, bumps build number, builds app, uploads to TestFlight + Play Beta | config, pubspec, flutter, upload, git, ui/prompts |
-| `src/commands/release.ts` | Same as beta but targets production stores | config, pubspec, flutter, upload, git, ui/prompts |
-| `src/commands/ios.ts` | iOS-only build and upload | config, flutter, upload, ui/header |
-| `src/commands/android.ts` | Android-only build and upload | config, flutter, upload, ui/header |
-| `src/commands/screenshots.ts` | Capture screenshots from iOS Simulator / Android emulator | flutter, execa (xcrun simctl / adb), config |
-| `src/commands/version.ts` | Read and display current version from pubspec.yaml | pubspec, ui/header |
-| `src/commands/bump.ts` | Bump version (build/patch/minor/major), smart warning from conventional commits | pubspec, git, version, ui/prompts |
-| `src/ui/menu.ts` | Interactive TUI navigation using @inquirer/prompts select | ui/header, all commands (calls them after selection) |
-| `src/ui/header.ts` | Renders branded header box using boxen + chalk | i18n |
-| `src/ui/prompts.ts` | Reusable prompt helpers (confirm deploy, pick platform, enter build note) | @inquirer/prompts, i18n |
-| `src/utils/config.ts` | Loads, saves, validates per-project JSON config. Merges env vars over config values. | fs-extra, i18n |
-| `src/utils/pubspec.ts` | Reads and writes pubspec.yaml: extracts name, version, build number | fs-extra (or yaml parser), version |
-| `src/utils/version.ts` | Semver operations: parse, compare, inc (build/patch/minor/major) | semver |
-| `src/utils/git.ts` | Reads git log for changelog generation (incremental, no duplicates), detects conventional commits for smart bump warnings | execa |
-| `src/utils/flutter.ts` | Wraps `flutter build ipa` / `flutter build appbundle` / `flutter build apk`. Handles dry-run gating. | execa, config |
-| `src/utils/upload.ts` | Uploads to TestFlight via xcrun altool (default) or Fastlane pilot (configurable). Uploads to Google Play via fastlane supply. | execa, config |
-| `src/utils/prefs.ts` | Stores user-level preferences (preferred language, last project) using configstore or XDG-style JSON | fs-extra |
-| `src/utils/checks.ts` | Pre-run guards: verify flutter, xcrun, adb, fastlane are installed. Verify env vars present. Fail fast with clear error. | execa, i18n |
+| Component | Responsibility | Key Constraint |
+|-----------|---------------|----------------|
+| `src/index.ts` | Commander setup, bin registration, preAction hook wiring | Single entry point; no business logic |
+| `src/startup.ts` | Color/locale/first-run/header/checks/project-selection pipeline | Stores singleton StartupContext |
+| `src/commands/*.ts` | Thin command shells: pull context, delegate to utils flows | Never import each other |
+| `src/ui/*.ts` | Display primitives: header, table, prompts, theme | No business logic; consumed by startup + flows |
+| `src/utils/deploy-ios.ts` | Full iOS deploy flow (credential → build → upload) | Returns IosDeployFlowResult; honors skipConfirmation/skipCredentialPrompt |
+| `src/utils/deploy-android.ts` | Full Android deploy flow | Returns AndroidDeployFlowResult; same skip flags |
+| `src/utils/api-key.ts` | iOS credential chain resolution and validation | Pure utility; no UI side effects beyond writing temp file |
+| `src/utils/play-key.ts` | Android credential chain resolution and validation | Same constraint as api-key.ts |
+| `src/utils/config.ts` | Atomic JSON r/w; env-var overlay at load time | All saves use tmp+rename pattern |
+| `src/types/config.ts` | ProjectConfig and GlobalConfig interfaces | Single source of truth for config shape |
 
 ---
 
-## Recommended Project Structure
+## v1.1 Integration Analysis
 
-```
-flutter-deploy/
-├── bin/
-│   └── flutter-deploy          # Shebang entry: #!/usr/bin/env node → dist/index.js
-├── src/
-│   ├── index.ts                # Commander setup, global options, command registration
-│   ├── commands/
-│   │   ├── beta.ts             # Deploy to beta channels (TestFlight + Play Beta)
-│   │   ├── release.ts          # Deploy to production stores
-│   │   ├── ios.ts              # iOS-only build + upload
-│   │   ├── android.ts          # Android-only build + upload
-│   │   ├── screenshots.ts      # Capture from simulators/emulators
-│   │   ├── version.ts          # Read current version
-│   │   └── bump.ts             # Bump version with smart warning
-│   ├── ui/
-│   │   ├── menu.ts             # Interactive TUI main menu
-│   │   ├── header.ts           # Branded header renderer
-│   │   └── prompts.ts          # Reusable prompt helpers
-│   ├── utils/
-│   │   ├── config.ts           # Per-project JSON config (load/save/validate)
-│   │   ├── pubspec.ts          # pubspec.yaml read/write
-│   │   ├── version.ts          # Semver operations
-│   │   ├── git.ts              # Git log, changelog, conventional commits
-│   │   ├── flutter.ts          # flutter build wrapper
-│   │   ├── upload.ts           # xcrun altool / fastlane pilot / supply wrapper
-│   │   ├── prefs.ts            # User preferences persistence
-│   │   └── checks.ts           # Pre-run environment guards
-│   ├── i18n/
-│   │   ├── en/                 # English locale (base — typesafe-i18n derives types from this)
-│   │   └── ar/                 # Arabic locale
-│   └── types/
-│       ├── config.ts           # ProjectConfig interface
-│       ├── deploy.ts           # DeployOptions, BuildTarget interfaces
-│       └── index.ts            # Re-exports
-├── dist/                       # tsup compiled output (gitignored)
-├── package.json
-├── tsconfig.json
-├── tsup.config.ts
-└── .env.example                # API key env var names (documented, not committed)
+### Feature 1: `fd` Alias
+
+**Integration point:** `package.json` only — no TypeScript changes.
+
+**What to change:**
+```json
+"bin": {
+  "flutter-deploy": "dist/index.js",
+  "fd": "dist/index.js"
+}
 ```
 
-### Structure Rationale
+**Why nothing else changes:** Both bin entries point to the same compiled output. The `tsup.config.ts` entry point is `src/index.ts` only; it produces a single `dist/index.js` with the shebang banner already in place via `banner: { js: '#!/usr/bin/env node' }`. No tsup changes needed. Commander's `program.name('flutter-deploy')` only affects `--help` display, not runtime behavior.
 
-- **`commands/`**: Each file is a thin orchestrator. It calls utils in sequence and delegates all output to the UI layer. Commands never write to stdout directly — they call `ui/` helpers. This keeps command logic testable.
-- **`ui/`**: Isolated presentation. Nothing in `ui/` runs shell commands or touches config. It renders and prompts only. This allows UI to evolve independently (e.g., swap inquirer for clack later).
-- **`utils/`**: Single-concern modules with no cross-dependencies between util files, except `upload.ts` calling `config.ts` for tool preference (xcrun vs pilot). Each util can be unit tested in isolation.
-- **`i18n/`**: Locale strings live outside `ui/` so any layer (including error messages in `checks.ts`) can use translated strings.
-- **`types/`**: Shared TypeScript interfaces, no runtime code. Prevents circular imports by being import-only.
+**Risk to note:** The name `fd` conflicts with the popular `fd-find` binary on macOS/Linux developer systems. This is a user-facing tradeoff, not an architectural one — no code mitigation possible.
+
+**File changed:** `package.json` only.
+
+---
+
+### Feature 2: Version Sync Check
+
+**Goal:** Before upload, warn (or gate) when the other platform was last deployed at a different semantic version.
+
+**Where the check belongs:** Inside `runIosDeployFlow` (in `deploy-ios.ts`) and `runAndroidDeployFlow` (in `deploy-android.ts`), inserted immediately after the pre-build confirmation block and before the build subprocess is invoked. This mirrors the existing `checkVersionCodeAcrossTracks` pattern: a pre-build guard that can abort the flow without wasting build time.
+
+**New config fields required — add to `src/types/config.ts`:**
+
+```typescript
+/** Full version string (semver+build) of last successfully uploaded iOS build, e.g. "1.2.3+7" */
+lastDeployedIosVersion?: string;
+/** Full version string (semver+build) of last successfully uploaded Android build, e.g. "1.2.3+7" */
+lastDeployedAndroidVersion?: string;
+```
+
+These are distinct from the existing `lastPublishedIosBuildNumber` / `lastPublishedAndroidBuildNumber` integer fields (used for build number comparison during bump). The new fields carry the full version string for cross-platform sync display.
+
+**Insertion point in deploy-ios.ts** — after current Step 4 confirmation, before Step 5 build (approximately after line 284):
+
+```typescript
+// VERSION SYNC CHECK — inserted between confirmation and build
+const lastAndroid = projectConfig.lastDeployedAndroidVersion;
+const lastIos = projectConfig.lastDeployedIosVersion;
+if (lastAndroid && lastIos && lastAndroid !== lastIos) {
+  console.log(theme.warning(
+    `iOS last deployed at ${lastIos}, Android at ${lastAndroid}. Platforms are out of sync.`
+  ));
+  if (!skipConfirmation) {
+    const proceed = await confirm({ message: 'Continue anyway?', default: true });
+    if (!proceed) {
+      // cleanup temp key before return
+      return { platform: 'ios', buildStatus: 'skipped', uploadStatus: 'not_reached', ... };
+    }
+  }
+  // If skipConfirmation: warn but don't gate (orchestrator already confirmed)
+}
+```
+
+**Insertion point in deploy-android.ts** — same position: after Step 4 confirmation, before Step 5 build. The check is symmetric.
+
+**Write back on success** — in the upload success block of each flow (current "Step 10" section), after `finalUploadStatus === 'success'`:
+
+```typescript
+// In deploy-ios.ts upload success:
+projectConfig.lastDeployedIosVersion = versionInfo.fullVersion;
+await saveProjectConfig(projectConfig);
+
+// In deploy-android.ts upload success:
+projectConfig.lastDeployedAndroidVersion = versionInfo.fullVersion;
+await saveProjectConfig(projectConfig);
+```
+
+**Data flow:**
+```
+deploy-ios.ts (upload success)
+  → saveProjectConfig({ lastDeployedIosVersion: versionInfo.fullVersion })
+  → ~/.flutter-deploy/{project}.json  (atomic write via tmp+rename)
+
+deploy-android.ts (upload success)
+  → saveProjectConfig({ lastDeployedAndroidVersion: versionInfo.fullVersion })
+  → ~/.flutter-deploy/{project}.json
+
+Next deploy (either platform):
+  → loadProjectConfig() already called in startup, projectConfig passed to flow
+  → version sync check compares lastDeployedIosVersion vs lastDeployedAndroidVersion
+  → warn if mismatch before build
+```
+
+**No circular dependency risk:** Both deploy files already import `saveProjectConfig` from `config.ts` and `readPubspecVersion` from `pubspec.ts`. The new fields are type additions only — no new imports required.
+
+**Files changed:** `src/types/config.ts`, `src/utils/deploy-ios.ts`, `src/utils/deploy-android.ts`.
+
+---
+
+### Feature 3: Professional UI / Welcome Screen
+
+**Current header:** `src/ui/header.ts` exports `renderHeader(projectName?, version?)` (returns string) and `showHeader(projectName?, version?)` (prints it). Called from `startup.ts` at two points: project selection resolution and first-run wizard completion. Uses `boxen` for the banner frame.
+
+**Where to enhance:** Modify `src/ui/header.ts` directly. Do not create a new `ui/welcome.ts` module.
+
+The separation of `renderHeader` (string) and `showHeader` (print) is already correct for testability. Adding tagline, richer color, or version badge is an enhancement inside this one file.
+
+**First-run welcome:** `runFirstRunWizard()` in `startup.ts` currently calls:
+```typescript
+console.log(String(getL().firstRun.welcome()));
+```
+This should be replaced or supplemented with a richer `showHeader()` invocation. The change is localized to `startup.ts` only.
+
+**Do not create `src/ui/welcome.ts`:** It would be called from exactly one place in `startup.ts` and has no reuse value. The single `header.ts` is the right home for all "tool identity" display.
+
+**Files changed:** `src/ui/header.ts`, `src/startup.ts` (first-run section only).
+
+---
+
+### Feature 4: Tech Debt Fixes
+
+#### 4a. `projects edit` — Missing Fields
+
+**File:** `src/ui/prompts.ts`, function `promptEditProject`.
+
+**Current state:** The `select` union in `promptEditProject` exposes: `path`, `appStoreUrl`, `playConsoleUrl`, `appleIdEmail`, `appleAppSpecificPassword`. The credentials needed for deployment workflows are absent.
+
+**Fields to add to the edit menu:**
+
+| Field | `ProjectConfig` key | Why missing is a problem | Input type |
+|-------|---------------------|--------------------------|------------|
+| App Store Key ID | `appStoreKeyId` | Required for iOS API key auth; currently env-only or set during first deploy interactively | Text input |
+| App Store Issuer ID | `appStoreIssuerId` | Same as above | Text input |
+| iOS Bundle ID | `bundleId` | Required for altool upload; currently prompted inline during first deploy | Text input |
+| App Store Numeric ID | `appleId` | Required for altool upload | Text input |
+| Android Package Name | `androidPackageName` | Required for Play upload | Text input |
+| Play Key Path | `googlePlayKeyPath` | Currently only set interactively during first Android deploy | Path input with validation |
+| .p8 Key Path | `appStoreKeyPath` | Same pattern | Path input with validation |
+
+The `select` type union must be extended. Each new case gets a corresponding `input` handler block. All `ProjectConfig` fields already exist in `src/types/config.ts` — only the UI prompt needs updating.
+
+**`commands/projects.ts` does not need changes:** The edit action already uses `{ ...config, ...updates }` spread, and `saveProjectConfig(updatedConfig)` will persist any new fields returned from `promptEditProject`.
+
+**`ui/menu.ts` does not need changes:** The menu calls `promptEditProject` via `handleProjectsSubMenu`, which passes the result directly to `saveProjectConfig`.
+
+**Files changed:** `src/ui/prompts.ts`.
+
+#### 4b. `iosUploader` — Read but Not Respected
+
+**Current state (the bug):**
+
+The field `ProjectConfig.iosUploader: 'altool' | 'fastlane'` is:
+- Written as `'altool'` default during project creation in `commands/projects.ts` (line 47) and `startup.ts` (line 129) and `ui/menu.ts` (line 205).
+- **Never read** in `deploy-ios.ts`. Step 7 in `runIosDeployFlow` presents an interactive `select` prompt every time, ignoring the saved preference.
+
+**What the fix is:** In `deploy-ios.ts` Step 7, change the `select` prompt to use `projectConfig.iosUploader` as the default pre-selection. After the user confirms (or overrides), save the preference back if it changed:
+
+```typescript
+// deploy-ios.ts Step 7 — use saved preference as default
+uploadMethod = await select({
+  message: String(L.ios.uploadMethodTitle()),
+  choices: [
+    { name: String(L.ios.uploadMethodAltool()), value: 'altool' as const },
+    { name: String(L.ios.uploadMethodFastlane()), value: 'fastlane' as const },
+  ],
+  default: projectConfig.iosUploader ?? 'altool',
+});
+
+// Persist changed preference
+if (uploadMethod !== projectConfig.iosUploader) {
+  projectConfig.iosUploader = uploadMethod;
+  await saveProjectConfig(projectConfig);
+}
+```
+
+No new imports required — `saveProjectConfig` is already imported in `deploy-ios.ts`.
+
+**Files changed:** `src/utils/deploy-ios.ts`.
+
+#### 4c. macOS Guard — Command-Level, Not Startup-Level
+
+**Current state:** `utils/checks.ts` already exports `isIosAvailable(results: CheckResult[]): boolean`, which returns true only if Xcode CLI Tools check passed. The `checkResults` array is stored in `_startupContext.checkResults`. However, `commands/ios.ts`, `commands/beta.ts`, `commands/release.ts`, and the relevant cases in `ui/menu.ts` do not call `isIosAvailable()`.
+
+**Where the guard belongs:** At the command level, not in `startup.ts`. Startup runs before every command including Android-only flows. An iOS guard in startup would incorrectly block Android deployments on Linux CI.
+
+**Pattern to add in each iOS-capable command:**
+
+```typescript
+// commands/ios.ts — add at top of action handler, before runIosDeployFlow
+const { checkResults, projectConfig } = getStartupContext();
+if (!isIosAvailable(checkResults)) {
+  console.error(theme.error('iOS deploy requires macOS with Xcode CLI Tools installed.'));
+  process.exit(1);
+}
+```
+
+**Import chain:** `isIosAvailable` is exported from `utils/checks.ts`. Adding this import to command files creates no circular dependency — `checks.ts` only imports from `i18n/loader.ts` and `types/checks.ts`.
+
+**Locations to add the guard:**
+- `src/commands/ios.ts` — action handler
+- `src/commands/beta.ts` — before iOS platform is triggered
+- `src/commands/release.ts` — before iOS platform is triggered
+- `src/ui/menu.ts` — `handleMenuChoice` for `beta-ios`, `release-ios`, `beta` (combined), `release` (combined) cases
+
+**Files changed:** `src/commands/ios.ts`, `src/commands/beta.ts`, `src/commands/release.ts`, `src/ui/menu.ts`.
+
+#### 4d. Google Play Env Var — Backward Compatibility
+
+**Current state:**
+
+Two env vars relate to the Google Play key:
+
+1. `GOOGLE_PLAY_KEY_PATH` — handled in `config.ts` `loadProjectConfig` (merges into `config.googlePlayKeyPath`)
+2. `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` — handled directly in `play-key.ts` `resolvePlayKey` (supports path-like strings AND base64 JSON content)
+
+This means `GOOGLE_PLAY_KEY_PATH` works via the config overlay path, and `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` is checked directly in `resolvePlayKey`. Both work correctly today.
+
+**The backward compat gap:** If v1.1 renames `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` to a shorter name (e.g., `GOOGLE_PLAY_JSON_KEY`), the old name must remain supported. The fix is a two-env-var check in `resolvePlayKey`:
+
+```typescript
+// play-key.ts — add alias support
+const envValue = process.env['GOOGLE_PLAY_JSON_KEY']               // new name (checked first)
+  ?? process.env['GOOGLE_PLAY_SERVICE_ACCOUNT_KEY'];               // old name (backward compat)
+```
+
+Precedence: new name wins over old name. This is the minimal, non-breaking approach — no config migration needed, no deprecation warnings required unless the team wants them.
+
+**If the env var name is not being changed:** No changes to `play-key.ts`. The existing two-var pattern is already functional.
+
+**Files changed (conditional):** `src/utils/play-key.ts` only if renaming the env var.
+
+---
+
+## Recommended Project Structure for v1.1
+
+No new directories required. All v1.1 changes are targeted modifications to existing files.
+
+```
+src/
+├── index.ts                   — no changes (package.json gets "fd" bin entry)
+├── startup.ts                 — MODIFY: enhance first-run welcome display
+├── types/
+│   └── config.ts              — MODIFY: add lastDeployedIosVersion, lastDeployedAndroidVersion
+├── ui/
+│   ├── header.ts              — MODIFY: enhance visual design (tagline, color)
+│   └── prompts.ts             — MODIFY: add missing credential fields to promptEditProject
+├── utils/
+│   ├── deploy-ios.ts          — MODIFY: version-sync check, iosUploader preference
+│   ├── deploy-android.ts      — MODIFY: version-sync check, write lastDeployedAndroidVersion
+│   └── play-key.ts            — MODIFY: backward-compat env var alias (if renaming)
+└── commands/
+    ├── ios.ts                 — MODIFY: add isIosAvailable guard
+    ├── beta.ts                — MODIFY: add isIosAvailable guard before iOS paths
+    ├── release.ts             — MODIFY: add isIosAvailable guard before iOS paths
+    └── [menu.ts is in ui/]
+src/ui/
+    └── menu.ts                — MODIFY: add isIosAvailable guard for iOS menu choices
+```
+
+**Files NOT changed:** `android.ts`, `screenshots.ts`, `version.ts`, `changelog.ts`, `config.ts`, `ios-build.ts`, `ios-upload.ts`, `android-build.ts`, `android-upload.ts`, `api-key.ts`, `checks.ts`, `pubspec.ts`, `tsup.config.ts`.
+
+---
+
+## Data Flow Changes
+
+### Version Sync Data Flow
+
+```
+Upload success in deploy-ios.ts or deploy-android.ts
+    ↓
+projectConfig.lastDeployedIosVersion = versionInfo.fullVersion
+saveProjectConfig(projectConfig)  → ~/.flutter-deploy/{project}.json (atomic)
+
+Next deploy invocation:
+startup.ts → loadProjectConfig() (already happens; includes new fields)
+    ↓
+projectConfig passed to runIosDeployFlow or runAndroidDeployFlow
+    ↓
+After confirmation, before build:
+  compare lastDeployedIosVersion vs lastDeployedAndroidVersion
+    ↓ mismatch → warn + optional prompt (gates on skipConfirmation)
+    ↓ match or no prior deploy → proceed silently
+    ↓
+Build subprocess starts
+```
+
+### iosUploader Preference Data Flow
+
+```
+First deploy: user selects 'altool' | 'fastlane' interactively
+    ↓
+deploy-ios.ts: if (uploadMethod !== projectConfig.iosUploader) saveProjectConfig(...)
+    ↓
+~/.flutter-deploy/{project}.json stores iosUploader preference
+
+Next deploy:
+loadProjectConfig() returns iosUploader field
+    ↓
+deploy-ios.ts Step 7: select({ default: projectConfig.iosUploader ?? 'altool' })
+    ↓
+User confirms or overrides; saved again if changed
+```
 
 ---
 
 ## Architectural Patterns
 
-### Pattern 1: Command as Thin Orchestrator
+### Pattern 1: Skip-Flag Propagation (Existing — Must Be Maintained)
 
-**What:** A command file holds only the sequence of steps: load config → validate → build → upload → report. All logic lives in utils.
+**What:** `IosDeployOptions` and `AndroidDeployOptions` carry `skipConfirmation` and `skipCredentialPrompt` booleans. When the combined deploy orchestrator calls per-platform flows, it passes `skipConfirmation: true` to bypass interactive prompts already handled at the orchestrator level.
 
-**When to use:** Always. Every command file.
+**For v1.1:** Any new pre-build check (version sync) must respect `skipConfirmation`. When true, emit the warning but do not prompt — the orchestrator already has the user's consent.
 
-**Trade-offs:** More files, clearer boundaries, easier to test utils independently. The tradeoff is indirection — you read 2 files to understand a full flow.
-
-**Example:**
 ```typescript
-// src/commands/ios.ts
-import { Command } from 'commander';
-import { loadConfig } from '../utils/config.js';
-import { buildIOS } from '../utils/flutter.js';
-import { uploadToTestFlight } from '../utils/upload.js';
-import { showHeader } from '../ui/header.js';
-import { confirmDeploy } from '../ui/prompts.js';
-
-export function registerIosCommand(program: Command): void {
-  program
-    .command('ios')
-    .description('Build and upload to TestFlight')
-    .option('--dry-run', 'Simulate without uploading')
-    .action(async (options) => {
-      await showHeader();
-      const config = await loadConfig();
-      const confirmed = await confirmDeploy('iOS', options.dryRun);
-      if (!confirmed) return;
-      await buildIOS(config, options);
-      await uploadToTestFlight(config, options);
-    });
+// Correct pattern for version sync check in deploy-ios.ts:
+if (mismatch && !skipConfirmation) {
+  const proceed = await confirm({ message: 'Platforms out of sync. Continue?', default: true });
+  if (!proceed) return { ..., userCancelled: true };
+} else if (mismatch) {
+  // skipConfirmation: print warning only, do not gate
+  console.log(theme.warning(`Version sync: iOS=${lastIos}, Android=${lastAndroid}`));
 }
 ```
 
-### Pattern 2: Shell Runner Abstraction
+### Pattern 2: Anti-Circular via Duplication (Existing — Maintain)
 
-**What:** All `execa` calls live in util files, never in command files or UI. All shell args are arrays (never template strings with user input). All callers get a structured result or a thrown error.
+**What:** `formatElapsed()` is duplicated in `ios-build.ts` and `ios-upload.ts` by explicit design. The comment in `ios-upload.ts` says: "Duplicated from ios-build.ts to avoid circular dependencies."
 
-**When to use:** Any time a shell command is needed (flutter, xcrun, adb, fastlane, git).
+**For v1.1:** If any helper is needed in both `deploy-ios.ts` and `deploy-android.ts` (e.g., `detectVersionMismatch`), place it in a new thin module `src/utils/version-sync.ts` that imports only from `src/types/config.ts`. Both deploy files can safely import from it. Do not create cross-imports between `deploy-ios.ts` and `deploy-android.ts`.
 
-**Trade-offs:** One more layer of indirection. Benefit: dry-run gating, consistent error messages, and testability are all centralized.
-
-**Example:**
 ```typescript
-// src/utils/flutter.ts
-import { execa } from 'execa';
+// src/utils/version-sync.ts  (new file if needed)
 import type { ProjectConfig } from '../types/config.js';
 
-export async function buildIOS(
-  config: ProjectConfig,
-  opts: { dryRun?: boolean }
-): Promise<void> {
-  const args = ['build', 'ipa', '--release'];
-  if (opts.dryRun) {
-    console.log('[dry-run] Would run: flutter', args.join(' '));
-    return;
+export function detectVersionMismatch(config: ProjectConfig): string | null {
+  const ios = config.lastDeployedIosVersion;
+  const android = config.lastDeployedAndroidVersion;
+  if (ios && android && ios !== android) {
+    return `iOS=${ios}, Android=${android}`;
   }
-  await execa('flutter', args, { stdio: 'inherit' });
+  return null;
 }
 ```
 
-### Pattern 3: Config Merge (Env Vars Over Project Config)
+This file is only needed if the mismatch detection logic is non-trivial. For a simple string comparison, inline it in each deploy file — no shared module needed.
 
-**What:** API keys are read from environment variables first; the project JSON config is the fallback. The config loader performs this merge once at load time.
+### Pattern 3: Env-Var Overlay at Load Time (Existing — Follow for New Fields)
 
-**When to use:** For any sensitive value: App Store Connect API key, Google Play JSON key path, any credential.
-
-**Trade-offs:** Simple, no extra libraries. Makes CI integration clean (set env var, no config file modification needed).
-
-**Example:**
+**What:** `loadProjectConfig` in `config.ts` merges environment variables over stored JSON at load time:
 ```typescript
-// src/utils/config.ts
-export async function loadConfig(projectName: string): Promise<ProjectConfig> {
-  const filePath = configPath(projectName);
-  const stored: ProjectConfig = await fs.readJson(filePath);
-  return {
-    ...stored,
-    // Env vars always win
-    appStoreApiKey: process.env.APP_STORE_API_KEY ?? stored.appStoreApiKey,
-    googlePlayKeyPath: process.env.GOOGLE_PLAY_KEY_PATH ?? stored.googlePlayKeyPath,
-  };
-}
+googlePlayKeyPath: process.env['GOOGLE_PLAY_KEY_PATH'] ?? stored.googlePlayKeyPath,
 ```
 
-### Pattern 4: Incremental Changelog (No Duplicates)
-
-**What:** The git util reads commits since a stored anchor (last release commit SHA or tag). Stores the last-released SHA in per-project config. On next changelog generation, only commits after that anchor are included.
-
-**When to use:** In `bump.ts` and `beta.ts` / `release.ts` when generating release notes.
-
-**Trade-offs:** Requires reading and writing the anchor SHA to config. The alternative (always using last tag) fails if the user never tags releases.
-
-**Example:**
-```typescript
-// src/utils/git.ts
-export async function getChangelogSince(
-  lastReleaseSha: string | null
-): Promise<string[]> {
-  const range = lastReleaseSha ? `${lastReleaseSha}..HEAD` : 'HEAD~20..HEAD';
-  const { stdout } = await execa('git', ['log', range, '--oneline', '--no-merges']);
-  return stdout.split('\n').filter(Boolean);
-}
-```
-
----
-
-## Data Flow
-
-### Interactive Menu Flow (no direct command)
-
-```
-User runs: flutter-deploy
-    ↓
-src/index.ts → no subcommand detected → ui/menu.ts
-    ↓
-menu.ts renders platform select prompt (@inquirer/prompts)
-    ↓
-User selects option (e.g., "Deploy iOS Beta")
-    ↓
-menu.ts calls commands/ios.ts action directly
-    ↓
-[See Direct Command Flow below]
-```
-
-### Direct Command Flow
-
-```
-User runs: flutter-deploy ios --dry-run
-    ↓
-src/index.ts (Commander parses argv)
-    ↓
-commands/ios.ts action handler
-    ├── utils/checks.ts   (verify tools installed, env vars present)
-    ├── utils/config.ts   (load per-project config, merge env vars)
-    ├── ui/header.ts      (render branded header)
-    ├── ui/prompts.ts     (confirm? ask build note?)
-    ├── utils/pubspec.ts  (read current version)
-    ├── utils/flutter.ts  (run flutter build ipa)
-    └── utils/upload.ts   (run xcrun altool or fastlane pilot)
-         ↓
-    ui/header.ts          (success or failure message)
-```
-
-### Config Data Flow
-
-```
-~/.flutter-deploy/{projectName}.json  (persisted per-project config)
-    ↓ fs-extra readJson
-utils/config.ts (loadConfig)
-    ↓ merge env vars over stored values
-commands/*.ts (ProjectConfig passed as argument)
-    ↓ read-only access, never mutate in commands
-utils/flutter.ts, utils/upload.ts (use config fields)
-    ↑
-    └── On config change (e.g., bump stores lastReleaseSha):
-        commands/bump.ts → utils/config.ts (saveConfig) → JSON file
-```
-
-### Version Bump Data Flow
-
-```
-pubspec.yaml
-    ↓ utils/pubspec.ts (readVersion)
-utils/version.ts (semver.inc)
-    ↓ new version string
-    ↓ utils/git.ts (read commits → smart bump suggestion)
-    ↓ ui/prompts.ts (confirm new version)
-utils/pubspec.ts (writeVersion)
-    ↓
-pubspec.yaml (updated)
-    ↓
-utils/config.ts (store lastReleaseSha → current HEAD)
-```
-
----
-
-## Build Order (Implementation Dependencies)
-
-Build in this order because each layer depends on the previous one.
-
-```
-Phase 1: Foundation
-├── types/           No dependencies — define first
-├── i18n/            No dependencies — define locale strings first
-└── utils/checks.ts  No dependencies — standalone guard
-
-Phase 2: Data Access
-├── utils/config.ts  Depends on: types/, fs-extra
-├── utils/pubspec.ts Depends on: types/, fs-extra
-├── utils/version.ts Depends on: types/, semver
-└── utils/prefs.ts   Depends on: types/, fs-extra
-
-Phase 3: Shell Wrappers
-├── utils/git.ts     Depends on: execa
-├── utils/flutter.ts Depends on: execa, config
-└── utils/upload.ts  Depends on: execa, config
-
-Phase 4: UI Layer
-├── ui/header.ts     Depends on: chalk, boxen, i18n
-├── ui/prompts.ts    Depends on: @inquirer/prompts, i18n
-└── ui/menu.ts       Depends on: ui/header, ui/prompts (assembled after commands exist)
-
-Phase 5: Commands
-├── commands/version.ts     Depends on: pubspec, ui/header
-├── commands/bump.ts        Depends on: pubspec, version, git, ui/prompts
-├── commands/ios.ts         Depends on: config, flutter, upload, ui/*
-├── commands/android.ts     Depends on: config, flutter, upload, ui/*
-├── commands/screenshots.ts Depends on: config, execa, ui/header
-├── commands/beta.ts        Depends on: ios, android (or their utils), git, config
-└── commands/release.ts     Depends on: ios, android (or their utils), git, config
-
-Phase 6: Wiring
-└── src/index.ts     Depends on: all commands, checks, prefs, ui/menu
-```
+**For v1.1:** If `iosUploader` should be overridable by env var (e.g., `IOS_UPLOADER=fastlane`), add it to the merge block in `config.ts`. This is not in current v1.1 scope but is the correct pattern if added.
 
 ---
 
 ## Anti-Patterns
 
-### Anti-Pattern 1: Shell Commands in Command Files
+### Anti-Pattern 1: Adding iOS-Specific Logic to startup.ts
 
-**What people do:** Call `execa` directly inside `commands/ios.ts`.
+**What people do:** Add the `isIosAvailable` guard in `startup.ts` because it "runs first."
 
-**Why it's wrong:** Dry-run gating is repeated in every command. Error messages are inconsistent. You can't unit test the command without mocking execa everywhere.
+**Why it's wrong:** Startup runs for every command, including Android-only and version bump flows. An iOS guard in startup incorrectly blocks non-iOS workflows on Linux/Windows CI.
 
-**Do this instead:** All execa calls live in `utils/flutter.ts`, `utils/upload.ts`, `utils/git.ts`. Commands call the util. Utils handle dry-run internally.
+**Do this instead:** Add the guard at the top of each iOS-capable command's action handler. `getStartupContext().checkResults` is already populated — the data is available without any additional work.
 
-### Anti-Pattern 2: Config Read/Write Scattered Across Modules
+### Anti-Pattern 2: Creating ui/welcome.ts
 
-**What people do:** Call `fs.readJson('config.json')` directly in flutter.ts, upload.ts, git.ts.
+**What people do:** Create a dedicated welcome screen module because the first-run experience "feels different" from the regular header.
 
-**Why it's wrong:** Config path changes in one place, breaks everywhere. Env var merging doesn't happen consistently. Schema validation is missed.
+**Why it's wrong:** It would be called from exactly one location in `startup.ts`. The existing `header.ts` already exports both `renderHeader` (string, for testing) and `showHeader` (print). Adding a welcome module creates an unnecessary boundary.
 
-**Do this instead:** One `utils/config.ts` module owns all reads and writes. Every other module receives `ProjectConfig` as a parameter — they never load config themselves.
+**Do this instead:** Enhance `header.ts` with an optional parameter or an additional named export if the visual difference is significant. Keep tool-identity display in one file.
 
-### Anti-Pattern 3: String-Interpolated Shell Commands
+### Anti-Pattern 3: Reading Config Directly in Deploy Flows
 
-**What people do:** `exec(`flutter build ipa --export-options-plist ${userPath}`)` — interpolating user-controlled values into a shell string.
+**What people do:** Add a `fs.readJson` call in `deploy-ios.ts` to read the other platform's last deployed version from the config file directly, rather than accessing it from `projectConfig`.
 
-**Why it's wrong:** Shell injection risk. If `userPath` contains spaces or shell metacharacters, behavior is undefined or exploitable.
+**Why it's wrong:** The config layer in `config.ts` applies env-var overlay and uses the atomic write pattern. Bypassing it with raw `fs.readJson` reads stale data (no env overlay) and creates a second read path with different semantics.
 
-**Do this instead:** `execa('flutter', ['build', 'ipa', '--export-options-plist', userPath])` — execa with array args. No shell, no injection.
+**Do this instead:** Add `lastDeployedIosVersion` and `lastDeployedAndroidVersion` to `ProjectConfig` in `types/config.ts`. The `projectConfig` object passed to each deploy flow already contains all config fields, including the new ones.
 
-### Anti-Pattern 4: stdout Calls in Utils
+---
 
-**What people do:** `console.log('Building...')` inside `utils/flutter.ts`.
+## Build Order for v1.1 Implementation
 
-**Why it's wrong:** Utils become responsible for UX. You can't test utils without capturing stdout. Bilingual support becomes inconsistent.
+Dependencies determine order. Later items depend on earlier ones being complete.
 
-**Do this instead:** Utils return results or throw errors. Commands and UI layer handle all output, using chalk + i18n strings.
+```
+Step 1 — package.json                              [independent]
+  └── Add "fd" bin entry
+      No code changes, no build required to test the entry
 
-### Anti-Pattern 5: Single Monolithic Index File
+Step 2 — src/types/config.ts                       [independent, do first]
+  └── Add lastDeployedIosVersion, lastDeployedAndroidVersion fields
+      Required before modifying deploy flows that read/write them
 
-**What people do:** Put all Commander `.command()` definitions and action handlers in `src/index.ts`.
+Step 3 — src/ui/prompts.ts                         [independent]
+  └── Add missing fields to promptEditProject
+      ProjectConfig already has all target fields; no dependency on Step 2
 
-**Why it's wrong:** File grows to 500+ lines. Impossible to navigate. All commands are coupled to each other.
+Step 4 — src/ui/header.ts                          [independent]
+  └── Enhance visual design / first-run welcome banner
+      Then update startup.ts runFirstRunWizard() to use enhanced header
 
-**Do this instead:** Each command is a separate module that exports a `registerXxxCommand(program: Command)` function. `index.ts` imports them and calls registration. Commander supports `.addCommand()` for this pattern exactly.
+Step 5 — src/utils/deploy-ios.ts                   [requires Step 2]
+  ├── Add version-sync check (reads lastDeployedAndroidVersion)
+  ├── Write lastDeployedIosVersion on upload success
+  └── Read iosUploader as select default; save preference on change
+
+Step 6 — src/utils/deploy-android.ts               [requires Step 2]
+  ├── Add version-sync check (reads lastDeployedIosVersion)
+  └── Write lastDeployedAndroidVersion on upload success
+
+Step 7 — src/utils/play-key.ts                     [independent, conditional]
+  └── Add env-var alias if renaming GOOGLE_PLAY_SERVICE_ACCOUNT_KEY
+
+Step 8 — commands/ios.ts, beta.ts, release.ts, ui/menu.ts  [independent]
+  └── Add isIosAvailable guard
+      isIosAvailable already exported from utils/checks.ts — no changes there
+```
+
+**Parallelizable:** Steps 1, 3, 4, and 7 are fully independent and can be done simultaneously. Steps 5 and 6 require Step 2. Step 8 can be done any time — `isIosAvailable` already exists.
 
 ---
 
 ## Integration Points
 
-### External Services
-
-| Service | How Connected | Notes |
-|---------|---------------|-------|
-| Flutter SDK | `execa('flutter', [...])` in `utils/flutter.ts` | Requires `flutter` on PATH. `checks.ts` verifies this at startup. |
-| xcrun altool | `execa('xcrun', ['altool', ...])` in `utils/upload.ts` | Requires Xcode CLI tools. macOS only. App Store Connect API key via env var. |
-| Fastlane pilot | `execa('fastlane', ['pilot', ...])` in `utils/upload.ts` | Optional override for iOS upload. Requires `gem install fastlane`. Config flag selects between xcrun and pilot. |
-| Fastlane supply | `execa('fastlane', ['supply', ...])` in `utils/upload.ts` | Required for Google Play upload. Requires Google Play JSON key path. |
-| adb (Android Debug Bridge) | `execa('adb', [...])` in `utils/flutter.ts` and `commands/screenshots.ts` | Requires Android SDK on PATH. |
-| xcrun simctl | `execa('xcrun', ['simctl', 'io', ...])` in `commands/screenshots.ts` | iOS Simulator screenshot capture. macOS only. |
-| Git | `execa('git', ['log', ...])` in `utils/git.ts` | Must run inside a git repository. `checks.ts` should verify `.git` exists. |
-
 ### Internal Boundaries
 
-| Boundary | Communication Pattern | Notes |
-|----------|-----------------------|-------|
-| `commands/` ↔ `utils/` | Direct function calls, typed parameters | Commands pass `ProjectConfig` + `Options` to utils. No shared mutable state. |
-| `commands/` ↔ `ui/` | Direct function calls | Commands call `ui/` helpers to render output. UI never calls commands. |
-| `utils/config.ts` ↔ all other utils | Parameter passing only | Config is loaded once in the command, passed as argument to utils. Utils do not call `loadConfig()` themselves. |
-| `ui/menu.ts` ↔ `commands/` | Direct function invocation | Menu imports command action functions and calls them. This is acceptable coupling since menu.ts exists solely to provide an alternative entry path to commands. |
-| `i18n/` ↔ all layers | Import translation function | Any module can call `L.en.someKey()` or `L[currentLang].someKey()`. No side effects. |
-| `types/` ↔ all layers | TypeScript import only | No runtime code. Import-only. Safe to import from anywhere without circular risk. |
+| Boundary | Communication | Notes |
+|----------|---------------|-------|
+| `commands/*.ts` ↔ `startup.ts` | `getStartupContext()` singleton read | Commands are read-only; startup is sole writer |
+| `deploy-ios.ts` / `deploy-android.ts` ↔ `config.ts` | `saveProjectConfig()` calls | Flows mutate config on the fly (credential saves, version sync writes) |
+| `deploy-ios.ts` / `deploy-android.ts` ↔ `types/config.ts` | Direct type import | New fields added here propagate to all consumers automatically |
+| `ui/prompts.ts` ↔ `utils/config.ts` | `sanitizeProjectName` import only | One utility imported; no risk |
+| `ui/menu.ts` ↔ `commands/*.ts` | Imports `runVersionFlow`, `runChangelogFlow`, `runScreenshotsFlow` | Acceptable: menu is an alternative command entry path |
+| `commands/*.ts` ↔ `utils/checks.ts` | `isIosAvailable()` import | Added in v1.1; no circular risk |
 
----
+### External Services
 
-## Scaling Considerations
-
-This is a personal CLI tool, not a multi-user service. Scaling concerns are tooling complexity, not user load.
-
-| Scale | Architecture Adjustments |
-|-------|--------------------------|
-| 1 developer, 1-5 projects | Current architecture. JSON file per project. No daemon. |
-| Team of developers, shared projects | Add a shared config store (e.g., git-tracked JSON). Promote `prefs.ts` to handle project discovery from a shared manifest. |
-| Many platforms (web, desktop added later) | `utils/upload.ts` splits into `utils/upload-ios.ts`, `utils/upload-android.ts`, `utils/upload-web.ts`. The `beta.ts` command becomes a platform dispatcher. |
-| Plugin-based extensions | At this scale, migrate from commander to oclif. Not recommended until clearly needed — oclif adds significant boilerplate. |
-
-### Scaling Priorities
-
-1. **First friction point:** Config management becomes unwieldy if per-project JSON grows. Fix by adding Zod schema validation to `loadConfig()` early — catches config drift before it causes silent failures.
-2. **Second friction point:** `upload.ts` grows large as more upload paths are added (xcrun, pilot, supply, Shorebird, etc.). Fix by splitting upload.ts into platform-specific files when it exceeds ~150 lines.
+| Service | Integration Point | Notes |
+|---------|------------------|-------|
+| xcrun altool | `utils/ios-upload.ts` | macOS-only; guarded by isIosAvailable at command level after v1.1 fix |
+| Google Play API | `utils/play-key.ts`, `utils/android-upload.ts` | Cross-platform; no OS guard needed |
+| Fastlane | `utils/ios-upload.ts`, `utils/android-upload.ts` | Optional; presence checked at upload time |
+| npm registry | `package.json` bin entries | `fd` alias added here |
 
 ---
 
 ## Sources
 
-- Context7 `/tj/commander.js` — command registration patterns, `.addCommand()`, subcommand architecture (HIGH confidence)
-- mobilecli GitHub (`mobile-next/mobilecli`) — real-world mobile CLI with `commands/`, `devices/`, `utils/` separation pattern (HIGH confidence, live repo)
-- kucherenko/cli-typescript-starter GitHub — TypeScript CLI starter with `src/commands/` modular pattern (HIGH confidence, live repo)
-- nanagaisie.com — Modern TypeScript CLI architecture layers: presentation/business/utility/data (MEDIUM confidence, tutorial article)
-- LogRocket blog — Commander.js TypeScript CLI: separation of concerns, async action handlers (MEDIUM confidence, verified against Context7 commander docs)
-- Node.js official docs (`child_process`) — exec vs spawn vs execFile security tradeoffs; execa as safe wrapper (HIGH confidence)
-- WebSearch: "Node.js TypeScript CLI file structure src/commands src/utils src/ui patterns" 2026-02-23 (MEDIUM confidence, multiple sources converge)
-- WebSearch: cosmiconfig / configstore per-project config patterns (MEDIUM confidence, npm official pages)
+- Direct inspection of `/Users/mohd/Projects/deployCLI/src/` — all relevant source files read 2026-02-25:
+  - `src/index.ts`, `src/startup.ts`, `src/types/config.ts`
+  - `src/utils/deploy-ios.ts`, `src/utils/deploy-android.ts`, `src/utils/play-key.ts`, `src/utils/api-key.ts`
+  - `src/utils/config.ts`, `src/utils/checks.ts`, `src/utils/ios-upload.ts`
+  - `src/commands/ios.ts`, `src/commands/projects.ts`
+  - `src/ui/header.ts`, `src/ui/menu.ts`, `src/ui/prompts.ts`
+  - `package.json`, `tsup.config.ts`
 
 ---
 
-*Architecture research for: flutter-deploy CLI (Node.js TypeScript deployment tool)*
-*Researched: 2026-02-23*
+*Architecture research for: Flutter Deploy CLI v1.1 feature integration*
+*Researched: 2026-02-25*

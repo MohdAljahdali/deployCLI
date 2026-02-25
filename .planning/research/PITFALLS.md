@@ -1,7 +1,7 @@
 # Pitfalls Research
 
 **Domain:** Node.js CLI tool — Flutter deployment automation (flutter build, xcrun altool, fastlane, adb, pubspec.yaml)
-**Researched:** 2026-02-23
+**Researched:** 2026-02-23 (v1.0 baseline); 2026-02-25 (v1.1 addendum)
 **Confidence:** HIGH for tool-specific pitfalls (verified via official docs, GitHub issues, fastlane repo). MEDIUM for operational/UX pitfalls (multiple credible sources, no official docs).
 
 ---
@@ -238,6 +238,222 @@ Tag naming is not enforced by git. Projects evolve naming conventions. The CLI c
 
 ---
 
+## v1.1 Addendum: Feature-Specific Pitfalls
+
+The following pitfalls apply specifically to v1.1 features being added to the existing codebase.
+
+---
+
+### Pitfall 11: `fd` Binary Name Conflicts with the Popular fd-find Tool on macOS
+
+**What goes wrong:**
+`fd` is one of the most popular Unix command-line tools — a fast alternative to `find` installed by millions of macOS users via `brew install fd`. On macOS, Homebrew installs `fd` to `/opt/homebrew/bin/fd` (Apple Silicon) or `/usr/local/bin/fd` (Intel). If `flutter-deploy` adds `"fd": "dist/index.js"` to its `package.json` bin field, `npm install -g` (or `npm link`) creates a symlink in the npm global bin directory (e.g., `~/.npm-packages/bin/fd` or `/usr/local/bin/fd`).
+
+The resolution depends entirely on PATH order:
+- If npm's global bin appears before Homebrew in PATH (common with nvm), the flutter-deploy `fd` wins and the fd-find tool breaks.
+- If Homebrew appears first (macOS default on Apple Silicon), the flutter-deploy `fd` is shadowed and the alias never works.
+- macOS `path_helper` (/etc/zprofile) can reorder PATH entries unexpectedly, making the outcome non-deterministic across shell configurations.
+
+Neither outcome is acceptable: either the developer's fd-find tool breaks silently, or the alias they just added never works.
+
+**Why it happens:**
+The tool is personal (not publicly distributed), but it runs on the developer's machine where `fd` almost certainly already exists. The npm bin symlink mechanism has no conflict detection — it either overwrites the existing binary or silently loses to it depending on PATH order. There is no npm warning for this collision.
+
+**How to avoid:**
+- Use `fdd` or `fdeploy` as the short alias instead of `fd`. Both are unambiguous and free from system tool conflicts.
+- Before adding any short alias to `package.json` bin, run `which <alias>` to check for conflicts on the development machine.
+- `fdd` is the recommended choice: short (3 chars), no known conflicts, clearly references "flutter deploy."
+- The existing `flutter-deploy` bin entry should remain as the canonical command; the short alias is additive.
+
+**Warning signs:**
+- `which fd` returns Homebrew's fd-find after adding the npm bin alias
+- fd-find tool stops working for file searches after `npm install -g`
+- Short alias works in one shell profile but not another (PATH ordering inconsistency)
+
+**Phase to address:** Command alias phase (v1.1 Phase 1). Decision must be made before writing any code — changing a bin name after installation requires the developer to manually clean up old symlinks.
+
+---
+
+### Pitfall 12: Version Sync Fetches Google Play API Before Knowing If App Has Ever Been Deployed
+
+**What goes wrong:**
+The version sync feature calls `checkVersionCodeAcrossTracks()` to fetch the current published build number from Google Play. This function calls `edits.insert` followed by `edits.tracks.list`. If the app has never been manually uploaded to Google Play Console (the first-upload prerequisite), the API returns a 404 ("applicationNotFound"). The version sync code must distinguish this from a network error (where the API is unreachable) versus a first-deploy situation (where the API is working but the app does not exist yet).
+
+The current `checkVersionCodeAcrossTracks` implementation in `play-key.ts` re-throws on any error including 404 — the caller in `deploy-android.ts` catches it as a blocking failure. For version sync, a 404 should mean "treat as build number 0, both platforms never deployed" rather than "block the operation."
+
+**Why it happens:**
+Version sync is a new feature that combines reads from two APIs (App Store Connect and Google Play) into a single display. Each platform can independently be "never deployed," creating a matrix of four states: both deployed, iOS only, Android only, neither. The existing error-handling code was written assuming at least one prior deploy (non-zero lastPublishedBuildNumber). Extending it to cover "never deployed" requires explicitly handling the 404 case at the sync layer.
+
+**How to avoid:**
+- In the version sync fetch logic, catch 404 from the Google Play API separately from network errors. A 404 on `edits.insert` means `lastPublishedAndroidBuildNumber = 0` (never deployed), not a blocking error.
+- Similarly for iOS: if App Store Connect API returns "not found" for the bundle ID, treat `lastPublishedIosBuildNumber = 0`.
+- The sync display should clearly differentiate: "Never deployed" vs "API unavailable" vs a real build number.
+- Network errors (no internet, API down, auth failure) should still block the operation with a clear message.
+- The existing `validatePlayCredentials` already distinguishes 404 (`isFirstUpload: true`) from auth failures — version sync should reuse this pattern.
+
+**Warning signs:**
+- Version sync crashes or shows an error on the developer's first use of a new project
+- "API unavailable" message shown when the app is simply not yet published
+- Build number shown as `undefined` or `NaN` when it should show "Not yet deployed"
+
+**Phase to address:** Version sync phase (v1.1 Phase 2). Design the "never deployed" state representation before implementing the sync display.
+
+---
+
+### Pitfall 13: Google Play API Down Blocks Version Sync Entirely — No Graceful Degradation
+
+**What goes wrong:**
+Version sync calls the Google Play API on every invocation to get the current published build number. If the API is temporarily unavailable (network timeout, Google outage, rate limit hit), the entire version sync command fails with an unhandled error rather than degrading gracefully. The Google Play Developer API has per-minute rate limits (3,000 queries/minute per bucket) and a 200,000 daily query limit — unlikely to be hit by a personal tool, but network timeouts and transient 5xx errors from Google's servers are real.
+
+Additionally, `edits.insert` creates a draft edit on Google's servers. If the subsequent `edits.delete` cleanup call fails (network drops after insert succeeds), a phantom draft edit accumulates in the Play Console. These do not cause visible harm but are messy.
+
+**Why it happens:**
+The existing `checkVersionCodeAcrossTracks` function does not have a timeout. The googleapis client uses the default Node.js HTTP timeout (which effectively has no timeout for idle connections). A stalled connection can cause the CLI to hang for minutes with no feedback.
+
+**How to avoid:**
+- Add an explicit timeout (e.g., 15 seconds) to the `edits.insert` and `edits.tracks.list` calls using the googleapis `timeout` option.
+- In version sync, treat API timeout/5xx as "API unavailable — showing cached values" rather than a blocking failure. Cache the last known build numbers in the project config and display them with a staleness indicator.
+- Display a spinner during the API fetch. If it takes more than 5 seconds, show a "fetching..." message. If it times out, show the cached value with a warning.
+- The `edits.delete` cleanup is already in a `finally` block with a silent catch — this is correct and should be kept.
+
+**Warning signs:**
+- CLI hangs for more than 10 seconds during version sync with no feedback
+- "Cannot read properties of undefined" after a network timeout drops a partially-received API response
+- Play Console accumulates many draft edits (indicates cleanup failures)
+
+**Phase to address:** Version sync phase (v1.1 Phase 2). Add timeout and graceful degradation before the feature is considered production-ready.
+
+---
+
+### Pitfall 14: iOS Version Sync Requires App Store Connect API, Not Just the Stored Config Value
+
+**What goes wrong:**
+For iOS version sync, it is tempting to read `lastPublishedIosBuildNumber` from the project config (already stored there by the deploy flow) rather than making a live API call to App Store Connect. This produces stale data if the build was deployed from a different machine, Xcode, or directly via Transporter — the config value only reflects deployments made via this CLI. A proper version sync must fetch the live value from App Store Connect.
+
+App Store Connect does not have a publicly documented REST endpoint for "get current build number" in the same straightforward way the Play API does. The App Store Connect API v3 does have a `builds` endpoint, but querying it requires the JWT auth flow and returns pagination across all builds — it is non-trivial to find the "highest accepted build number."
+
+**Why it happens:**
+The Google Play API makes it easy: `edits.tracks.list` returns the current published versionCode directly. App Store Connect's equivalent requires either: (a) calling the `builds` endpoint and finding the max processedDate build, or (b) using `appStoreVersions` to find the current live version. Neither is as clean. Developers default to the stored value to avoid this complexity.
+
+**How to avoid:**
+- Accept the limitation explicitly: iOS version sync shows the stored `lastPublishedIosBuildNumber` from the project config, labeled as "Last deployed via this CLI" rather than "Current live build."
+- Document this limitation clearly in the UI: "iOS: 47 (last CLI deploy) — Android: 52 (live)."
+- Alternatively, use the App Store Connect API `GET /v1/builds?filter[app]={id}&sort=-uploadedDate&limit=1` to fetch the most recent accepted build number. This requires the existing `appStoreKeyId` and `appStoreIssuerId` credentials, which are already stored in project config.
+- Do not silently show a stale iOS build number as if it were live — this misleads the user into thinking they are in sync when they may not be.
+
+**Warning signs:**
+- Version sync shows iOS build number 0 for a project that has been deployed multiple times (never written to config)
+- iOS build number in sync display differs from what's visible in App Store Connect
+- User deploys iOS from Xcode once, then the sync display shows a stale CLI-deploy value
+
+**Phase to address:** Version sync phase (v1.1 Phase 2). Decide the iOS data source strategy before implementation — the "stored value with label" approach is acceptable for v1.1 if documented.
+
+---
+
+### Pitfall 15: Terminal Width Detection Fails in Non-TTY Contexts, Returns `undefined`
+
+**What goes wrong:**
+The professional terminal UI feature will use terminal width to lay out tables, columns, and boxen panels. `process.stdout.columns` is `undefined` when stdout is not a TTY — this happens when output is piped (`flutter-deploy | less`), redirected (`flutter-deploy > output.txt`), or run inside some terminal emulators (e.g., VS Code integrated terminal in certain configurations). Using `undefined` as a column width causes `NaN` arithmetic downstream, producing broken table layouts or runtime crashes.
+
+**Why it happens:**
+`process.stdout.columns` is only populated for interactive TTY sessions. The Node.js docs explicitly note it is undefined for non-TTY streams. Developers test in their terminal where it always works, then discover the crash only when the output is piped.
+
+**How to avoid:**
+- Always provide a fallback: `const width = process.stdout.columns ?? 80`. The 80-column default is the Unix standard and a safe minimum.
+- Register for `process.stdout.on('resize', ...)` if you need to respond to terminal resize events during long-running operations.
+- For this personal tool (macOS-only, interactive), `process.stdout.columns ?? 80` is sufficient. No need for the `terminal-size` or `term-size` npm packages.
+- Never hard-code column widths as absolute pixel values. Always compute as a fraction of the detected width: `Math.floor(width * 0.4)` for a 40% column.
+- Cap minimum column widths: if the terminal is very narrow (< 60 columns), collapse multi-column layouts to single-column.
+
+**Warning signs:**
+- `NaN` appearing in table borders or column separators
+- Table rows overflowing their boundaries in narrow terminals
+- Layout crashes when stdout is piped to `less` or `grep`
+
+**Phase to address:** Terminal UI phase (v1.1 Phase 3). Establish the width detection utility function first, used everywhere in layout code.
+
+---
+
+### Pitfall 16: Arabic RTL Text in Fixed-Width Terminal Tables Causes Column Misalignment
+
+**What goes wrong:**
+When the UI language is Arabic and Arabic text appears in a fixed-width terminal table (e.g., a version sync status table with columns for Platform / Version / Status), the column borders misalign. This happens for two distinct reasons:
+
+1. **String length vs. visual width mismatch:** Arabic characters are Unicode with `string.length` reflecting codepoint count, not visual width. Arabic characters are typically rendered as narrow (1 column each) by `string-width`, but terminal emulators on macOS (iTerm2, Terminal.app) may render Arabic with different spacing for harakat (diacritics) or ligatures. `string-width` returns the computed column count, but the actual rendered width may differ by 1-2 cells due to terminal-specific glyph shaping.
+
+2. **Bidirectional text reordering:** Arabic text in an LTR terminal context is subject to Unicode Bidirectional Algorithm (UBA) processing. Most macOS terminals (Terminal.app) display Arabic in logical order (left-to-right in the byte stream, rendered right-to-left visually), but the cursor position reported to Node.js follows byte order, not visual order. This means padding calculated for right-alignment is applied to the logical string, not the visual string — resulting in misaligned columns.
+
+iTerm2 added experimental RTL support in version 3.6.0, but it remains experimental as of 2026 and has known issues with mixed LTR/RTL content on the same line (exactly the case in a bilingual table).
+
+**Why it happens:**
+The existing `typesafe-i18n` bilingual setup produces Arabic strings that are logically correct but visually rendered differently depending on the terminal emulator. Fixed-width table rendering assumes each character occupies exactly the width reported by `string-width`, which is only true for pure LTR content.
+
+**How to avoid:**
+- Use `string-width` (npm, by sindresorhus — already consistent with chalk/boxen ecosystem) for all width calculations. Do not use `string.length`.
+- For Arabic UI mode, avoid fixed-width table layouts with right-aligned Arabic text in the same row as left-aligned English text. Instead, use separate lines or a simpler two-column key/value display where Arabic values are on their own line.
+- Test Arabic column alignment in both Terminal.app and iTerm2 explicitly — don't assume the output of one predicts the other.
+- Accept that pixel-perfect RTL alignment in a terminal table is not achievable across all macOS terminals without a dedicated RTL rendering library. The simpler layout (avoid mixed LTR/RTL on the same table row) is the practical solution.
+- For the version sync status display, prefer a vertical layout (each platform on its own line with its data) over a horizontal multi-column table when Arabic mode is active.
+
+**Warning signs:**
+- Column borders do not line up in Arabic mode
+- Table appears correct in Terminal.app but misaligned in iTerm2 (or vice versa)
+- Arabic text appears to extend past the column boundary due to ligature width
+
+**Phase to address:** Terminal UI phase (v1.1 Phase 3). Design the Arabic layout variant as a separate render path from day one — retrofitting RTL awareness into a LTR table is harder than designing for both.
+
+---
+
+### Pitfall 17: Adding New Config Fields Breaks `loadProjectConfig` for Existing Config Files That Lack Them
+
+**What goes wrong:**
+`loadProjectConfig` in `config.ts` calls `fs.readJson()` and returns the result typed as `ProjectConfig`. If v1.1 adds new required (non-optional) fields to `ProjectConfig` — for example, `lastSyncedAt: string` or `versionSyncEnabled: boolean` — existing config files on disk will not have these fields. TypeScript types the return value as `ProjectConfig`, but at runtime the field is `undefined`. Any code that accesses the field without a null check will produce unexpected behavior (string operations on `undefined`, boolean logic inverting when the field is absent).
+
+The current `ProjectConfig` type already models many fields as optional (`?:`), which is the correct pattern. The risk is that a developer adds a new required field to the interface during v1.1 work, forgetting that existing configs on disk do not have it.
+
+**Why it happens:**
+`fs.readJson()` returns an `any`-typed value that TypeScript widens to the declared type without runtime validation. There is no Zod or JSON schema validation in `loadProjectConfig` — TypeScript's type safety ends at the boundary of the JSON parse. Adding a non-optional field to the interface compiles cleanly but breaks at runtime for existing configs.
+
+**How to avoid:**
+- All new fields added to `ProjectConfig` in v1.1 must be declared as optional (`fieldName?: Type`) with explicit defaults applied after load: `config.newField ?? defaultValue`.
+- When adding a field that is logically required for new features, require it via the specific feature's validation (before the feature runs), not at the config load level.
+- Consider adding a lightweight migration shim: on load, if new optional fields are absent, write their defaults back to the config file. This avoids the "stale config" problem for all subsequent loads.
+- Code review checklist for v1.1: every new `ProjectConfig` field must be `?:` optional.
+
+**Warning signs:**
+- `undefined` appearing where a version number or boolean is expected after adding a new config field
+- Feature works on first run (new config created with the field) but fails on existing configs (field absent)
+- TypeScript compiles cleanly but runtime crashes with "Cannot read properties of undefined"
+
+**Phase to address:** Config backward compatibility applies to all v1.1 phases. Establish the pattern (optional fields + defaults at point of use) at the start of v1.1 work and enforce it in code review.
+
+---
+
+### Pitfall 18: Env Var Unification Silently Breaks Existing Exports in Developer's Shell Profile
+
+**What goes wrong:**
+If v1.1 tech debt cleanup renames or consolidates environment variable names (e.g., renaming `GOOGLE_PLAY_KEY_PATH` to `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY`, or unifying multiple iOS env vars), the developer's existing `~/.zshrc` or `~/.zprofile` may still export the old variable names. The CLI will silently fall back to config-file values (ignoring the env var) or fail to find credentials, with no indication that the env var name changed.
+
+The current `loadProjectConfig` in `config.ts` reads env vars and overlays them onto the stored config. If the env var name changes, the overlay no longer applies and the stored config value is used instead. If the stored config value is also absent (credentials stored only in env vars), the CLI will prompt for credentials that the developer thought they already configured.
+
+**Why it happens:**
+Env var names are "public API" — changing them breaks existing users' shell configurations. For a personal tool, the "user" is just the developer, but the impact is still real: they may have the variable set in a dotfile that isn't immediately obvious, leading to a confusing debugging session.
+
+**How to avoid:**
+- When renaming an env var, support both the old and new name for at least one release, with a deprecation warning when the old name is detected: "GOOGLE_PLAY_KEY_PATH is deprecated, rename to GOOGLE_PLAY_SERVICE_ACCOUNT_KEY."
+- Read old name → log warning → use its value. Only remove the old name support in a subsequent milestone.
+- Document all env var changes in a CHANGELOG entry, not just in code comments.
+- Add a diagnostic command (`flutter-deploy doctor` or `flutter-deploy config show`) that dumps which env vars are currently set and which are being used — makes debugging much easier.
+
+**Warning signs:**
+- CLI prompts for credentials that the developer is certain they configured
+- Different behavior depending on whether the developer sources their shell profile
+- Credentials work in one terminal tab but not another (one has old env vars sourced, one doesn't)
+
+**Phase to address:** Tech debt / env var unification phase (v1.1 Phase 4). Map all env var renames before implementing — the "support both names" pattern must be in place from the first commit of the unification work.
+
+---
+
 ## Technical Debt Patterns
 
 Shortcuts that seem reasonable but create long-term problems.
@@ -251,6 +467,9 @@ Shortcuts that seem reasonable but create long-term problems.
 | Trusting the pubspec.yaml build number without querying Play/App Store | Simpler version management | User deploys stale build numbers, gets 403 from stores | Only acceptable if tool is single-project and developer is disciplined |
 | Writing config with JSON.stringify directly | Zero boilerplate | Corrupts config if write is interrupted mid-file | Never for a write that replaces existing config — write to temp then rename |
 | Storing .p8 key content raw in env var | Convenient | Newline corruption in CI/shell; breaks auth silently | Never — base64-encode or store as file path only |
+| Reading `lastPublishedIosBuildNumber` from config for iOS sync instead of live API | Avoids App Store Connect API complexity | Shows stale data if iOS deployed from other sources | Acceptable for v1.1 if labeled clearly as "last CLI deploy" not "current live" |
+| Using `fd` as the npm bin alias without checking for conflict | Short and memorable | Shadows the fd-find tool, breaks developer's file search | Never — pick `fdd` or `fdeploy` |
+| Adding required (non-optional) fields to `ProjectConfig` | Enforces completeness via TypeScript | Breaks existing config files at runtime despite compile-time success | Never — all new config fields must be `?:` optional |
 
 ---
 
@@ -267,6 +486,8 @@ Common mistakes when connecting to external services.
 | App Store Connect API | Storing .p8 content as raw multiline env var | Base64-encode the .p8 file content; decode and write to `~/.appstoreconnect/private_keys/AuthKey_<ID>.p8` at runtime |
 | Google Play service account JSON | Committing `service-account.json` to git | Store path in config, add to `.gitignore`, document that the file must be provisioned externally |
 | flutter build ipa | Using `--export-method app-store` | Use `--export-method app-store-connect` (Xcode 15+); omit flag entirely to use Flutter default |
+| Google Play API (version sync) | No timeout on `edits.insert` / `edits.tracks.list` | Set 15-second timeout; show spinner; degrade to cached config value with staleness label on timeout |
+| Google Play API (version sync) | Treating 404 as a network error | 404 on `edits.insert` = app never deployed (treat as build 0); network error = API unavailable (block with message) |
 
 ---
 
@@ -280,6 +501,7 @@ Patterns that work at small scale but fail as usage grows.
 | Not setting a timeout on xcrun altool uploads | CLI hangs indefinitely if upload stalls (network timeout, Apple server issue) | Set a 10-minute timeout on upload commands; display elapsed time in spinner; kill and surface error on timeout | First time Apple's upload server is slow |
 | Running `flutter build` synchronously blocking the TUI event loop | TUI becomes unresponsive during build | Use execa's async API; keep the spinner/TUI rendering separate from the build subprocess | Immediately — flutter build blocks for minutes |
 | Re-running git log on every changelog preview | Slow on repos with deep history | Cache the commit list per session; git log is fast but not instant on 10k+ commit repos | Repos with years of history |
+| Making live Google Play API calls for every version sync invocation | Adds 2-3 second latency to every invocation | Cache API response in config with timestamp; only re-fetch if cache is stale (> 5 minutes) | Not a scale issue — a UX issue from day one |
 
 ---
 
@@ -309,6 +531,9 @@ Common user experience mistakes in this domain.
 | Dry-run mode that executes some commands (git reads, YAML reads) | Dry-run is not truly dry; unexpected side effects | Dry-run must read everything (config, pubspec, git) but write nothing and execute no shell commands that have side effects; print every command that would have run |
 | No confirmation prompt before deploying to production track | Accidental production deployment | Require explicit `--yes` flag or interactive confirm prompt for any `release` or production-track command |
 | Bilingual CLI that falls back to English silently when Arabic translation key is missing | User sees mixed Arabic/English UI inconsistently | Use `typesafe-i18n` code generation so missing translation keys are compile-time errors, not runtime silent fallbacks |
+| Version sync showing "0" for a platform that has never been deployed | User thinks the sync is broken | Show "Not yet deployed" (or Arabic equivalent) explicitly; never display 0 as a build number |
+| Terminal UI tables that hard-code 80 columns | Overflows on narrow terminals; wastes space on wide terminals | Always compute layout from `process.stdout.columns ?? 80`; test at 60, 80, 120, and 200 column widths |
+| Arabic RTL text in the same table row as LTR numbers | Column borders misalign; data looks corrupted | Use vertical (key/value per line) layout for Arabic mode instead of horizontal multi-column tables |
 
 ---
 
@@ -324,6 +549,12 @@ Things that appear complete but are missing critical pieces.
 - [ ] **Prerequisite checks:** Verify `flutter`, `git`, `xcrun` (macOS only), `adb`, `fastlane` are all checked at startup. Verify non-macOS platforms show the correct warning for iOS commands instead of crashing.
 - [ ] **Dry-run mode:** Verify no files are written and no shell commands with side effects are executed. Verify all would-be commands are printed with `[DRY-RUN]` prefix.
 - [ ] **API key bootstrap:** Verify the `.p8` file path resolution works from both env var (file path) and config (stored path). Verify the file is not logged in any debug output.
+- [ ] **`fd`/`fdd` alias:** Verify `which fdd` (or whichever alias is chosen) does not conflict with any existing system binary before finalizing the bin name in package.json.
+- [ ] **Version sync — never deployed state:** Verify that a project with no prior deploys shows "Not yet deployed" on both platforms, not a crash or a 0.
+- [ ] **Version sync — API timeout:** Verify the CLI shows a degraded-mode warning (not a crash) when the Google Play API takes longer than 15 seconds.
+- [ ] **Config backward compatibility:** Verify that an existing config file without any v1.1 fields loads correctly with defaults applied, not TypeScript runtime errors.
+- [ ] **Terminal UI — narrow terminal:** Verify layout at 60 columns does not overflow or crash. Verify Arabic mode uses vertical layout fallback.
+- [ ] **Env var rename:** Verify old env var names still work with a deprecation warning after any unification work.
 
 ---
 
@@ -340,6 +571,11 @@ When pitfalls occur despite prevention, how to recover.
 | `.p8` key file missing on machine | MEDIUM | Re-download from App Store Connect (Keys tab); place at `~/.appstoreconnect/private_keys/AuthKey_<ID>.p8`; update config path |
 | fastlane supply 404 on first deploy | LOW | Perform one manual upload via Google Play Console (any track); then supply will work for all subsequent deploys |
 | Wrong simulator screenshot (multiple booted) | LOW | Identify correct simulator UDID (`xcrun simctl list devices booted --json`); update project config with UDID; re-run screenshots |
+| `fd` alias shadows fd-find tool | LOW | Remove the conflicting npm bin symlink (`rm $(npm bin -g)/fd`); rename the bin entry in package.json to `fdd`; re-link |
+| Existing config file missing new v1.1 fields | LOW | Feature-level validation shows a clear message; developer adds the field via config command or by editing the JSON directly |
+| Version sync crashes on first use (never deployed) | LOW | Fix: catch 404 from Play API; treat as build number 0; re-deploy the sync fix |
+| Arabic table misalignment visible in production | LOW | Switch Arabic mode to vertical layout fallback; no data loss; cosmetic fix only |
+| Old env var name no longer recognized after unification | LOW | Developer updates their shell profile with the new env var name; or re-run credential prompts to re-save to config |
 
 ---
 
@@ -359,6 +595,14 @@ How roadmap phases should address these pitfalls.
 | .p8 file newline corruption | API key management phase | Test env var → disk bootstrap with a base64-encoded key; verify altool authenticates correctly |
 | Multiple simulators/devices for screenshots | Screenshot phase | Run with two simulators booted; verify CLI selects the configured one by UDID |
 | Changelog deduplication with missing tag | Changelog phase | Delete the git tag for last release; verify CLI uses stored commit SHA fallback correctly |
+| `fd` alias conflict with fd-find | v1.1 Phase 1 (alias) | `which fdd` returns the CLI binary; `which fd` still returns fd-find (Homebrew) |
+| Version sync — never deployed state | v1.1 Phase 2 (version sync) | New project (no prior deploys) shows "Not yet deployed" on both platforms |
+| Google Play API timeout in version sync | v1.1 Phase 2 (version sync) | Simulate timeout; verify graceful degradation to cached values with staleness label |
+| iOS version sync data staleness | v1.1 Phase 2 (version sync) | Document "last CLI deploy" label in UI; verify label is visible |
+| Terminal width `undefined` in non-TTY | v1.1 Phase 3 (terminal UI) | Run `flutter-deploy | cat`; verify no crash and layout falls back to 80 columns |
+| Arabic RTL misalignment in tables | v1.1 Phase 3 (terminal UI) | Run in Arabic mode; verify version sync display uses vertical layout, not horizontal table |
+| Config backward compatibility (new fields) | All v1.1 phases | Load a v1.0 config file after v1.1 install; verify no crash and new features use default values |
+| Env var rename breaks existing shell profiles | v1.1 Phase 4 (tech debt) | Set old env var name; verify CLI detects it, shows deprecation warning, and uses the value |
 
 ---
 
@@ -380,7 +624,15 @@ How roadmap phases should address these pitfalls.
 - [Android ADB documentation — device selection with -s flag](https://developer.android.com/tools/adb) — HIGH confidence (official Android documentation)
 - [fastlane App Store Connect API — multiline key env var pitfall (is_key_content_base64)](https://docs.fastlane.tools/app-store-connect-api/) — HIGH confidence (official fastlane documentation)
 - WebSearch: chalk@5.6.1 supply chain incident September 2025 — MEDIUM confidence (multiple security vendor reports: Semgrep, Wiz, Sonatype)
+- [sharkdp/fd GitHub — fd is a popular Unix find alternative; naming conflicts documented](https://github.com/sharkdp/fd) — HIGH confidence (official repo)
+- [fd-find npm package — fd distributed as npm package, confirming npm namespace conflict risk](https://www.npmjs.com/package/fd-find) — HIGH confidence (npm registry)
+- [npm/feedback Discussion #724: package.json bin conflicts](https://github.com/npm/feedback/discussions/724) — MEDIUM confidence (npm community)
+- [Node.js TTY docs — process.stdout.columns is undefined in non-TTY contexts](https://nodejs.org/api/tty.html) — HIGH confidence (Node.js official docs)
+- [sindresorhus/string-width — Unicode string display width for terminals](https://github.com/sindresorhus/string-width) — HIGH confidence (npm package, widely used by chalk/boxen)
+- [microsoft/terminal Issue #538: RTL support is non-trivial; iTerm2 experimental RTL in 3.6.0](https://github.com/microsoft/terminal/issues/538) — MEDIUM confidence (community discussion, cross-verified with iTerm2 docs)
+- [Google Play Developer API quotas — 3,000 QPM per bucket, 200,000 daily](https://developers.google.com/android-publisher/quotas) — HIGH confidence (Google official docs)
+- [JSON Schema evolution — adding optional fields is backward compatible; required fields break old readers](https://www.creekservice.org/articles/2024/01/08/json-schema-evolution-part-1.html) — HIGH confidence (well-reasoned technical article, consistent with standard practice)
 
 ---
 *Pitfalls research for: flutter-deploy CLI (flutter build, xcrun altool, fastlane, adb, pubspec.yaml)*
-*Researched: 2026-02-23*
+*v1.0 researched: 2026-02-23 | v1.1 addendum researched: 2026-02-25*

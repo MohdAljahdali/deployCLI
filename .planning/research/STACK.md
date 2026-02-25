@@ -1,7 +1,7 @@
 # Stack Research
 
 **Domain:** Node.js CLI tool (Flutter deployment automation)
-**Researched:** 2026-02-23
+**Researched:** 2026-02-23 (v1.0) | Updated: 2026-02-25 (v1.1 addendum)
 **Confidence:** HIGH — all versions verified via npm registry; rationale backed by Context7 docs and official sources
 
 ---
@@ -191,3 +191,232 @@ The same incident affected: debug, color-name, color-string, color-convert, stri
 
 *Stack research for: flutter-deploy CLI (Node.js TypeScript)*
 *Researched: 2026-02-23*
+
+---
+---
+
+# v1.1 Stack Addendum
+
+**Scope:** Stack additions and clarifications for v1.1 features only.
+**Researched:** 2026-02-25
+**Confidence:** HIGH
+
+Existing stack (commander, inquirer, chalk, ora, boxen, googleapis, xcrun altool, typesafe-i18n, fs-extra, semver) is validated and unchanged. This section answers only what is new or different for v1.1.
+
+---
+
+## Feature 1: `fd` Command Alias (Second npm bin Entry)
+
+### How Multiple bin Entries Work
+
+The `bin` field in `package.json` accepts an object. Each key becomes a globally-installed command name. Multiple keys can point to the same file — npm creates a separate symlink for each entry.
+
+**Current `package.json`:**
+```json
+"bin": {
+  "flutter-deploy": "dist/index.js"
+}
+```
+
+**v1.1 change — add `fd` alias, no other changes:**
+```json
+"bin": {
+  "flutter-deploy": "dist/index.js",
+  "fd": "dist/index.js"
+}
+```
+
+Both names resolve to the same `dist/index.js`. The `#!/usr/bin/env node` shebang already in that file (via `banner: { js: '#!/usr/bin/env node' }` in `tsup.config.ts`) applies to both entry points automatically.
+
+### tsup Changes Required
+
+**None.** The existing `tsup.config.ts` already:
+- Outputs `dist/index.js` from `src/index.ts`
+- Injects `#!/usr/bin/env node` shebang via `banner`
+- Uses `format: ['esm']` with `shims: true`
+
+The `fd` alias is purely a `package.json` concern — tsup does not need to know about it.
+
+### Naming Conflict Note
+
+`fd` conflicts with `fd-find`, a popular Rust-based file-finder tool installed on many developer machines. This is a UX concern, not a stack concern. The CLI should document that `fd` is the short alias for `flutter-deploy` and note potential conflicts. No code change is needed beyond the `package.json` entry.
+
+**Confidence: HIGH** — npm bin mechanics verified via official npm docs pattern and direct inspection of TypeScript CLI examples; `tsup.config.ts` inspected directly.
+
+---
+
+## Feature 2: Version Sync (Cross-Platform Deployed Version Awareness)
+
+### Decision: Config-Based Tracking — No New Packages
+
+`ProjectConfig` (`src/types/config.ts`) already declares:
+
+```typescript
+lastPublishedVersion?: string;              // e.g. "1.2.2+4"
+lastPublishedIosBuildNumber?: number;       // e.g. 7
+lastPublishedAndroidBuildNumber?: number;   // e.g. 5
+```
+
+These fields are stored in `~/.flutter-deploy/{project}.json` via `fs-extra` (already a dependency). Version sync for v1.1 means:
+
+1. Before deploying iOS: read `lastPublishedAndroidBuildNumber` from config and surface it in the pre-deploy summary.
+2. Before deploying Android: read `lastPublishedIosBuildNumber` from config and surface it in the pre-deploy summary.
+3. On successful upload (either platform): write back the updated build number for that platform via `saveProjectConfig()`.
+
+**No new packages.** The config schema already has the right fields. The deploy flows already call `saveProjectConfig()`. This is wiring work only.
+
+### Why Not the App Store Connect REST API
+
+The App Store Connect REST API can query builds Apple has processed. It requires:
+- JWT generation (ES256 algorithm, 20-minute expiry, audience `appstoreconnect-v1`) using a new package (`jose` v6.1.3 — pure ESM — or `jsonwebtoken` — CJS)
+- The user's Issuer ID, Key ID, and `.p8` private key (already stored for altool, but adds an API call dependency)
+- A network round-trip to `api.appstoreconnect.apple.com` on every invocation
+
+Config-based tracking is strictly better for the v1.1 use case:
+
+| Concern | App Store Connect API | Config file |
+|---------|-----------------------|-------------|
+| What it shows | Version Apple has processed | Version we last submitted |
+| Fit for purpose | Checking Apple's server state | Cross-platform awareness before upload |
+| New dependencies | `jose` or `jsonwebtoken` | Zero — fs-extra already handles config I/O |
+| Offline support | Fails without network | Always works |
+| Added latency | 1-3 seconds per invocation | Instant |
+| Setup burden | Requires API permissions | None |
+
+The config fields already exist. Use them.
+
+### If App Store Connect API Is Needed in a Future Milestone
+
+Should a future milestone require querying Apple's processed builds (TestFlight status, release readiness):
+
+| Library | Version | Module Type | Notes |
+|---------|---------|-------------|-------|
+| `node-app-store-connect-api` | 5.0.6 | ESM (`main: index.mjs`) | Wraps REST calls cleanly; handles pagination and relationship resolution; depends on `jose@^4.x` |
+| `jose` | 6.1.3 | Pure ESM (`type: module`) | JWT generation for ES256 signing; works natively with tsup ESM output |
+
+Auth pattern: issuer ID + key ID + `.p8` private key → ES256 JWT (20-minute expiry, audience `appstoreconnect-v1`) → `Authorization: Bearer <token>` on all API calls.
+
+**Do not add these packages for v1.1.** Flag for future research if version-sync scope expands to Apple-side verification.
+
+**Confidence: HIGH** — Config fields verified directly in `src/types/config.ts`; `saveProjectConfig()` verified in `src/utils/deploy-ios.ts` and `src/utils/deploy-android.ts`; npm info verified for `node-app-store-connect-api` and `jose`.
+
+---
+
+## Feature 3: Professional Terminal UI (Tables, Welcome Screen)
+
+### Decision: No New Library — Use chalk + boxen Natively
+
+#### Why Not cli-table3
+
+`cli-table3` (v0.6.5, ~19M weekly downloads) is **CJS-only**: `main: index.js`, no `type: module`, no `exports` field. Verified via `npm pack` + package inspection. While tsup can import CJS packages, the project already has one documented workaround for a CJS-in-ESM compatibility issue (`terminal-image` — kept external via dynamic import + try/catch). Adding another CJS dependency for layout is unnecessary.
+
+The table use case for this CLI is narrow: a fixed-column version comparison summary showing iOS and Android last-deployed build numbers alongside the current pubspec version. This does not require a table library.
+
+#### Recommended Approach: chalk + template strings
+
+```typescript
+// Fixed-column table using existing chalk dependency
+const col1 = (s: string) => chalk.dim(s.padEnd(22));
+const col2 = (s: string) => chalk.cyan(s.padEnd(18));
+const col3 = (s: string) => chalk.green(s);
+
+console.log(col1('Platform') + col2('Last deployed') + col3('Current'));
+console.log(col1('iOS')      + col2('1.2.1 (build 7)') + col3('1.2.2 (build 8)'));
+console.log(col1('Android')  + col2('1.2.0 (build 5)') + col3('1.2.2 (build 8)'));
+```
+
+For bordered output, `boxen` (v8.0.1, already a dependency) supports `title`, `padding`, `borderStyle`, and `borderColor` options:
+
+```typescript
+import boxen from 'boxen';
+
+const content = [
+  `  ${chalk.bold('Version:')}  ${chalk.cyan('1.2.2+8')}`,
+  `  ${chalk.bold('iOS:')}      ${chalk.dim('last: build 7')}`,
+  `  ${chalk.bold('Android:')}  ${chalk.dim('last: build 5')}`,
+].join('\n');
+
+console.log(boxen(content, {
+  title: 'Deploy Summary',
+  padding: 1,
+  borderStyle: 'round',
+  borderColor: 'cyan',
+}));
+```
+
+Unicode box-drawing characters (`─`, `│`, `┌`, `┐`, `└`, `┘`, `├`, `┤`, `┬`, `┴`, `┼`) are available directly in TypeScript string literals for manual table drawing if needed — no library required.
+
+#### Why Not tty-table
+
+`tty-table` (485K weekly downloads — 40x less than cli-table3) has a CJS core despite CDN ESM availability. Lower adoption, not worth the dependency.
+
+#### Why Not `table` (npm package v6.9.0)
+
+`table` has no `exports` field and no `type: module`. CJS output only. Same problem as cli-table3 with significantly lower adoption.
+
+### Welcome / Header Screen
+
+`boxen` v8.0.1 handles all reasonable welcome screen needs. The `title`, `padding`, `margin`, `borderStyle`, and `borderColor` options cover a professional header. Combining with chalk's `bold`, `cyan`, and `dim` styling produces clean, consistent output matching the existing CLI aesthetic.
+
+**No new packages needed for UI.**
+
+**Confidence: HIGH** — cli-table3 module type verified via direct package inspection; boxen options verified via existing usage in project + npm documentation.
+
+---
+
+## Feature 4: Tech Debt Fixes
+
+No new packages. Tech debt fixes are code-level changes within the existing validated stack.
+
+---
+
+## v1.1 Stack Change Summary
+
+### New Packages Required
+
+**None.**
+
+### package.json Changes for v1.1
+
+```json
+"bin": {
+  "flutter-deploy": "dist/index.js",
+  "fd": "dist/index.js"
+}
+```
+
+This is the only `package.json` change needed for the entire v1.1 milestone.
+
+### tsup.config.ts Changes
+
+**None.**
+
+### What NOT to Add for v1.1
+
+| Avoid | Why | What to Do Instead |
+|-------|-----|-------------------|
+| `jose` | Not needed until App Store Connect API querying is required | Use config-based version tracking |
+| `node-app-store-connect-api` | Not needed for v1.1 version sync | Config tracking with existing fs-extra |
+| `cli-table3` | CJS-only; adds bundling risk; overkill for fixed-column layout | chalk + `String.padEnd()` |
+| `tty-table` | Lower adoption; CJS core | chalk + `String.padEnd()` |
+| `table` (npm) | CJS-only, no exports field | chalk + `String.padEnd()` |
+| `ink` or `blessed` | Full React/ncurses TUI framework; overkill | boxen + chalk for layout |
+| `jsonwebtoken` | CJS module; the ESM equivalent is `jose` | If JWT ever needed, use `jose@6` |
+
+---
+
+## v1.1 Sources
+
+- `package.json` and `tsup.config.ts` — inspected directly; HIGH confidence
+- `src/types/config.ts` — `lastPublishedIosBuildNumber`, `lastPublishedAndroidBuildNumber` verified directly; HIGH confidence
+- `src/utils/deploy-ios.ts`, `src/utils/deploy-android.ts` — `saveProjectConfig()` call pattern verified; HIGH confidence
+- `cli-table3@0.6.5` — CJS-only confirmed via `npm pack` + package inspection (`main: index.js`, no `type`, no `exports`); HIGH confidence
+- `node-app-store-connect-api@5.0.6` — ESM (`main: index.mjs`), deps on `jose@^4`; verified via `npm info`; HIGH confidence
+- `jose@6.1.3` — Pure ESM (`type: module`); verified via `npm info`; HIGH confidence
+- App Store Connect API JWT pattern: [Felix Paradis guide](https://www.felixparadis.com/posts/authenticating-to-apples-app-store-connect-api-from-node.js-using-jwt/) + [node-app-store-connect-api GitHub](https://github.com/dfabulich/node-app-store-connect-api); MEDIUM confidence
+- npm bin multi-entry pattern: [npm docs](https://docs.npmjs.com/files/package.json/) + [bin linking explainer](https://www.jonathancreamer.com/how-bin-linking-works-in-node-js-npm-and-yarn-and-monorepos/); HIGH confidence
+
+---
+
+*v1.1 addendum for: flutter-deploy CLI*
+*Researched: 2026-02-25*
