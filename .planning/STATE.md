@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 9 of 10 (Version Sync & Deploy Fixes)
-Plan: 09-01 (complete) — Phase 9 in progress (1/3 plans done)
-Status: Phase 9 active — 09-01 complete, 09-02 and 09-03 ready to run
-Last activity: 2026-02-25 — Phase 9 Plan 01 executed (sync-check.ts utility + sync i18n keys)
+Plan: 09-02 (complete) — Phase 9 in progress (2/3 plans done)
+Status: Phase 9 active — 09-01 and 09-02 complete, 09-03 ready to run
+Last activity: 2026-02-25 — Phase 9 Plan 02 executed (iOS sync injection + iosUploader default + sync.ios write)
 
 Progress: [████░░░░░░] 44% (v1.1 — 1/3 phases complete + 1/3 plans in Phase 9)
 
@@ -41,6 +41,7 @@ Progress: [████░░░░░░] 44% (v1.1 — 1/3 phases complete + 1
 
 *Updated after each plan completion*
 | Phase 09 P01 | 2 | 2 tasks | 4 files |
+| Phase 09 P02 | 1 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -60,6 +61,9 @@ Recent decisions affecting v1.1:
 - [09-01]: compareFlutterVersions uses semver.compare() first, then integer build number tiebreak — correctly differentiates "1.2.5+10" from "1.2.5+8"
 - [09-01]: checkSyncState returns partial-data only when currentPlatform is the platform WITHOUT recorded data; re-deploying same platform returns no-sync-data
 - [09-01]: suggestedVersion in versions-differ is always the higher version (cmp > 0 means iOS higher, cmp < 0 means Android higher)
+- [09-02]: isSyncedDeploy=false ONLY for manual entry — ready-made platform-version choices keep isSyncedDeploy=true and write sync state after upload
+- [09-02]: skipConfirmation in versions-differ auto-applies suggestedVersion via writePubspecVersion (no prompt) — required for orchestrator mode
+- [09-02]: iosUploader selection always saved after every interactive select (even if unchanged from default)
 
 ### Pending Todos
 
@@ -73,5 +77,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 09-01-PLAN.md (Phase 9: sync-check.ts utility + sync i18n keys)
-Resume: Run `/gsd:execute-phase 9` to continue with Phase 9 Plans 02 and 03
+Stopped at: Completed 09-02-PLAN.md (Phase 9: iOS sync injection + iosUploader default + sync.ios write)
+Resume: Run `/gsd:execute-phase 9` to continue with Phase 9 Plan 03

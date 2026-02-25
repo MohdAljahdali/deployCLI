@@ -25,7 +25,7 @@
 ### Tech Debt Fixes (FIX)
 
 - [ ] **FIX-01**: `projects edit` command includes `iosSimulatorUdid` and `androidEmulatorSerial` as editable fields
-- [ ] **FIX-02**: iOS deploy reads `iosUploader` preference from project config and uses it as default (skips interactive prompt when already saved)
+- [x] **FIX-02**: iOS deploy reads `iosUploader` preference from project config and uses it as default (skips interactive prompt when already saved)
 - [ ] **FIX-03**: iOS commands (`ios`, `beta`, `release`, TUI menu) display a clear error message and exit immediately on non-macOS systems
 - [ ] **FIX-04**: Google Play deployment accepts both `GOOGLE_PLAY_KEY_PATH` and `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` env vars (supporting both names, documented under a single canonical name)
 
@@ -64,7 +64,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-02 | Phase 10 | Pending |
 | UI-03 | Phase 10 | Pending |
 | FIX-01 | Phase 10 | Pending |
-| FIX-02 | Phase 9 | Pending |
+| FIX-02 | Phase 9 | Complete |
 | FIX-03 | Phase 10 | Pending |
 | FIX-04 | Phase 10 | Pending |
 
