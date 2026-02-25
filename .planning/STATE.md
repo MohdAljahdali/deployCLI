@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** v1.1 Polish & Fixes — Phase 8: Config Foundation
+**Current focus:** v1.1 Polish & Fixes — Phase 9: Version Sync & Deploy Fixes
 
 ## Current Position
 
-Phase: 8 of 10 (Config Foundation)
-Plan: 08-01 (complete) — Phase 8 complete (1/1 plans done)
-Status: Phase 8 complete — ready for Phase 9
-Last activity: 2026-02-25 — Phase 8 executed (08-01: bin alias + SyncState + sync writes + legacy notice)
+Phase: 9 of 10 (Version Sync & Deploy Fixes)
+Plan: 09-01 (complete) — Phase 9 in progress (1/3 plans done)
+Status: Phase 9 active — 09-01 complete, 09-02 and 09-03 ready to run
+Last activity: 2026-02-25 — Phase 9 Plan 01 executed (sync-check.ts utility + sync i18n keys)
 
-Progress: [███░░░░░░░] 33% (v1.1 — 1/3 phases complete)
+Progress: [████░░░░░░] 44% (v1.1 — 1/3 phases complete + 1/3 plans in Phase 9)
 
 ## Performance Metrics
 
@@ -40,6 +40,7 @@ Progress: [███░░░░░░░] 33% (v1.1 — 1/3 phases complete)
 - Trend: stable
 
 *Updated after each plan completion*
+| Phase 09 P01 | 2 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -56,6 +57,9 @@ Recent decisions affecting v1.1:
 - [08-01]: sync field is optional in ProjectConfig — no migration needed for existing configs, they get legacy notice on startup
 - [08-01]: versionAfter.fullVersion used for sync values (e.g. "1.2.5+10") giving Phase 9 the full version string including build number
 - [08-01]: Legacy notice shown as theme.dim — informational only, disappears after first successful deploy writes sync field
+- [09-01]: compareFlutterVersions uses semver.compare() first, then integer build number tiebreak — correctly differentiates "1.2.5+10" from "1.2.5+8"
+- [09-01]: checkSyncState returns partial-data only when currentPlatform is the platform WITHOUT recorded data; re-deploying same platform returns no-sync-data
+- [09-01]: suggestedVersion in versions-differ is always the higher version (cmp > 0 means iOS higher, cmp < 0 means Android higher)
 
 ### Pending Todos
 
@@ -69,5 +73,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 08-01-PLAN.md (Phase 8: Config Foundation complete)
-Resume: Run `/gsd:plan-phase 9` to begin Phase 9 planning
+Stopped at: Completed 09-01-PLAN.md (Phase 9: sync-check.ts utility + sync i18n keys)
+Resume: Run `/gsd:execute-phase 9` to continue with Phase 9 Plans 02 and 03

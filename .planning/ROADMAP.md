@@ -85,5 +85,5 @@ Plans:
 | 6. Changelog | v1.0 | 2/2 | Complete | 2026-02-24 |
 | 7. Screenshots | v1.0 | 4/4 | Complete | 2026-02-25 |
 | 8. Config Foundation | v1.1 | 1/1 | Complete | 2026-02-25 |
-| 9. Version Sync & Deploy Fixes | v1.1 | 0/3 | Not started | - |
+| 9. Version Sync & Deploy Fixes | 1/3 | In Progress|  | - |
 | 10. Guards, Edit & UI Polish | v1.1 | 0/? | Not started | - |
