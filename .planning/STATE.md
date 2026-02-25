@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 6 - Changelog (complete)
+**Current focus:** Phase 7 - Screenshots (in progress)
 
 ## Current Position
 
-Phase: 6 of 7 (Changelog) — COMPLETE
-Plan: 2 of 2 in current phase (2 complete)
-Status: Phase 6 complete — changelog command, TUI menu entry, deploy orchestrator integration
-Last activity: 2026-02-24 — Phase 6 Plan 2 complete (changelog.ts command, menu.ts, index.ts, orchestrator Step 6)
+Phase: 7 of 7 (Screenshots) — IN PROGRESS
+Plan: 1 of 4 in current phase (1 complete)
+Status: Phase 7 Plan 1 complete — ScreenConfig type, config field extensions, migration utility, bilingual screenshot i18n namespace
+Last activity: 2026-02-25 — Phase 7 Plan 1 complete (config.ts ScreenConfig, screenshot-config.ts, en/ar screenshot i18n)
 
-Progress: [█████████░] 90%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -33,14 +33,15 @@ Progress: [█████████░] 90%
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
 | 06-changelog | 2/2 | 9 min | 4.5 min |
+| 07-screenshots | 1/4 | 5 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (5m), 05-02 (5m), 05-03 (4m), 06-01 (6m), 06-02 (3m)
+- Last 5 plans: 05-03 (4m), 06-01 (6m), 06-02 (3m), 07-01 (5m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 14**
+**Total plans completed: 15**
 **Average duration: 3.9 min**
-**Total execution time: ~0.90 hours**
+**Total execution time: ~0.98 hours**
 
 *Updated after each plan completion*
 
@@ -116,6 +117,10 @@ Recent decisions affecting current work:
 - [06-02]: Changelog generation in orchestrator is wrapped in try/catch — failure is non-fatal after deploy succeeds
 - [06-02]: runChangelogFlow() always runs in non-dry-run mode — TUI users explicitly chose the action
 - [06-02]: changelogGenerated/changelogCopied added to deploy namespace for orchestrator use (not changelog namespace)
+- [07-01]: screenshotScreens type changed from string[] to ScreenConfig[] — empty [] initializers in startup.ts, commands/projects.ts, ui/menu.ts remain valid (empty array is assignable to both)
+- [07-01]: migrateScreenshotScreens returns item as ScreenConfig for non-string objects — trusts existing structure without re-validation
+- [07-01]: buildScreenFilename regex includes Unicode range \\u0600-\\u06FF — preserves Arabic characters in safe filenames
+- [07-01]: Pre-existing TypeScript errors in changelog.ts and deploy-orchestrator.ts are out-of-scope — logged to deferred-items.md, not fixed
 
 ### Pending Todos
 
@@ -129,6 +134,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-24
-Stopped at: Phase 6 Plan 2 complete (06-02: changelog command, TUI menu entry, orchestrator Step 6)
-Resume file: .planning/phases/07-screenshots/07-01-PLAN.md
+Last session: 2026-02-25
+Stopped at: Phase 7 Plan 1 complete (07-01: ScreenConfig type, screenshot-config.ts, screenshot i18n namespace)
+Resume file: .planning/phases/07-screenshots/07-02-PLAN.md
