@@ -1,20 +1,22 @@
 import boxen from 'boxen';
-import { theme } from './theme.js';
+import chalk from 'chalk';
 import { getL } from '../i18n/loader.js';
 
 export function renderHeader(projectName?: string, version?: string): string {
-  const title = theme.title(String(getL().headerTitle()));
-
+  const titleLine = 'flutter-deploy';
   const projectLine = projectName
-    ? theme.dim('Project:') + ' ' + theme.value(projectName) + ' ' + theme.dim('(' + (version ?? '') + ')')
-    : theme.dim(String(getL().noProjectSelected()));
+    ? `${projectName} · ${version ?? ''}`
+    : String(getL().noProjectSelected());
 
-  return boxen(title + '\n' + projectLine, {
-    padding: 1,
-    margin: { top: 0, bottom: 1, left: 0, right: 0 },
-    borderStyle: 'round',
-    borderColor: 'cyan',
-  });
+  const content = titleLine + '\n' + projectLine;
+
+  return chalk.dim(
+    boxen(content, {
+      padding: { top: 0, bottom: 0, left: 1, right: 1 },
+      borderStyle: 'double',
+      margin: { top: 0, bottom: 1, left: 0, right: 0 },
+    })
+  );
 }
 
 export function showHeader(projectName?: string, version?: string): void {
