@@ -1,4 +1,4 @@
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import { google } from 'googleapis';
 import type { ProjectConfig } from '../types/config.js';
@@ -50,7 +50,11 @@ export async function resolvePlayKey(
   config: ProjectConfig,
   projectPath: string,
 ): Promise<PlayKeyResolutionResult> {
-  const envValue = process.env['GOOGLE_PLAY_SERVICE_ACCOUNT_KEY'];
+  // FIX-04: Accept both env var names — GOOGLE_PLAY_SERVICE_ACCOUNT_KEY checked first
+  // (preserves existing behavior), GOOGLE_PLAY_KEY_PATH checked as fallback.
+  // GOOGLE_PLAY_KEY_PATH is treated as file path only (no base64 support for that var).
+  const envValue = process.env['GOOGLE_PLAY_SERVICE_ACCOUNT_KEY']
+    ?? process.env['GOOGLE_PLAY_KEY_PATH'];
 
   if (envValue) {
     // Path-like value

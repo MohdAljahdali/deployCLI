@@ -1,7 +1,7 @@
 import { select, input, confirm } from '@inquirer/prompts';
 import * as path from 'path';
 import * as os from 'os';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import { getL } from '../i18n/loader.js';
 import { sanitizeProjectName } from '../utils/config.js';
 import type { ProjectConfig } from '../types/config.js';
@@ -87,12 +87,31 @@ export async function promptEditProject(
   config: ProjectConfig
 ): Promise<Partial<ProjectConfig>> {
   const L = getL();
-  const field = await select<'path' | 'appStoreUrl' | 'playConsoleUrl' | 'back'>({
+  const dim = (s: string) => `\x1b[2m${s}\x1b[0m`;
+  const withValue = (label: string, value?: string) =>
+    value ? `${label}  ${dim(value)}` : label;
+  const withMasked = (label: string, value?: string) =>
+    value ? `${label}  ${dim('••••••••')}` : label;
+
+  const field = await select<
+    | 'path'
+    | 'appStoreUrl'
+    | 'playConsoleUrl'
+    | 'appleIdEmail'
+    | 'appleAppSpecificPassword'
+    | 'iosSimulatorUdid'
+    | 'androidEmulatorSerial'
+    | 'back'
+  >({
     message: String(L.editProject({ name: config.displayName })),
     choices: [
-      { name: String(L.projectPath()), value: 'path' },
-      { name: String(L.appStoreUrl()), value: 'appStoreUrl' },
-      { name: String(L.playConsoleUrl()), value: 'playConsoleUrl' },
+      { name: withValue(String(L.projectPath()), config.path), value: 'path' },
+      { name: withValue(String(L.appStoreUrl()), config.appStoreUrl), value: 'appStoreUrl' },
+      { name: withValue(String(L.playConsoleUrl()), config.playConsoleUrl), value: 'playConsoleUrl' },
+      { name: withValue(String(L.appleIdEmail()), config.appleIdEmail), value: 'appleIdEmail' },
+      { name: withMasked(String(L.appleAppSpecificPassword()), config.appleAppSpecificPassword), value: 'appleAppSpecificPassword' },
+      { name: withValue('iOS Simulator UDID', config.iosSimulatorUdid), value: 'iosSimulatorUdid' },
+      { name: withValue('Android Emulator Serial', config.androidEmulatorSerial), value: 'androidEmulatorSerial' },
       { name: String(L.projects.back()), value: 'back' },
     ],
   });
@@ -104,6 +123,7 @@ export async function promptEditProject(
   if (field === 'path') {
     const rawPath = await input({
       message: String(L.updatePath({ name: config.displayName })),
+      default: config.path,
     });
     const expandedPath = rawPath.startsWith('~')
       ? path.join(os.homedir(), rawPath.slice(1))
@@ -113,13 +133,42 @@ export async function promptEditProject(
   }
 
   if (field === 'appStoreUrl') {
-    const value = await input({ message: String(L.appStoreUrl()) });
+    const value = await input({ message: String(L.appStoreUrl()), default: config.appStoreUrl });
     return { appStoreUrl: value || undefined };
   }
 
   if (field === 'playConsoleUrl') {
-    const value = await input({ message: String(L.playConsoleUrl()) });
+    const value = await input({ message: String(L.playConsoleUrl()), default: config.playConsoleUrl });
     return { playConsoleUrl: value || undefined };
+  }
+
+  if (field === 'appleIdEmail') {
+    const value = await input({ message: String(L.appleIdEmail()), default: config.appleIdEmail });
+    return { appleIdEmail: value || undefined };
+  }
+
+  if (field === 'appleAppSpecificPassword') {
+    const { password } = await import('@inquirer/prompts');
+    const value = await password({ message: String(L.appleAppSpecificPassword()) });
+    return { appleAppSpecificPassword: value || undefined };
+  }
+
+  if (field === 'iosSimulatorUdid') {
+    const value = await input({
+      message: 'iOS Simulator UDID',
+      default: config.iosSimulatorUdid,
+    });
+    // CRITICAL: empty string must preserve old value — do NOT delete the field
+    return value ? { iosSimulatorUdid: value } : {};
+  }
+
+  if (field === 'androidEmulatorSerial') {
+    const value = await input({
+      message: 'Android Emulator Serial',
+      default: config.androidEmulatorSerial,
+    });
+    // CRITICAL: empty string must preserve old value — do NOT delete the field
+    return value ? { androidEmulatorSerial: value } : {};
   }
 
   return {};
