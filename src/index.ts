@@ -5,6 +5,7 @@ import { makeProjectsCommand } from './commands/projects.js';
 import { makeConfigCommand } from './commands/config.js';
 import { makeVersionCommand, runVersionFlow } from './commands/version.js';
 import { makeChangelogCommand } from './commands/changelog.js';
+import { makeScreenshotsCommand } from './commands/screenshots.js';
 import { makeIosCommand } from './commands/ios.js';
 import { makeAndroidCommand } from './commands/android.js';
 import { makeBetaCommand } from './commands/beta.js';
@@ -88,20 +89,6 @@ function makeBumpCommand(bumpType: BumpType | 'interactive'): Command {
     );
   });
 
-  return cmd;
-}
-
-// ---------------------------------------------------------------------------
-// Screenshots stub
-// ---------------------------------------------------------------------------
-
-function makeScreenshotsCommand(): Command {
-  const cmd = new Command('screenshots');
-  cmd.description('Capture app screenshots (coming soon)');
-  cmd.action(async () => {
-    const L = getL();
-    console.log(theme.dim(String(L.deploy.screenshotsComingSoon())));
-  });
   return cmd;
 }
 

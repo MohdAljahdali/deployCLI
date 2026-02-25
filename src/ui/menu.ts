@@ -5,9 +5,11 @@ import { theme } from './theme.js';
 import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
 import { runVersionFlow } from '../commands/version.js';
 import { runChangelogFlow } from '../commands/changelog.js';
+import { runScreenshotsFlow } from '../commands/screenshots.js';
 import {
   promptAddProject,
   promptSelectProject,
+  promptEditProject,
 } from './prompts.js';
 import {
   saveProjectConfig,
@@ -19,7 +21,11 @@ import {
 
 type MainMenuChoice =
   | 'beta'
+  | 'beta-ios'
+  | 'beta-android'
   | 'release'
+  | 'release-ios'
+  | 'release-android'
   | 'version'
   | 'changelog'
   | 'screenshots'
@@ -28,7 +34,15 @@ type MainMenuChoice =
   | 'exit';
 
 export async function showMainMenu(projectConfig: ProjectConfig): Promise<void> {
+  let currentConfig = projectConfig;
   while (true) {
+    // Reload config from disk each iteration to pick up edits made during this session
+    try {
+      currentConfig = await loadProjectConfig(currentConfig.name);
+    } catch {
+      // keep currentConfig as-is if reload fails
+    }
+
     const L = getL(); // fresh reference each iteration for language toggle support
 
     const choice = await select<MainMenuChoice>({
@@ -36,7 +50,11 @@ export async function showMainMenu(projectConfig: ProjectConfig): Promise<void> 
       choices: [
         new Separator(String(L.deploy.groupDeploy())),
         { name: String(L.deploy.betaDeploy()), value: 'beta' as const },
+        { name: String(L.deploy.betaDeployIos()), value: 'beta-ios' as const },
+        { name: String(L.deploy.betaDeployAndroid()), value: 'beta-android' as const },
         { name: String(L.deploy.releaseDeploy()), value: 'release' as const },
+        { name: String(L.deploy.releaseDeployIos()), value: 'release-ios' as const },
+        { name: String(L.deploy.releaseDeployAndroid()), value: 'release-android' as const },
         new Separator(String(L.deploy.groupTools())),
         { name: String(L.version.title()), value: 'version' as const },
         { name: String(L.changelog.title()), value: 'changelog' as const },
@@ -53,7 +71,7 @@ export async function showMainMenu(projectConfig: ProjectConfig): Promise<void> 
       process.exit(0);
     }
 
-    await handleMenuChoice(choice, projectConfig);
+    await handleMenuChoice(choice, currentConfig);
     // Loop continues — returns to menu automatically per locked decision
   }
 }
@@ -75,12 +93,56 @@ async function handleMenuChoice(
         break;
       }
 
+      case 'beta-ios': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'beta',
+          dryRun: false,
+          platforms: ['ios'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
+      case 'beta-android': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'beta',
+          dryRun: false,
+          platforms: ['android'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
       case 'release': {
         await runCombinedDeployFlow({
           projectConfig,
           mode: 'release',
           dryRun: false,
           platforms: ['ios', 'android'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
+      case 'release-ios': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'release',
+          dryRun: false,
+          platforms: ['ios'],
+          versionBump: 'keep',
+        });
+        break;
+      }
+
+      case 'release-android': {
+        await runCombinedDeployFlow({
+          projectConfig,
+          mode: 'release',
+          dryRun: false,
+          platforms: ['android'],
           versionBump: 'keep',
         });
         break;
@@ -97,8 +159,7 @@ async function handleMenuChoice(
       }
 
       case 'screenshots': {
-        const L = getL();
-        console.log(theme.dim(String(L.deploy.screenshotsComingSoon())));
+        await runScreenshotsFlow(projectConfig);
         break;
       }
 
@@ -122,10 +183,11 @@ async function handleMenuChoice(
 async function handleProjectsSubMenu(): Promise<void> {
   const L = getL();
 
-  const action = await select<'add' | 'list' | 'remove' | 'back'>({
+  const action = await select<'add' | 'edit' | 'list' | 'remove' | 'back'>({
     message: String(L.projects.title()),
     choices: [
       { name: String(L.projects.add()), value: 'add' as const },
+      { name: String(L.projects.edit()), value: 'edit' as const },
       { name: String(L.projects.list()), value: 'list' as const },
       { name: String(L.projects.remove()), value: 'remove' as const },
       { name: String(L.projects.back()), value: 'back' as const },
@@ -147,6 +209,33 @@ async function handleProjectsSubMenu(): Promise<void> {
     };
     await saveProjectConfig(config);
     console.log(theme.success(String(L.projectAdded({ name: displayName }))));
+    return;
+  }
+
+  if (action === 'edit') {
+    const names = await listProjectNames();
+    if (names.length === 0) {
+      console.log(String(L.noProjects()));
+      return;
+    }
+
+    const projectInfos = await Promise.all(
+      names.map(async (n) => {
+        try {
+          const config = await loadProjectConfig(n);
+          return { name: n, displayName: config.displayName };
+        } catch {
+          return { name: n, displayName: n };
+        }
+      })
+    );
+
+    const selectedName = await promptSelectProject(projectInfos);
+    const config = await loadProjectConfig(selectedName);
+    const updates = await promptEditProject(config);
+    const updatedConfig = { ...config, ...updates };
+    await saveProjectConfig(updatedConfig);
+    console.log(theme.success(String(L.configSaved())));
     return;
   }
 
