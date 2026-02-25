@@ -2,19 +2,19 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-25)
+See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** v1.1 Polish & Fixes — Phase 10: Guards, Edit & UI Polish
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 10 of 10 (Guards, Edit & UI Polish)
-Plan: 10-03 (complete) — Phase 10 complete (3/3 plans done)
-Status: Phase 10 Plan 03 complete — assertMacOS() platform guard injected into all iOS entry points
-Last activity: 2026-02-25 — Phase 10 Plan 03 executed (macOS guard: platform.ts created, ios/beta/release/menu injected)
+Phase: 10 of 10 (complete — v1.1 shipped)
+Plan: All 27 plans complete across 10 phases
+Status: v1.1 milestone archived — MILESTONES.md updated, git tag v1.1 pending
+Last activity: 2026-02-26 — v1.1 milestone archived
 
-Progress: [██████████] 100% (v1.1 — Phase 8 done, Phase 9 done, Phase 10 done — all plans complete)
+Progress: [██████████] 100% (v1.1 — 3/3 phases done, milestone archived)
 
 ## Performance Metrics
 
@@ -82,11 +82,10 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 9]: `skipConfirmation` flag propagation is the highest-risk regression point — must be verified during execute
-- [Phase 10]: Arabic text width in padded terminal columns — apply padEnd() to English strings only; test with Arabic locale if table columns added
+None — v1.1 shipped clean.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Completed 10-03-PLAN.md (Phase 10 Plan 03: macOS platform guard — assertMacOS() in platform.ts, ios.ts, beta.ts, release.ts, menu.ts)
-Resume: v1.1 milestone complete — all 3 phases done (Phase 8, 9, 10)
+Last session: 2026-02-26
+Stopped at: v1.1 milestone archived (phases 8-10, 7 plans, 11 requirements all satisfied)
+Resume: Run `/gsd:new-milestone` to define next milestone

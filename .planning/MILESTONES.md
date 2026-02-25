@@ -20,3 +20,22 @@
 
 ---
 
+
+## v1.1 Polish & Fixes (Shipped: 2026-02-25)
+
+**Phases completed:** 3 phases, 7 plans, 12 tasks
+**Timeline:** 2026-02-25 → 2026-02-25 (same day, ~3 hours)
+**Codebase:** ~11,006 TypeScript LOC — 38 files changed, +4,247 / -72 lines
+
+**Key accomplishments:**
+1. `deploy` bin alias — Short command registered alongside `flutter-deploy` via package.json bin field
+2. Cross-platform version sync — `SyncState` type, `compareFlutterVersions` (semver + build tiebreak), `checkSyncState` (4-variant result union) ensure iOS and Android always deploy the same version+build
+3. iOS uploader preference saved — `iosUploader` config field now read on startup, skipping re-prompt on subsequent deploys (FIX-02)
+4. Professional startup header — Double-line Unicode box (╔═╗) in dim/gray via `chalk.dim(boxen(...))` showing tool name, project, version
+5. Deploy result card — `renderDeployResultCard()` with TTY detection replaces 8-9 verbose `console.log` lines after successful iOS/Android deploys
+6. macOS platform guard — `assertMacOS()` in `ios.ts`, `beta.ts`, `release.ts`, and `menu.ts` provides immediate clear error before xcrun failures on Linux/Windows
+
+**Archive:** `.planning/milestones/v1.1-ROADMAP.md`, `.planning/milestones/v1.1-REQUIREMENTS.md`
+
+---
+
