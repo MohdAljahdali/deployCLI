@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import { getStartupContext } from '../startup.js';
 import { theme } from '../ui/theme.js';
 import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
+import { assertMacOS } from '../utils/platform.js';
 
 export function makeReleaseCommand(): Command {
   const cmd = new Command('release');
@@ -25,6 +26,11 @@ export function makeReleaseCommand(): Command {
       platforms = ['android'];
     } else {
       platforms = ['ios', 'android'];
+    }
+
+    // FIX-03: Guard iOS on non-macOS
+    if (platforms.includes('ios')) {
+      assertMacOS();
     }
 
     await runCombinedDeployFlow({

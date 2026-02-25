@@ -3,6 +3,7 @@ import type { ProjectConfig } from '../types/config.js';
 import { getL, initLocale } from '../i18n/loader.js';
 import { theme } from './theme.js';
 import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
+import { assertMacOS } from '../utils/platform.js';
 import { runVersionFlow } from '../commands/version.js';
 import { runChangelogFlow } from '../commands/changelog.js';
 import { runScreenshotsFlow } from '../commands/screenshots.js';
@@ -83,6 +84,7 @@ async function handleMenuChoice(
   try {
     switch (choice) {
       case 'beta': {
+        assertMacOS(); // FIX-03: iOS included
         await runCombinedDeployFlow({
           projectConfig,
           mode: 'beta',
@@ -94,6 +96,7 @@ async function handleMenuChoice(
       }
 
       case 'beta-ios': {
+        assertMacOS(); // FIX-03: iOS-only
         await runCombinedDeployFlow({
           projectConfig,
           mode: 'beta',
@@ -116,6 +119,7 @@ async function handleMenuChoice(
       }
 
       case 'release': {
+        assertMacOS(); // FIX-03: iOS included
         await runCombinedDeployFlow({
           projectConfig,
           mode: 'release',
@@ -127,6 +131,7 @@ async function handleMenuChoice(
       }
 
       case 'release-ios': {
+        assertMacOS(); // FIX-03: iOS-only
         await runCombinedDeployFlow({
           projectConfig,
           mode: 'release',

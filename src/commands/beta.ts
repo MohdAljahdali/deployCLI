@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import { getStartupContext } from '../startup.js';
 import { theme } from '../ui/theme.js';
 import { runCombinedDeployFlow } from '../utils/deploy-orchestrator.js';
+import { assertMacOS } from '../utils/platform.js';
 
 export function makeBetaCommand(): Command {
   const cmd = new Command('beta');
@@ -25,6 +26,12 @@ export function makeBetaCommand(): Command {
       platforms = ['android'];
     } else {
       platforms = ['ios', 'android'];
+    }
+
+    // FIX-03: Guard iOS on non-macOS — must be after platforms is built
+    // so --platform android works normally on Linux/Windows
+    if (platforms.includes('ios')) {
+      assertMacOS();
     }
 
     await runCombinedDeployFlow({
