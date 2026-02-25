@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import {
   loadGlobalConfig,
@@ -212,6 +212,11 @@ async function selectOrResolveProject(
 
   // Load selected project config
   const config = await loadProjectConfig(selectedName);
+
+  // رسالة تعريفية عند configs القديمة بدون sync (SYNC-03)
+  if (config.sync === undefined) {
+    console.log(theme.dim(String(getL().sync.legacyConfigNotice())));
+  }
 
   // Validate path still exists (warn if moved)
   const pathExists = await fs.pathExists(config.path);

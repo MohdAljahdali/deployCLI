@@ -377,11 +377,17 @@ export async function runCombinedDeployFlow(
     if (versionAfter) {
       const buildNum = parseInt(versionAfter.buildNumber, 10);
 
+      if (!projectConfig.sync) {
+        projectConfig.sync = {};
+      }
+
       for (const result of successfulResults) {
         if (result.platform === 'ios') {
           projectConfig.lastPublishedIosBuildNumber = buildNum;
+          projectConfig.sync.ios = versionAfter.fullVersion;
         } else if (result.platform === 'android') {
           projectConfig.lastPublishedAndroidBuildNumber = buildNum;
+          projectConfig.sync.android = versionAfter.fullVersion;
         }
       }
 
