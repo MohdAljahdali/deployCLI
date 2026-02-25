@@ -431,6 +431,9 @@ const en: BaseTranslation = {
     changelogGenerated: 'Changelog: {summary:string}',
     changelogCopied: 'Changelog copied to clipboard.',
   },
+  sync: {
+    legacyConfigNotice: 'Version sync tracking is now available. Fields will populate after your next deploy.',
+  },
 };
 
 export default en;

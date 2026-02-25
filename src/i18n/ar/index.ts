@@ -424,6 +424,9 @@ const ar: Translation = {
     changelogGenerated: 'سجل التغييرات: {summary}',
     changelogCopied: 'تم نسخ سجل التغييرات إلى الحافظة.',
   },
+  sync: {
+    legacyConfigNotice: 'تتبع مزامنة الإصدار متاح الآن. ستظهر البيانات بعد أول نشر قادم.',
+  },
 };
 
 export default ar;

@@ -1425,6 +1425,12 @@ type RootTranslation = {
 		 */
 		changelogCopied: string
 	}
+	sync: {
+		/**
+		 * V​e​r​s​i​o​n​ ​s​y​n​c​ ​t​r​a​c​k​i​n​g​ ​i​s​ ​n​o​w​ ​a​v​a​i​l​a​b​l​e​.​ ​F​i​e​l​d​s​ ​w​i​l​l​ ​p​o​p​u​l​a​t​e​ ​a​f​t​e​r​ ​y​o​u​r​ ​n​e​x​t​ ​d​e​p​l​o​y​.
+		 */
+		legacyConfigNotice: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -2745,6 +2751,12 @@ export type TranslationFunctions = {
 		 * Changelog copied to clipboard.
 		 */
 		changelogCopied: () => LocalizedString
+	}
+	sync: {
+		/**
+		 * Version sync tracking is now available. Fields will populate after your next deploy.
+		 */
+		legacyConfigNotice: () => LocalizedString
 	}
 }
 
