@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 9 of 10 (Version Sync & Deploy Fixes)
-Plan: 09-02 (complete) — Phase 9 in progress (2/3 plans done)
-Status: Phase 9 active — 09-01 and 09-02 complete, 09-03 ready to run
-Last activity: 2026-02-25 — Phase 9 Plan 02 executed (iOS sync injection + iosUploader default + sync.ios write)
+Plan: 09-03 (complete) — Phase 9 complete (3/3 plans done)
+Status: Phase 9 complete — all plans executed (sync-check utility, iOS injection, Android injection)
+Last activity: 2026-02-25 — Phase 9 Plan 03 executed (Android sync injection + sync.android write)
 
-Progress: [████░░░░░░] 44% (v1.1 — 1/3 phases complete + 1/3 plans in Phase 9)
+Progress: [█████░░░░░] 50% (v1.1 — 2/3 phases complete, Phase 9 done, Phase 10 remaining)
 
 ## Performance Metrics
 
@@ -42,6 +42,7 @@ Progress: [████░░░░░░] 44% (v1.1 — 1/3 phases complete + 1
 *Updated after each plan completion*
 | Phase 09 P01 | 2 | 2 tasks | 4 files |
 | Phase 09 P02 | 1 | 1 task | 1 file |
+| Phase 09 P03 | 1 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -64,6 +65,8 @@ Recent decisions affecting v1.1:
 - [09-02]: isSyncedDeploy=false ONLY for manual entry — ready-made platform-version choices keep isSyncedDeploy=true and write sync state after upload
 - [09-02]: skipConfirmation in versions-differ auto-applies suggestedVersion via writePubspecVersion (no prompt) — required for orchestrator mode
 - [09-02]: iosUploader selection always saved after every interactive select (even if unchanged from default)
+- [09-03]: currentVersionCode derived AFTER sync block — writePubspecVersion may change build number, so version code must be re-derived for consistency with build and upload
+- [09-03]: Android sync mirrors iOS pattern exactly: let versionInfo, sync check after readPubspecVersion guard, currentVersionCode after block, sync write in Step 9 success path
 
 ### Pending Todos
 
@@ -77,5 +80,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 09-02-PLAN.md (Phase 9: iOS sync injection + iosUploader default + sync.ios write)
-Resume: Run `/gsd:execute-phase 9` to continue with Phase 9 Plan 03
+Stopped at: Completed 09-03-PLAN.md (Phase 9: Android sync injection + sync.android write — Phase 9 complete)
+Resume: Run `/gsd:execute-phase 10` to begin Phase 10 (final polish)

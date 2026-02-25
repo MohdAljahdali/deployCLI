@@ -27,7 +27,7 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 **Milestone Goal:** Fix four tech debt items and add three UX improvements (short alias, version sync, professional UI) for a polished production experience.
 
 - [x] **Phase 8: Config Foundation** - Add config type fields for version sync and register the `deploy` bin alias (completed 2026-02-25)
-- [ ] **Phase 9: Version Sync & Deploy Fixes** - Cross-platform version coherence on standalone commands and `iosUploader` read from config
+- [x] **Phase 9: Version Sync & Deploy Fixes** - Cross-platform version coherence on standalone commands and `iosUploader` read from config (completed 2026-02-25)
 - [ ] **Phase 10: Guards, Edit & UI Polish** - macOS guard, projects edit fields, Google Play env var unification, and professional terminal UI
 
 ## Phase Details
@@ -85,5 +85,5 @@ Plans:
 | 6. Changelog | v1.0 | 2/2 | Complete | 2026-02-24 |
 | 7. Screenshots | v1.0 | 4/4 | Complete | 2026-02-25 |
 | 8. Config Foundation | v1.1 | 1/1 | Complete | 2026-02-25 |
-| 9. Version Sync & Deploy Fixes | 2/3 | In Progress|  | - |
+| 9. Version Sync & Deploy Fixes | 3/3 | Complete   | 2026-02-25 | - |
 | 10. Guards, Edit & UI Polish | v1.1 | 0/? | Not started | - |
