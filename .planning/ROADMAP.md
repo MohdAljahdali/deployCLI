@@ -71,7 +71,12 @@ Plans:
   3. Google Play deployment succeeds whether the user has set `GOOGLE_PLAY_KEY_PATH` or `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` in their environment
   4. On startup, the user sees a professional boxed header displaying the tool name, current project name, and current app version
   5. After a deploy completes, the result is shown in a structured card/table format (not plain text lines), and the layout adjusts correctly when output is piped or the terminal is narrow
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — startup header rewrite (double-line dim box) + edit fields (iosSimulatorUdid, androidEmulatorSerial) + Google Play dual env var
+- [ ] 10-02-PLAN.md — deploy result card (renderDeployResultCard) + replace plain-text success output in iOS and Android flows
+- [ ] 10-03-PLAN.md — macOS platform guard (assertMacOS utility + injection into ios/beta/release/menu)
 
 ## Progress
 
@@ -85,5 +90,5 @@ Plans:
 | 6. Changelog | v1.0 | 2/2 | Complete | 2026-02-24 |
 | 7. Screenshots | v1.0 | 4/4 | Complete | 2026-02-25 |
 | 8. Config Foundation | v1.1 | 1/1 | Complete | 2026-02-25 |
-| 9. Version Sync & Deploy Fixes | 3/3 | Complete   | 2026-02-25 | - |
-| 10. Guards, Edit & UI Polish | v1.1 | 0/? | Not started | - |
+| 9. Version Sync & Deploy Fixes | v1.1 | 3/3 | Complete | 2026-02-25 |
+| 10. Guards, Edit & UI Polish | v1.1 | 0/3 | Not started | - |
