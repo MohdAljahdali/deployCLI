@@ -56,23 +56,23 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ALIAS-01 | Phase ? | Pending |
-| SYNC-01 | Phase ? | Pending |
-| SYNC-02 | Phase ? | Pending |
-| SYNC-03 | Phase ? | Pending |
-| UI-01 | Phase ? | Pending |
-| UI-02 | Phase ? | Pending |
-| UI-03 | Phase ? | Pending |
-| FIX-01 | Phase ? | Pending |
-| FIX-02 | Phase ? | Pending |
-| FIX-03 | Phase ? | Pending |
-| FIX-04 | Phase ? | Pending |
+| ALIAS-01 | Phase 8 | Pending |
+| SYNC-01 | Phase 9 | Pending |
+| SYNC-02 | Phase 9 | Pending |
+| SYNC-03 | Phase 8 | Pending |
+| UI-01 | Phase 10 | Pending |
+| UI-02 | Phase 10 | Pending |
+| UI-03 | Phase 10 | Pending |
+| FIX-01 | Phase 10 | Pending |
+| FIX-02 | Phase 9 | Pending |
+| FIX-03 | Phase 10 | Pending |
+| FIX-04 | Phase 10 | Pending |
 
 **Coverage:**
 - v1.1 requirements: 11 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 11 ⚠️
+- Mapped to phases: 11 (complete)
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-25*
-*Last updated: 2026-02-25 after initial definition*
+*Last updated: 2026-02-25 — traceability mapped after roadmap creation (Phases 8-10)*
