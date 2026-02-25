@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** v1.0 SHIPPED — Planning next milestone
+**Current focus:** v1.1 Polish & Fixes
 
 ## Current Position
 
-Milestone: v1.0 Flutter Deploy CLI MVP — COMPLETE (shipped 2026-02-25)
-Phase: 7/7 complete | Plans: 20/20 complete
-Status: All phases verified and archived. Tech debt logged in PROJECT.md.
-Last activity: 2026-02-25 — v1.0 milestone archived, git tagged
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements for v1.1
+Last activity: 2026-02-25 — Milestone v1.1 started
 
-Progress: [██████████] 100% (v1.0 complete)
+Progress: [░░░░░░░░░░] 0% (v1.1 in progress)
 
 ## Performance Metrics
 
@@ -151,5 +151,5 @@ Open for v1.1 consideration:
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: v1.0 milestone complete — all 7 phases archived, git tagged v1.0
-Resume: Start v1.1 planning with `/gsd:new-milestone`
+Stopped at: v1.1 requirements being defined
+Resume: Continue with `/gsd:plan-phase 8` after roadmap is created

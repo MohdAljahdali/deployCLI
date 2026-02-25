@@ -37,7 +37,15 @@ One command deploys a Flutter app to both stores with correct versioning, smart 
 
 ### Active
 
-(None — all v1.0 requirements shipped. Add v1.1 requirements here when planning next milestone.)
+<!-- v1.1 Polish & Fixes — see REQUIREMENTS.md for full list -->
+
+- [ ] Short `fd` command alias for quick terminal access
+- [ ] Version sync across platforms (iOS/Android share same version+build before upload)
+- [ ] Professional terminal UI (welcome screen, result tables/cards, improved display)
+- [ ] Fix: `projects edit` exposes iosSimulatorUdid / androidEmulatorSerial
+- [ ] Fix: iosUploader config field used (skip re-prompt when saved)
+- [ ] Fix: explicit macOS guard for iOS commands using isIosAvailable()
+- [ ] Fix: Google Play env var unified (support both names, document one)
 
 ### Out of Scope
 
@@ -89,5 +97,15 @@ One command deploys a Flutter app to both stores with correct versioning, smart 
 | terminal-image as dynamic import (not bundled) | CJS transitive deps (jimp, gifwrap) crash when bundled by tsup | ✓ Good — silent fallback if terminal unsupported |
 | @inquirer/core as explicit dependency | Was transitive-only; bundling pulled in CJS mute-stream causing startup crash | ✓ Good — required for screenshot TUI |
 
+## Current Milestone: v1.1 Polish & Fixes
+
+**Goal:** Fix four tech debt items and add three UX improvements (short alias, version sync, professional UI) for a polished production experience.
+
+**Target features:**
+- `fd` command alias (install once, type `fd` anywhere)
+- Cross-platform version sync (iOS and Android always deploy the same version+build)
+- Professional terminal UI (welcome header, result tables/cards)
+- Tech debt: projects edit fields, iosUploader from config, macOS guard, Google Play env var
+
 ---
-*Last updated: 2026-02-25 after v1.0 milestone*
+*Last updated: 2026-02-25 after starting v1.1 milestone*
