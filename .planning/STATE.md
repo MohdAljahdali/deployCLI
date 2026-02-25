@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 7 of 7 (Screenshots) — IN PROGRESS
-Plan: 1 of 4 in current phase (1 complete)
-Status: Phase 7 Plan 1 complete — ScreenConfig type, config field extensions, migration utility, bilingual screenshot i18n namespace
-Last activity: 2026-02-25 — Phase 7 Plan 1 complete (config.ts ScreenConfig, screenshot-config.ts, en/ar screenshot i18n)
+Plan: 2 of 4 in current phase (2 complete)
+Status: Phase 7 Plan 2 complete — iOS and Android device detection, boot-wait utilities, binary-safe PNG capture module
+Last activity: 2026-02-25 — Phase 7 Plan 2 complete (screenshot-capture.ts: 9 exports for iOS/Android device ops)
 
-Progress: [█████████░] 93%
+Progress: [█████████░] 95%
 
 ## Performance Metrics
 
@@ -33,15 +33,15 @@ Progress: [█████████░] 93%
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
 | 06-changelog | 2/2 | 9 min | 4.5 min |
-| 07-screenshots | 1/4 | 5 min | 5 min |
+| 07-screenshots | 2/4 | 7 min | 3.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-03 (4m), 06-01 (6m), 06-02 (3m), 07-01 (5m)
+- Last 5 plans: 06-01 (6m), 06-02 (3m), 07-01 (5m), 07-02 (2m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 15**
-**Average duration: 3.9 min**
-**Total execution time: ~0.98 hours**
+**Total plans completed: 16**
+**Average duration: 3.8 min**
+**Total execution time: ~1.0 hours**
 
 *Updated after each plan completion*
 
@@ -121,6 +121,10 @@ Recent decisions affecting current work:
 - [07-01]: migrateScreenshotScreens returns item as ScreenConfig for non-string objects — trusts existing structure without re-validation
 - [07-01]: buildScreenFilename regex includes Unicode range \\u0600-\\u06FF — preserves Arabic characters in safe filenames
 - [07-01]: Pre-existing TypeScript errors in changelog.ts and deploy-orchestrator.ts are out-of-scope — logged to deferred-items.md, not fixed
+- [07-02]: iOS screenshots use xcrun simctl io {UDID} screenshot — never the 'booted' alias; explicit UDID required
+- [07-02]: Android PNG capture uses adb exec-out screencap -p with execa stdout:{file} — exec-out avoids pty line discipline PNG corruption
+- [07-02]: bootAndWaitSimulator swallows xcrun simctl boot error if message includes 'Booted' — already-booted is success
+- [07-02]: launchAndWaitAndroidEmulator polls getprop sys.boot_completed then re-scans adb after boot — handles serial instability across relaunches
 
 ### Pending Todos
 
@@ -135,5 +139,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Phase 7 Plan 1 complete (07-01: ScreenConfig type, screenshot-config.ts, screenshot i18n namespace)
-Resume file: .planning/phases/07-screenshots/07-02-PLAN.md
+Stopped at: Phase 7 Plan 2 complete (07-02: screenshot-capture.ts with iOS and Android device detection and capture)
+Resume file: .planning/phases/07-screenshots/07-03-PLAN.md
