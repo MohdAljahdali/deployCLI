@@ -426,6 +426,13 @@ const ar: Translation = {
   },
   sync: {
     legacyConfigNotice: 'تتبع مزامنة الإصدار متاح الآن. ستظهر البيانات بعد أول نشر قادم.',
+    // Phase 9 additions:
+    versionsDifferNotice: 'آخر نشر Android: {android} — آخر نشر iOS: {ios}. سيُستخدم: {suggested}',
+    syncPrompt: 'أي إصدار تريد استخدامه في هذا النشر؟',
+    partialDataNotice: 'لا يوجد سجل {current} سابق — آخر {known}: {version}',
+    partialDataConfirm: 'هل تريد المتابعة بأول نشر على هذه المنصة؟',
+    manualEntry: 'إدخال إصدار يدوياً',
+    differentVersionWarning: 'تحذير: ستنشر بإصدار مختلف عن المنصة الأخرى',
   },
 };
 

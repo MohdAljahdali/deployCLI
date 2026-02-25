@@ -433,6 +433,13 @@ const en: BaseTranslation = {
   },
   sync: {
     legacyConfigNotice: 'Version sync tracking is now available. Fields will populate after your next deploy.',
+    // Phase 9 additions:
+    versionsDifferNotice: 'Last Android deploy: {android:string} — Last iOS deploy: {ios:string}. Suggested: {suggested:string}',
+    syncPrompt: 'Which version to use for this deploy?',
+    partialDataNotice: 'No previous {current:string} deploy found — last {known:string}: {version:string}',
+    partialDataConfirm: 'Proceed with first deploy on this platform?',
+    manualEntry: 'Enter version manually',
+    differentVersionWarning: 'Warning: deploying a different version than the other platform',
   },
 };
 

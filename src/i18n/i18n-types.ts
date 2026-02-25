@@ -1430,6 +1430,36 @@ type RootTranslation = {
 		 * V​e​r​s​i​o​n​ ​s​y​n​c​ ​t​r​a​c​k​i​n​g​ ​i​s​ ​n​o​w​ ​a​v​a​i​l​a​b​l​e​.​ ​F​i​e​l​d​s​ ​w​i​l​l​ ​p​o​p​u​l​a​t​e​ ​a​f​t​e​r​ ​y​o​u​r​ ​n​e​x​t​ ​d​e​p​l​o​y​.
 		 */
 		legacyConfigNotice: string
+		/**
+		 * L​a​s​t​ ​A​n​d​r​o​i​d​ ​d​e​p​l​o​y​:​ ​{​a​n​d​r​o​i​d​}​ ​—​ ​L​a​s​t​ ​i​O​S​ ​d​e​p​l​o​y​:​ ​{​i​o​s​}​.​ ​S​u​g​g​e​s​t​e​d​:​ ​{​s​u​g​g​e​s​t​e​d​}
+		 * @param {string} android
+		 * @param {string} ios
+		 * @param {string} suggested
+		 */
+		versionsDifferNotice: RequiredParams<'android' | 'ios' | 'suggested'>
+		/**
+		 * W​h​i​c​h​ ​v​e​r​s​i​o​n​ ​t​o​ ​u​s​e​ ​f​o​r​ ​t​h​i​s​ ​d​e​p​l​o​y​?
+		 */
+		syncPrompt: string
+		/**
+		 * N​o​ ​p​r​e​v​i​o​u​s​ ​{​c​u​r​r​e​n​t​}​ ​d​e​p​l​o​y​ ​f​o​u​n​d​ ​—​ ​l​a​s​t​ ​{​k​n​o​w​n​}​:​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} current
+		 * @param {string} known
+		 * @param {string} version
+		 */
+		partialDataNotice: RequiredParams<'current' | 'known' | 'version'>
+		/**
+		 * P​r​o​c​e​e​d​ ​w​i​t​h​ ​f​i​r​s​t​ ​d​e​p​l​o​y​ ​o​n​ ​t​h​i​s​ ​p​l​a​t​f​o​r​m​?
+		 */
+		partialDataConfirm: string
+		/**
+		 * E​n​t​e​r​ ​v​e​r​s​i​o​n​ ​m​a​n​u​a​l​l​y
+		 */
+		manualEntry: string
+		/**
+		 * W​a​r​n​i​n​g​:​ ​d​e​p​l​o​y​i​n​g​ ​a​ ​d​i​f​f​e​r​e​n​t​ ​v​e​r​s​i​o​n​ ​t​h​a​n​ ​t​h​e​ ​o​t​h​e​r​ ​p​l​a​t​f​o​r​m
+		 */
+		differentVersionWarning: string
 	}
 }
 
@@ -2757,6 +2787,30 @@ export type TranslationFunctions = {
 		 * Version sync tracking is now available. Fields will populate after your next deploy.
 		 */
 		legacyConfigNotice: () => LocalizedString
+		/**
+		 * Last Android deploy: {android} — Last iOS deploy: {ios}. Suggested: {suggested}
+		 */
+		versionsDifferNotice: (arg: { android: string, ios: string, suggested: string }) => LocalizedString
+		/**
+		 * Which version to use for this deploy?
+		 */
+		syncPrompt: () => LocalizedString
+		/**
+		 * No previous {current} deploy found — last {known}: {version}
+		 */
+		partialDataNotice: (arg: { current: string, known: string, version: string }) => LocalizedString
+		/**
+		 * Proceed with first deploy on this platform?
+		 */
+		partialDataConfirm: () => LocalizedString
+		/**
+		 * Enter version manually
+		 */
+		manualEntry: () => LocalizedString
+		/**
+		 * Warning: deploying a different version than the other platform
+		 */
+		differentVersionWarning: () => LocalizedString
 	}
 }
 
