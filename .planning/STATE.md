@@ -2,19 +2,19 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-24)
+See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** One command deploys a Flutter app to both stores with correct versioning, smart warnings, and a clear record of what changed
-**Current focus:** Phase 7 - Screenshots (COMPLETE)
+**Current focus:** v1.0 SHIPPED — Planning next milestone
 
 ## Current Position
 
-Phase: 7 of 7 (Screenshots) — COMPLETE
-Plan: 4 of 4 in current phase (4 complete)
-Status: Phase 7 Plan 4 complete — Interactive screenshots command, CLI/TUI integration, terminal-image thumbnail preview
-Last activity: 2026-02-25 — Phase 7 Plan 4 complete (screenshots.ts: runScreenshotsFlow, makeScreenshotsCommand; index.ts + menu.ts wired)
+Milestone: v1.0 Flutter Deploy CLI MVP — COMPLETE (shipped 2026-02-25)
+Phase: 7/7 complete | Plans: 20/20 complete
+Status: All phases verified and archived. Tech debt logged in PROJECT.md.
+Last activity: 2026-02-25 — v1.0 milestone archived, git tagged
 
-Progress: [██████████] 100%
+Progress: [██████████] 100% (v1.0 complete)
 
 ## Performance Metrics
 
@@ -134,16 +134,22 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+None — v1.0 shipped. Tech debt items logged in PROJECT.md for v1.1 planning.
 
 ### Blockers/Concerns
 
-- [Phase 3]: xcrun altool behavior under Xcode 26 is actively changing (fastlane issues #29739, #29743 unresolved as of 2026-02-23). JSON output format needs empirical verification against a live Xcode 26 environment before finalizing iOS upload implementation.
-- [Phase 4]: Google Play API pagination for querying max versionCode across all tracks needs validation against a real Play Console account before implementation.
-- [Phase 7]: xcrun simctl device enumeration edge cases (multiple simulator versions, physical device + emulator connected simultaneously) need empirical verification.
+None blocking. Resolved concerns from prior phases:
+- xcrun altool JSON behavior under Xcode 26: implemented defensively (non-JSON stdout = success)
+- Google Play versionCode: blocked via API, validated cross-track
+- xcrun simctl UDID: explicit UDID required (never 'booted' alias), implemented as designed
+
+Open for v1.1 consideration:
+- Add iosSimulatorUdid / androidEmulatorSerial to `projects edit` prompt
+- Wire iosUploader config field into deploy-ios.ts
+- Add explicit iOS non-macOS guard using isIosAvailable()
 
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Phase 7 Plan 4 complete (07-04: screenshots.ts with runScreenshotsFlow, makeScreenshotsCommand; index.ts + menu.ts wired; terminal-image + @inquirer/core deps)
-Resume file: All phases complete — Phase 7 was the final phase.
+Stopped at: v1.0 milestone complete — all 7 phases archived, git tagged v1.0
+Resume: Start v1.1 planning with `/gsd:new-milestone`
