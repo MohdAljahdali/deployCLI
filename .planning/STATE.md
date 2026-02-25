@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 7 of 7 (Screenshots) — IN PROGRESS
-Plan: 2 of 4 in current phase (2 complete)
-Status: Phase 7 Plan 2 complete — iOS and Android device detection, boot-wait utilities, binary-safe PNG capture module
-Last activity: 2026-02-25 — Phase 7 Plan 2 complete (screenshot-capture.ts: 9 exports for iOS/Android device ops)
+Plan: 3 of 4 in current phase (3 complete)
+Status: Phase 7 Plan 3 complete — Custom reorder prompt, renderSessionHeader, and manage-screens TUI loop
+Last activity: 2026-02-25 — Phase 7 Plan 3 complete (screenshot-tui.ts: reorderScreensPrompt, renderSessionHeader, runManageScreensTui)
 
-Progress: [█████████░] 95%
+Progress: [█████████░] 97%
 
 ## Performance Metrics
 
@@ -33,15 +33,15 @@ Progress: [█████████░] 95%
 | 04-android-build-and-upload | 3/3 | 11 min | 3.7 min |
 | 05-tui-and-deployment-flows | 3/4 | 14 min | 4.7 min |
 | 06-changelog | 2/2 | 9 min | 4.5 min |
-| 07-screenshots | 2/4 | 7 min | 3.5 min |
+| 07-screenshots | 3/4 | 9 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-01 (6m), 06-02 (3m), 07-01 (5m), 07-02 (2m)
+- Last 5 plans: 06-02 (3m), 07-01 (5m), 07-02 (2m), 07-03 (2m)
 - Trend: stable (fast execution)
 
-**Total plans completed: 16**
-**Average duration: 3.8 min**
-**Total execution time: ~1.0 hours**
+**Total plans completed: 17**
+**Average duration: 3.7 min**
+**Total execution time: ~1.05 hours**
 
 *Updated after each plan completion*
 
@@ -125,6 +125,9 @@ Recent decisions affecting current work:
 - [07-02]: Android PNG capture uses adb exec-out screencap -p with execa stdout:{file} — exec-out avoids pty line discipline PNG corruption
 - [07-02]: bootAndWaitSimulator swallows xcrun simctl boot error if message includes 'Booted' — already-booted is success
 - [07-02]: launchAndWaitAndroidEmulator polls getprop sys.boot_completed then re-scans adb after boot — handles serial instability across relaunches
+- [07-03]: setDragging(!dragging) used instead of functional updater — @inquirer/core useState only accepts direct values, not updater functions
+- [07-03]: Explicit undefined guards (if a !== undefined && b !== undefined) required for array swap in strict TypeScript — plain destructuring causes TS2322
+- [07-03]: reorder option only shown when screens.length > 1 — single-item reorder is meaningless; guard prevents presenting it
 
 ### Pending Todos
 
@@ -139,5 +142,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Phase 7 Plan 2 complete (07-02: screenshot-capture.ts with iOS and Android device detection and capture)
-Resume file: .planning/phases/07-screenshots/07-03-PLAN.md
+Stopped at: Phase 7 Plan 3 complete (07-03: screenshot-tui.ts with reorderScreensPrompt, renderSessionHeader, runManageScreensTui)
+Resume file: .planning/phases/07-screenshots/07-04-PLAN.md

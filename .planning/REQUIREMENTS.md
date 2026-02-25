@@ -83,7 +83,7 @@
 - [x] **SHOT-03**: Screenshot screen list is configurable per project in config
 - [x] **SHOT-04**: User selects language (Arabic/English) and screenshots save to correct Fastlane folder paths
 - [x] **SHOT-05**: For each screen: show name/number, wait for Enter (capture), s (skip), or q (quit)
-- [ ] **SHOT-06**: CLI can start iOS Simulator if not running (offer to boot a device)
+- [x] **SHOT-06**: CLI can start iOS Simulator if not running (offer to boot a device)
 - [x] **SHOT-07**: CLI can start Android emulator if not running (offer to launch an AVD)
 - [ ] **SHOT-08**: Summary shown after capture: count of captured vs skipped
 
@@ -171,7 +171,7 @@
 | SHOT-03 | Phase 7 | Complete |
 | SHOT-04 | Phase 7 | Complete |
 | SHOT-05 | Phase 7 | Complete |
-| SHOT-06 | Phase 7 | Pending |
+| SHOT-06 | Phase 7 | Complete |
 | SHOT-07 | Phase 7 | Complete |
 | SHOT-08 | Phase 7 | Pending |
 
