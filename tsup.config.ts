@@ -7,4 +7,5 @@ export default defineConfig({
   clean: true,
   shims: true,
   banner: { js: '#!/usr/bin/env node' },
+  noExternal: ['terminal-image'],
 });
