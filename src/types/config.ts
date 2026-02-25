@@ -1,3 +1,13 @@
+export interface ScreenConfig {
+  name: string;                           // required — display name and default filename basis
+  delay?: number;                         // optional — ms to wait after capture before saving
+  orientation?: 'portrait' | 'landscape'; // optional — informational; user prompted to switch manually
+  description?: string;                   // optional — shown in session UI as context
+  filename?: string;                      // optional — overrides default {index:02d}_{name}.png
+  enabled?: boolean;                      // optional, default true — disabled screens are skipped
+  platform?: string[];                    // optional, default ["ios","android"] — platform filter
+}
+
 export interface ProjectConfig {
   name: string;
   displayName: string;
@@ -8,7 +18,9 @@ export interface ProjectConfig {
   language?: 'en' | 'ar';
   appStoreUrl?: string;
   playConsoleUrl?: string;
-  screenshotScreens: string[];
+  screenshotScreens: ScreenConfig[];
+  iosSimulatorUdid?: string;      // mandatory at session start if iOS selected
+  androidEmulatorSerial?: string; // mandatory at session start if Android selected
   lastBumpPreference?: 'build' | 'patch' | 'minor' | 'major';
   lastDeployedCommitSha?: string;
   lastDeployedAt?: string;
