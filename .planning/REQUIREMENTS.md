@@ -18,16 +18,16 @@
 
 ### Professional UI (UI)
 
-- [ ] **UI-01**: On startup, user sees a professional boxed header displaying tool name, current project, and current version
+- [x] **UI-01**: On startup, user sees a professional boxed header displaying tool name, current project, and current version
 - [ ] **UI-02**: Deployment results are displayed in a structured table/card format (not plain text list)
-- [ ] **UI-03**: Display layout respects terminal width with 80-char fallback when output is piped
+- [x] **UI-03**: Display layout respects terminal width with 80-char fallback when output is piped
 
 ### Tech Debt Fixes (FIX)
 
-- [ ] **FIX-01**: `projects edit` command includes `iosSimulatorUdid` and `androidEmulatorSerial` as editable fields
+- [x] **FIX-01**: `projects edit` command includes `iosSimulatorUdid` and `androidEmulatorSerial` as editable fields
 - [x] **FIX-02**: iOS deploy reads `iosUploader` preference from project config and uses it as default (skips interactive prompt when already saved)
 - [ ] **FIX-03**: iOS commands (`ios`, `beta`, `release`, TUI menu) display a clear error message and exit immediately on non-macOS systems
-- [ ] **FIX-04**: Google Play deployment accepts both `GOOGLE_PLAY_KEY_PATH` and `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` env vars (supporting both names, documented under a single canonical name)
+- [x] **FIX-04**: Google Play deployment accepts both `GOOGLE_PLAY_KEY_PATH` and `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` env vars (supporting both names, documented under a single canonical name)
 
 ## Future Requirements (v1.2+)
 
@@ -60,13 +60,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SYNC-01 | Phase 9 | Complete |
 | SYNC-02 | Phase 9 | Complete |
 | SYNC-03 | Phase 8 | Complete |
-| UI-01 | Phase 10 | Pending |
+| UI-01 | Phase 10 | Complete |
 | UI-02 | Phase 10 | Pending |
-| UI-03 | Phase 10 | Pending |
-| FIX-01 | Phase 10 | Pending |
+| UI-03 | Phase 10 | Complete |
+| FIX-01 | Phase 10 | Complete |
 | FIX-02 | Phase 9 | Complete |
 | FIX-03 | Phase 10 | Pending |
-| FIX-04 | Phase 10 | Pending |
+| FIX-04 | Phase 10 | Complete |
 
 **Coverage:**
 - v1.1 requirements: 11 total
