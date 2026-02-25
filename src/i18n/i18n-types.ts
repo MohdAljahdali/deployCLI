@@ -100,6 +100,14 @@ type RootTranslation = {
 	 */
 	playConsoleUrl: string
 	/**
+	 * A​p​p​l​e​ ​I​D​ ​e​m​a​i​l​:
+	 */
+	appleIdEmail: string
+	/**
+	 * A​p​p​-​S​p​e​c​i​f​i​c​ ​P​a​s​s​w​o​r​d​:
+	 */
+	appleAppSpecificPassword: string
+	/**
 	 * C​o​n​f​i​g​u​r​a​t​i​o​n​ ​s​a​v​e​d​.
 	 */
 	configSaved: string
@@ -966,6 +974,230 @@ type RootTranslation = {
 		 */
 		changelogError: RequiredParams<'error'>
 	}
+	screenshot: {
+		/**
+		 * S​c​r​e​e​n​s​h​o​t​s
+		 */
+		title: string
+		/**
+		 * W​h​i​c​h​ ​p​l​a​t​f​o​r​m​(​s​)​ ​t​o​ ​c​a​p​t​u​r​e​?
+		 */
+		selectPlatform: string
+		/**
+		 * i​O​S​ ​o​n​l​y
+		 */
+		platformIos: string
+		/**
+		 * A​n​d​r​o​i​d​ ​o​n​l​y
+		 */
+		platformAndroid: string
+		/**
+		 * B​o​t​h​ ​i​O​S​ ​a​n​d​ ​A​n​d​r​o​i​d
+		 */
+		platformBoth: string
+		/**
+		 * W​h​i​c​h​ ​l​a​n​g​u​a​g​e​?​ ​(​l​o​c​a​l​e​ ​c​o​d​e​,​ ​e​.​g​.​ ​a​r​,​ ​e​n​,​ ​f​r​)
+		 */
+		enterLang: string
+		/**
+		 * i​O​S​ ​S​i​m​u​l​a​t​o​r​ ​U​D​I​D​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​.​ ​A​d​d​ ​i​t​ ​v​i​a​:​ ​f​l​u​t​t​e​r​-​d​e​p​l​o​y​ ​p​r​o​j​e​c​t​s​ ​e​d​i​t
+		 */
+		noUdidConfigured: string
+		/**
+		 * A​n​d​r​o​i​d​ ​e​m​u​l​a​t​o​r​ ​s​e​r​i​a​l​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​.​ ​A​d​d​ ​i​t​ ​v​i​a​:​ ​f​l​u​t​t​e​r​-​d​e​p​l​o​y​ ​p​r​o​j​e​c​t​s​ ​e​d​i​t
+		 */
+		noSerialConfigured: string
+		/**
+		 * N​o​ ​s​c​r​e​e​n​s​ ​c​o​n​f​i​g​u​r​e​d​.​ ​A​d​d​ ​s​c​r​e​e​n​s​ ​v​i​a​ ​t​h​e​ ​m​a​n​a​g​e​ ​s​c​r​e​e​n​s​ ​m​e​n​u​.
+		 */
+		noScreensConfigured: string
+		/**
+		 * R​u​n​n​i​n​g​ ​s​i​m​u​l​a​t​o​r​ ​d​o​e​s​ ​n​o​t​ ​m​a​t​c​h​ ​c​o​n​f​i​g​u​r​e​d​ ​U​D​I​D​.​ ​B​o​o​t​ ​t​h​e​ ​c​o​r​r​e​c​t​ ​s​i​m​u​l​a​t​o​r​ ​a​n​d​ ​r​e​t​r​y​.
+		 */
+		wrongSimulatorRunning: string
+		/**
+		 * N​o​ ​i​O​S​ ​S​i​m​u​l​a​t​o​r​ ​i​s​ ​r​u​n​n​i​n​g​.
+		 */
+		noSimulatorRunning: string
+		/**
+		 * B​o​o​t​ ​t​h​e​ ​c​o​n​f​i​g​u​r​e​d​ ​s​i​m​u​l​a​t​o​r​ ​(​{​u​d​i​d​}​)​?
+		 * @param {string} udid
+		 */
+		bootSimulatorPrompt: RequiredParams<'udid'>
+		/**
+		 * B​o​o​t​i​n​g​ ​s​i​m​u​l​a​t​o​r​.​.​.
+		 */
+		bootingSimulator: string
+		/**
+		 * S​i​m​u​l​a​t​o​r​ ​b​o​o​t​e​d​ ​s​u​c​c​e​s​s​f​u​l​l​y​.
+		 */
+		simulatorBooted: string
+		/**
+		 * S​i​m​u​l​a​t​o​r​ ​b​o​o​t​ ​t​i​m​e​d​ ​o​u​t​ ​a​f​t​e​r​ ​1​2​0​s​.
+		 */
+		simulatorBootTimeout: string
+		/**
+		 * N​o​ ​A​n​d​r​o​i​d​ ​e​m​u​l​a​t​o​r​ ​i​s​ ​r​u​n​n​i​n​g​ ​a​t​ ​t​h​e​ ​c​o​n​f​i​g​u​r​e​d​ ​s​e​r​i​a​l​.
+		 */
+		noEmulatorRunning: string
+		/**
+		 * L​a​u​n​c​h​ ​A​n​d​r​o​i​d​ ​e​m​u​l​a​t​o​r​?
+		 */
+		launchEmulatorPrompt: string
+		/**
+		 * L​a​u​n​c​h​i​n​g​ ​e​m​u​l​a​t​o​r​.​.​.
+		 */
+		launchingEmulator: string
+		/**
+		 * E​m​u​l​a​t​o​r​ ​i​s​ ​r​e​a​d​y​.
+		 */
+		emulatorReady: string
+		/**
+		 * E​m​u​l​a​t​o​r​ ​b​o​o​t​ ​t​i​m​e​d​ ​o​u​t​ ​a​f​t​e​r​ ​1​2​0​s​.
+		 */
+		emulatorBootTimeout: string
+		/**
+		 * S​c​r​e​e​n​ ​{​i​n​d​e​x​}​/​{​t​o​t​a​l​}​:​ ​{​n​a​m​e​}
+		 * @param {number} index
+		 * @param {string} name
+		 * @param {number} total
+		 */
+		capturingScreen: RequiredParams<'index' | 'name' | 'total'>
+		/**
+		 * {​d​e​s​c​r​i​p​t​i​o​n​}
+		 * @param {string} description
+		 */
+		screenDescription: RequiredParams<'description'>
+		/**
+		 * S​w​i​t​c​h​ ​a​p​p​ ​t​o​ ​{​o​r​i​e​n​t​a​t​i​o​n​}​ ​m​o​d​e​,​ ​t​h​e​n​ ​p​r​e​s​s​ ​E​n​t​e​r​.
+		 * @param {string} orientation
+		 */
+		orientationPrompt: RequiredParams<'orientation'>
+		/**
+		 * [​E​n​t​e​r​]​ ​c​a​p​t​u​r​e​ ​ ​[​s​]​ ​s​k​i​p​ ​ ​[​r​]​ ​r​e​t​r​y​ ​ ​[​q​]​ ​q​u​i​t
+		 */
+		capturePrompt: string
+		/**
+		 * C​a​p​t​u​r​i​n​g​.​.​.
+		 */
+		capturing: string
+		/**
+		 * C​a​p​t​u​r​e​d​:​ ​{​f​i​l​e​n​a​m​e​}
+		 * @param {string} filename
+		 */
+		captured: RequiredParams<'filename'>
+		/**
+		 * C​a​p​t​u​r​e​ ​f​a​i​l​e​d​:​ ​{​e​r​r​o​r​}
+		 * @param {string} error
+		 */
+		captureFailed: RequiredParams<'error'>
+		/**
+		 * [​r​]​ ​r​e​t​r​y​ ​ ​[​s​]​ ​s​k​i​p​ ​ ​[​q​]​ ​q​u​i​t
+		 */
+		captureFailedOptions: string
+		/**
+		 * S​k​i​p​p​e​d​.
+		 */
+		skipped: string
+		/**
+		 * {​c​o​u​n​t​}​ ​s​c​r​e​e​n​s​h​o​t​(​s​)​ ​s​a​v​e​d​ ​s​o​ ​f​a​r​.​ ​Q​u​i​t​?​ ​[​y​/​n​]
+		 * @param {number} count
+		 */
+		quitConfirm: RequiredParams<'count'>
+		/**
+		 * S​e​s​s​i​o​n​ ​c​o​m​p​l​e​t​e
+		 */
+		sessionSummary: string
+		/**
+		 * S​c​r​e​e​n
+		 */
+		summaryScreen: string
+		/**
+		 * S​t​a​t​u​s
+		 */
+		summaryStatus: string
+		/**
+		 * F​i​l​e
+		 */
+		summaryFile: string
+		/**
+		 * ✓​ ​c​a​p​t​u​r​e​d
+		 */
+		statusCaptured: string
+		/**
+		 * ✗​ ​f​a​i​l​e​d
+		 */
+		statusFailed: string
+		/**
+		 * —​ ​s​k​i​p​p​e​d
+		 */
+		statusSkipped: string
+		/**
+		 * {​c​o​u​n​t​}​ ​s​c​r​e​e​n​s​h​o​t​(​s​)​ ​c​a​p​t​u​r​e​d​.
+		 * @param {number} count
+		 */
+		totalCaptured: RequiredParams<'count'>
+		/**
+		 * M​a​n​a​g​e​ ​S​c​r​e​e​n​s
+		 */
+		manageScreens: string
+		/**
+		 * A​d​d​ ​s​c​r​e​e​n
+		 */
+		addScreen: string
+		/**
+		 * E​d​i​t​ ​s​c​r​e​e​n
+		 */
+		editScreen: string
+		/**
+		 * D​e​l​e​t​e​ ​s​c​r​e​e​n
+		 */
+		deleteScreen: string
+		/**
+		 * E​n​a​b​l​e​/​d​i​s​a​b​l​e​ ​s​c​r​e​e​n
+		 */
+		toggleScreen: string
+		/**
+		 * R​e​o​r​d​e​r​ ​s​c​r​e​e​n​s
+		 */
+		reorderScreens: string
+		/**
+		 * S​c​r​e​e​n​ ​'​{​n​a​m​e​}​'​ ​a​d​d​e​d​.
+		 * @param {string} name
+		 */
+		screenAdded: RequiredParams<'name'>
+		/**
+		 * S​c​r​e​e​n​ ​'​{​n​a​m​e​}​'​ ​d​e​l​e​t​e​d​.
+		 * @param {string} name
+		 */
+		screenDeleted: RequiredParams<'name'>
+		/**
+		 * S​c​r​e​e​n​ ​'​{​n​a​m​e​}​'​ ​i​s​ ​n​o​w​ ​{​s​t​a​t​e​}​.
+		 * @param {string} name
+		 * @param {string} state
+		 */
+		screenToggled: RequiredParams<'name' | 'state'>
+		/**
+		 * e​n​a​b​l​e​d
+		 */
+		screenEnabled: string
+		/**
+		 * d​i​s​a​b​l​e​d
+		 */
+		screenDisabled: string
+		/**
+		 * S​c​r​e​e​n​ ​n​a​m​e​:
+		 */
+		enterScreenName: string
+		/**
+		 * ↑​↓​ ​m​o​v​e​ ​ ​S​p​a​c​e​ ​g​r​a​b​/​r​e​l​e​a​s​e​ ​ ​E​n​t​e​r​ ​c​o​n​f​i​r​m
+		 */
+		reorderHint: string
+		/**
+		 * B​a​c​k
+		 */
+		backToMenu: string
+	}
 	deploy: {
 		/**
 		 * W​h​a​t​ ​w​o​u​l​d​ ​y​o​u​ ​l​i​k​e​ ​t​o​ ​d​o​?
@@ -984,13 +1216,29 @@ type RootTranslation = {
 		 */
 		groupSettings: string
 		/**
-		 * B​e​t​a​ ​D​e​p​l​o​y​ ​ ​ ​(​T​e​s​t​F​l​i​g​h​t​ ​+​ ​G​P​ ​I​n​t​e​r​n​a​l​)
+		 * B​e​t​a​ ​D​e​p​l​o​y​ ​ ​ ​ ​ ​ ​ ​ ​(​i​O​S​ ​+​ ​A​n​d​r​o​i​d​)
 		 */
 		betaDeploy: string
 		/**
-		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y​ ​ ​(​A​p​p​ ​S​t​o​r​e​ ​+​ ​G​P​ ​P​r​o​d​u​c​t​i​o​n​)
+		 * B​e​t​a​ ​D​e​p​l​o​y​ ​i​O​S​ ​ ​ ​ ​(​T​e​s​t​F​l​i​g​h​t​)
+		 */
+		betaDeployIos: string
+		/**
+		 * B​e​t​a​ ​D​e​p​l​o​y​ ​A​n​d​r​o​i​d​ ​ ​(​G​P​ ​I​n​t​e​r​n​a​l​)
+		 */
+		betaDeployAndroid: string
+		/**
+		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y​ ​ ​ ​ ​ ​(​i​O​S​ ​+​ ​A​n​d​r​o​i​d​)
 		 */
 		releaseDeploy: string
+		/**
+		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y​ ​i​O​S​ ​ ​(​A​p​p​ ​S​t​o​r​e​)
+		 */
+		releaseDeployIos: string
+		/**
+		 * R​e​l​e​a​s​e​ ​D​e​p​l​o​y​ ​A​n​d​r​o​i​d​ ​ ​(​G​P​ ​P​r​o​d​u​c​t​i​o​n​)
+		 */
+		releaseDeployAndroid: string
 		/**
 		 * S​c​r​e​e​n​s​h​o​t​s
 		 */
@@ -1256,6 +1504,14 @@ export type TranslationFunctions = {
 	 * Google Play Console URL (optional):
 	 */
 	playConsoleUrl: () => LocalizedString
+	/**
+	 * Apple ID email:
+	 */
+	appleIdEmail: () => LocalizedString
+	/**
+	 * App-Specific Password:
+	 */
+	appleAppSpecificPassword: () => LocalizedString
 	/**
 	 * Configuration saved.
 	 */
@@ -2066,6 +2322,216 @@ export type TranslationFunctions = {
 		 */
 		changelogError: (arg: { error: string }) => LocalizedString
 	}
+	screenshot: {
+		/**
+		 * Screenshots
+		 */
+		title: () => LocalizedString
+		/**
+		 * Which platform(s) to capture?
+		 */
+		selectPlatform: () => LocalizedString
+		/**
+		 * iOS only
+		 */
+		platformIos: () => LocalizedString
+		/**
+		 * Android only
+		 */
+		platformAndroid: () => LocalizedString
+		/**
+		 * Both iOS and Android
+		 */
+		platformBoth: () => LocalizedString
+		/**
+		 * Which language? (locale code, e.g. ar, en, fr)
+		 */
+		enterLang: () => LocalizedString
+		/**
+		 * iOS Simulator UDID is not configured. Add it via: flutter-deploy projects edit
+		 */
+		noUdidConfigured: () => LocalizedString
+		/**
+		 * Android emulator serial is not configured. Add it via: flutter-deploy projects edit
+		 */
+		noSerialConfigured: () => LocalizedString
+		/**
+		 * No screens configured. Add screens via the manage screens menu.
+		 */
+		noScreensConfigured: () => LocalizedString
+		/**
+		 * Running simulator does not match configured UDID. Boot the correct simulator and retry.
+		 */
+		wrongSimulatorRunning: () => LocalizedString
+		/**
+		 * No iOS Simulator is running.
+		 */
+		noSimulatorRunning: () => LocalizedString
+		/**
+		 * Boot the configured simulator ({udid})?
+		 */
+		bootSimulatorPrompt: (arg: { udid: string }) => LocalizedString
+		/**
+		 * Booting simulator...
+		 */
+		bootingSimulator: () => LocalizedString
+		/**
+		 * Simulator booted successfully.
+		 */
+		simulatorBooted: () => LocalizedString
+		/**
+		 * Simulator boot timed out after 120s.
+		 */
+		simulatorBootTimeout: () => LocalizedString
+		/**
+		 * No Android emulator is running at the configured serial.
+		 */
+		noEmulatorRunning: () => LocalizedString
+		/**
+		 * Launch Android emulator?
+		 */
+		launchEmulatorPrompt: () => LocalizedString
+		/**
+		 * Launching emulator...
+		 */
+		launchingEmulator: () => LocalizedString
+		/**
+		 * Emulator is ready.
+		 */
+		emulatorReady: () => LocalizedString
+		/**
+		 * Emulator boot timed out after 120s.
+		 */
+		emulatorBootTimeout: () => LocalizedString
+		/**
+		 * Screen {index}/{total}: {name}
+		 */
+		capturingScreen: (arg: { index: number, name: string, total: number }) => LocalizedString
+		/**
+		 * {description}
+		 */
+		screenDescription: (arg: { description: string }) => LocalizedString
+		/**
+		 * Switch app to {orientation} mode, then press Enter.
+		 */
+		orientationPrompt: (arg: { orientation: string }) => LocalizedString
+		/**
+		 * [Enter] capture  [s] skip  [r] retry  [q] quit
+		 */
+		capturePrompt: () => LocalizedString
+		/**
+		 * Capturing...
+		 */
+		capturing: () => LocalizedString
+		/**
+		 * Captured: {filename}
+		 */
+		captured: (arg: { filename: string }) => LocalizedString
+		/**
+		 * Capture failed: {error}
+		 */
+		captureFailed: (arg: { error: string }) => LocalizedString
+		/**
+		 * [r] retry  [s] skip  [q] quit
+		 */
+		captureFailedOptions: () => LocalizedString
+		/**
+		 * Skipped.
+		 */
+		skipped: () => LocalizedString
+		/**
+		 * {count} screenshot(s) saved so far. Quit? [y/n]
+		 */
+		quitConfirm: (arg: { count: number }) => LocalizedString
+		/**
+		 * Session complete
+		 */
+		sessionSummary: () => LocalizedString
+		/**
+		 * Screen
+		 */
+		summaryScreen: () => LocalizedString
+		/**
+		 * Status
+		 */
+		summaryStatus: () => LocalizedString
+		/**
+		 * File
+		 */
+		summaryFile: () => LocalizedString
+		/**
+		 * ✓ captured
+		 */
+		statusCaptured: () => LocalizedString
+		/**
+		 * ✗ failed
+		 */
+		statusFailed: () => LocalizedString
+		/**
+		 * — skipped
+		 */
+		statusSkipped: () => LocalizedString
+		/**
+		 * {count} screenshot(s) captured.
+		 */
+		totalCaptured: (arg: { count: number }) => LocalizedString
+		/**
+		 * Manage Screens
+		 */
+		manageScreens: () => LocalizedString
+		/**
+		 * Add screen
+		 */
+		addScreen: () => LocalizedString
+		/**
+		 * Edit screen
+		 */
+		editScreen: () => LocalizedString
+		/**
+		 * Delete screen
+		 */
+		deleteScreen: () => LocalizedString
+		/**
+		 * Enable/disable screen
+		 */
+		toggleScreen: () => LocalizedString
+		/**
+		 * Reorder screens
+		 */
+		reorderScreens: () => LocalizedString
+		/**
+		 * Screen '{name}' added.
+		 */
+		screenAdded: (arg: { name: string }) => LocalizedString
+		/**
+		 * Screen '{name}' deleted.
+		 */
+		screenDeleted: (arg: { name: string }) => LocalizedString
+		/**
+		 * Screen '{name}' is now {state}.
+		 */
+		screenToggled: (arg: { name: string, state: string }) => LocalizedString
+		/**
+		 * enabled
+		 */
+		screenEnabled: () => LocalizedString
+		/**
+		 * disabled
+		 */
+		screenDisabled: () => LocalizedString
+		/**
+		 * Screen name:
+		 */
+		enterScreenName: () => LocalizedString
+		/**
+		 * ↑↓ move  Space grab/release  Enter confirm
+		 */
+		reorderHint: () => LocalizedString
+		/**
+		 * Back
+		 */
+		backToMenu: () => LocalizedString
+	}
 	deploy: {
 		/**
 		 * What would you like to do?
@@ -2084,13 +2550,29 @@ export type TranslationFunctions = {
 		 */
 		groupSettings: () => LocalizedString
 		/**
-		 * Beta Deploy   (TestFlight + GP Internal)
+		 * Beta Deploy        (iOS + Android)
 		 */
 		betaDeploy: () => LocalizedString
 		/**
-		 * Release Deploy  (App Store + GP Production)
+		 * Beta Deploy iOS    (TestFlight)
+		 */
+		betaDeployIos: () => LocalizedString
+		/**
+		 * Beta Deploy Android  (GP Internal)
+		 */
+		betaDeployAndroid: () => LocalizedString
+		/**
+		 * Release Deploy     (iOS + Android)
 		 */
 		releaseDeploy: () => LocalizedString
+		/**
+		 * Release Deploy iOS  (App Store)
+		 */
+		releaseDeployIos: () => LocalizedString
+		/**
+		 * Release Deploy Android  (GP Production)
+		 */
+		releaseDeployAndroid: () => LocalizedString
 		/**
 		 * Screenshots
 		 */
