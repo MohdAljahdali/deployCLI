@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 8 of 10 (Config Foundation)
-Plan: — (not yet planned)
-Status: Ready to plan
-Last activity: 2026-02-25 — v1.1 roadmap created, Phase 8 is next
+Plan: 08-01 (complete) — Phase 8 complete (1/1 plans done)
+Status: Phase 8 complete — ready for Phase 9
+Last activity: 2026-02-25 — Phase 8 executed (08-01: bin alias + SyncState + sync writes + legacy notice)
 
-Progress: [░░░░░░░░░░] 0% (v1.1 — 0/3 phases complete)
+Progress: [███░░░░░░░] 33% (v1.1 — 1/3 phases complete)
 
 ## Performance Metrics
 
@@ -53,6 +53,9 @@ Recent decisions affecting v1.1:
 - [v1.1 research]: `skipConfirmation` flag must be respected by version sync check — warn but do not re-prompt when true; violating this breaks combined iOS+Android deploy
 - [v1.1 research]: `fd` bin entry conflicts with fd-find Rust tool — known, acceptable tradeoff, document in README
 - [v1.1 research]: Version sync only fires when BOTH lastDeployedIosVersion AND lastDeployedAndroidVersion are set and differ — undefined = first deploy, no comparison
+- [08-01]: sync field is optional in ProjectConfig — no migration needed for existing configs, they get legacy notice on startup
+- [08-01]: versionAfter.fullVersion used for sync values (e.g. "1.2.5+10") giving Phase 9 the full version string including build number
+- [08-01]: Legacy notice shown as theme.dim — informational only, disappears after first successful deploy writes sync field
 
 ### Pending Todos
 
@@ -66,5 +69,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: v1.1 roadmap created (Phases 8-10 defined, all 11 requirements mapped)
-Resume: Run `/gsd:plan-phase 8` to begin planning Phase 8
+Stopped at: Completed 08-01-PLAN.md (Phase 8: Config Foundation complete)
+Resume: Run `/gsd:plan-phase 9` to begin Phase 9 planning

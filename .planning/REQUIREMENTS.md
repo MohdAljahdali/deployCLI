@@ -8,13 +8,13 @@
 
 ### Command Alias (ALIAS)
 
-- [ ] **ALIAS-01**: User can run the tool with `deploy` command (in addition to existing `flutter-deploy`)
+- [x] **ALIAS-01**: User can run the tool with `deploy` command (in addition to existing `flutter-deploy`)
 
 ### Version Sync (SYNC)
 
 - [ ] **SYNC-01**: When deploying to iOS, the tool reads the last deployed Android version from config and automatically uses the higher version (no divergence between platforms)
 - [ ] **SYNC-02**: When deploying to Android, the tool reads the last deployed iOS version from config and automatically uses the higher version
-- [ ] **SYNC-03**: After each successful deployment, the tool saves the deployed version+build to a per-platform config field (`lastDeployedIosVersion`, `lastDeployedAndroidVersion`)
+- [x] **SYNC-03**: After each successful deployment, the tool saves the deployed version+build to a per-platform config field (`lastDeployedIosVersion`, `lastDeployedAndroidVersion`)
 
 ### Professional UI (UI)
 
@@ -56,10 +56,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ALIAS-01 | Phase 8 | Pending |
+| ALIAS-01 | Phase 8 | Complete |
 | SYNC-01 | Phase 9 | Pending |
 | SYNC-02 | Phase 9 | Pending |
-| SYNC-03 | Phase 8 | Pending |
+| SYNC-03 | Phase 8 | Complete |
 | UI-01 | Phase 10 | Pending |
 | UI-02 | Phase 10 | Pending |
 | UI-03 | Phase 10 | Pending |
