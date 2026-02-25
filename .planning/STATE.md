@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 10 of 10 (Guards, Edit & UI Polish)
-Plan: 10-01 (complete) — Phase 10 in progress (1/3 plans done)
-Status: Phase 10 Plan 01 complete — double-line header, emulator edit fields, dual Play key env var
-Last activity: 2026-02-25 — Phase 10 Plan 01 executed (UI polish + Play key FIX-04)
+Plan: 10-03 (complete) — Phase 10 complete (3/3 plans done)
+Status: Phase 10 Plan 03 complete — assertMacOS() platform guard injected into all iOS entry points
+Last activity: 2026-02-25 — Phase 10 Plan 03 executed (macOS guard: platform.ts created, ios/beta/release/menu injected)
 
-Progress: [██████░░░░] 60% (v1.1 — Phase 8 done, Phase 9 done, Phase 10 in progress 1/3)
+Progress: [██████████] 100% (v1.1 — Phase 8 done, Phase 9 done, Phase 10 done — all plans complete)
 
 ## Performance Metrics
 
@@ -44,6 +44,8 @@ Progress: [██████░░░░] 60% (v1.1 — Phase 8 done, Phase 9 d
 | Phase 09 P02 | 1 | 1 task | 1 file |
 | Phase 09 P03 | 1 | 1 task | 1 file |
 | Phase 10 P01 | 4 | 2 tasks | 3 files |
+| Phase 10 P03 | 6 | 2 tasks | 5 files |
+| Phase 10 P02 | 6 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -71,6 +73,8 @@ Recent decisions affecting v1.1:
 - [Phase 10]: chalk.dim wraps entire boxen output — no borderColor needed for dim border styling
 - [Phase 10]: Empty-string preservation in emulator edit fields: return value ? {field:value} : {} (not value||undefined)
 - [Phase 10]: GOOGLE_PLAY_KEY_PATH fallback via ?? operator — existing GOOGLE_PLAY_SERVICE_ACCOUNT_KEY behavior preserved (FIX-04)
+- [Phase 10]: assertMacOS() guard uses process.platform \!== 'darwin' with hand-drawn error box to stderr; beta/release guard conditional after platforms built so --platform android works on non-macOS
+- [Phase 10]: renderDeployResultCard: compact boxen double-line card replaces 8-9 verbose console.log lines in deploy Step 10
 
 ### Pending Todos
 
@@ -84,5 +88,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 10-01-PLAN.md (Phase 10 Plan 01: double-line header, emulator edit fields, dual Play key env var)
-Resume: Run `/gsd:execute-phase 10` to continue Phase 10 (Plan 02: guards/validation)
+Stopped at: Completed 10-03-PLAN.md (Phase 10 Plan 03: macOS platform guard — assertMacOS() in platform.ts, ios.ts, beta.ts, release.ts, menu.ts)
+Resume: v1.1 milestone complete — all 3 phases done (Phase 8, 9, 10)
