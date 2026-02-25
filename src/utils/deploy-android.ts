@@ -2,6 +2,7 @@ import { select, input, confirm } from '@inquirer/prompts';
 import fs from 'fs-extra';
 import { getL } from '../i18n/loader.js';
 import { theme } from '../ui/theme.js';
+import { renderDeployResultCard } from '../ui/deploy-confirm.js';
 import { readPubspecVersion, writePubspecVersion } from './pubspec.js';
 import { checkSyncState, type SyncCheckResult } from './sync-check.js';
 import { saveProjectConfig } from './config.js';
@@ -611,16 +612,13 @@ export async function runAndroidDeployFlow(options: AndroidDeployOptions): Promi
       uploadDurationMs = Date.now() - uploadStart;
       finalUploadStatus = 'success';
 
-      // Step 10: Full upload success summary (per locked decision)
-      console.log();
-      console.log(`  ${String(L.android.uploadVersion({ version: versionInfo.fullVersion }))}`);
-      console.log(`  ${String(L.android.uploadVersionCode({ code: String(currentVersionCode) }))}`);
-      console.log(`  ${String(L.android.uploadTrack({ track }))}`);
-      console.log(`  ${String(L.android.uploadPlatform())}`);
-      console.log(`  ${String(L.android.uploadBuildTime({ time: buildResult.durationFormatted }))}`);
-      console.log(`  ${String(L.android.uploadUploadTime({ time: uploadResult.durationFormatted }))}`);
-      console.log(`  ${String(L.android.uploadAabSize({ size: buildResult.aabSizeFormatted }))}`);
-      console.log();
+      // Step 10: Deploy result card — replaces plain-text summary
+      console.log(renderDeployResultCard({
+        platform: 'Android',
+        success: true,
+        version: versionInfo.fullVersion,
+        durationMs: buildDurationMs + uploadDurationMs,
+      }));
 
       // Write sync state after successful standalone deploy (SYNC-02 prerequisite)
       if (isSyncedDeploy && !dryRun) {
