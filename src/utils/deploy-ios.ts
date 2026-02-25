@@ -1,8 +1,9 @@
 import { select, input, confirm } from '@inquirer/prompts';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import { getL } from '../i18n/loader.js';
 import { theme } from '../ui/theme.js';
-import { readPubspecVersion } from './pubspec.js';
+import { readPubspecVersion, writePubspecVersion } from './pubspec.js';
+import { checkSyncState, type SyncCheckResult } from './sync-check.js';
 import { saveProjectConfig } from './config.js';
 import {
   resolveApiKey,
@@ -240,7 +241,7 @@ export async function runIosDeployFlow(options: IosDeployOptions): Promise<IosDe
   }
 
   // Step 4: Pre-build confirmation (skip if skipConfirmation is true)
-  const versionInfo = await readPubspecVersion(projectConfig.path);
+  let versionInfo = await readPubspecVersion(projectConfig.path);
   if (!versionInfo) {
     if (authMethod === 'api-key' && keyResult != null && keyResult.isTemp) {
       await cleanupTempKey(keyResult.keyPath);
@@ -254,6 +255,94 @@ export async function runIosDeployFlow(options: IosDeployOptions): Promise<IosDe
       error: 'Could not read version from pubspec.yaml.',
     };
   }
+
+  // Sync check: compare this platform's last deploy against the other platform's
+  let isSyncedDeploy = true;
+
+  const syncResult: SyncCheckResult = checkSyncState(projectConfig.sync, 'ios');
+
+  if (syncResult.kind === 'partial-data') {
+    // Only one platform has been deployed before — show informational notice, require confirmation
+    const knownLabel = syncResult.knownPlatform === 'ios' ? 'iOS' : 'Android';
+    const currentLabel = 'iOS';
+    console.log(theme.dim(String(L.sync.partialDataNotice({
+      current: currentLabel,
+      known: knownLabel,
+      version: syncResult.knownVersion,
+    }))));
+    if (!skipConfirmation) {
+      const proceed = await confirm({ message: String(L.sync.partialDataConfirm()), default: true });
+      if (!proceed) {
+        if (authMethod === 'api-key' && keyResult != null && keyResult.isTemp) {
+          await cleanupTempKey(keyResult.keyPath);
+        }
+        return {
+          platform: 'ios',
+          buildStatus: 'skipped',
+          uploadStatus: 'not_reached',
+          buildDurationMs: 0,
+          uploadDurationMs: 0,
+          userCancelled: true,
+        };
+      }
+    }
+  } else if (syncResult.kind === 'versions-differ') {
+    // Both platforms deployed with different versions — show notice and prompt for choice
+    console.log();
+    console.log(String(L.sync.versionsDifferNotice({
+      android: syncResult.androidVersion,
+      ios: syncResult.iosVersion,
+      suggested: syncResult.suggestedVersion,
+    })));
+    console.log();
+
+    if (skipConfirmation) {
+      // Auto-apply the higher version without prompting (orchestrator mode)
+      await writePubspecVersion(projectConfig.path, syncResult.suggestedVersion);
+      versionInfo = await readPubspecVersion(projectConfig.path);
+      if (!versionInfo) {
+        if (authMethod === 'api-key' && keyResult != null && keyResult.isTemp) {
+          await cleanupTempKey(keyResult.keyPath);
+        }
+        return { platform: 'ios', buildStatus: 'failed', uploadStatus: 'not_reached', buildDurationMs: 0, uploadDurationMs: 0, error: 'Could not re-read version after sync.' };
+      }
+    } else {
+      // Show options: suggested (recommended), iOS version, Android version, manual entry
+      const choice = await select({
+        message: String(L.sync.syncPrompt()),
+        choices: [
+          { name: `${syncResult.suggestedVersion} (موصى به / recommended)`, value: 'suggested' as const },
+          { name: `iOS: ${syncResult.iosVersion}`, value: 'ios' as const },
+          { name: `Android: ${syncResult.androidVersion}`, value: 'android' as const },
+          { name: String(L.sync.manualEntry()), value: 'manual' as const },
+        ],
+      });
+
+      if (choice === 'manual') {
+        // Manual entry — the only case where sync write is suppressed (Decision #9)
+        isSyncedDeploy = false;
+        // versionInfo already reflects pubspec — flow continues with current pubspec version
+      } else {
+        const chosenVersion =
+          choice === 'suggested' ? syncResult.suggestedVersion :
+          choice === 'ios'       ? syncResult.iosVersion :
+                                   syncResult.androidVersion;
+        if (chosenVersion !== syncResult.suggestedVersion) {
+          // Show a warning but still write sync state — ready-made options are valid sync selections (Decision #4)
+          console.log(theme.warning(String(L.sync.differentVersionWarning())));
+        }
+        await writePubspecVersion(projectConfig.path, chosenVersion);
+        versionInfo = await readPubspecVersion(projectConfig.path);
+        if (!versionInfo) {
+          if (authMethod === 'api-key' && keyResult != null && keyResult.isTemp) {
+            await cleanupTempKey(keyResult.keyPath);
+          }
+          return { platform: 'ios', buildStatus: 'failed', uploadStatus: 'not_reached', buildDurationMs: 0, uploadDurationMs: 0, error: 'Could not re-read version after sync.' };
+        }
+      }
+    }
+  }
+  // no-sync-data and versions-match: proceed silently with current pubspec version
 
   if (!skipConfirmation) {
     console.log();
@@ -372,11 +461,15 @@ export async function runIosDeployFlow(options: IosDeployOptions): Promise<IosDe
   } else {
     uploadMethod = await select({
       message: String(L.ios.uploadMethodTitle()),
+      default: projectConfig.iosUploader,
       choices: [
         { name: String(L.ios.uploadMethodAltool()), value: 'altool' as const },
         { name: String(L.ios.uploadMethodFastlane()), value: 'fastlane' as const },
       ],
     });
+    // Always save the selection (even if unchanged) — per FIX-02 decision
+    projectConfig.iosUploader = uploadMethod;
+    await saveProjectConfig(projectConfig);
   }
 
   // Step 8: Fastlane installation check (per locked decision — no fallback)
@@ -527,6 +620,13 @@ export async function runIosDeployFlow(options: IosDeployOptions): Promise<IosDe
       console.log(`  ${String(L.ios.uploadIpaSize({ size: buildResult.ipaSizeFormatted }))}`);
       console.log(`  ${String(L.ios.uploadTestFlight())}`);
       console.log();
+
+      // Write sync state after successful standalone deploy (SYNC-01 prerequisite)
+      if (isSyncedDeploy && !dryRun) {
+        if (!projectConfig.sync) projectConfig.sync = {};
+        projectConfig.sync.ios = versionInfo.fullVersion;
+        await saveProjectConfig(projectConfig);
+      }
 
       // Terminal bell (per locked decision)
       process.stdout.write('\a');
