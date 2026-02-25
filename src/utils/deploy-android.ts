@@ -1,8 +1,9 @@
 import { select, input, confirm } from '@inquirer/prompts';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import { getL } from '../i18n/loader.js';
 import { theme } from '../ui/theme.js';
-import { readPubspecVersion } from './pubspec.js';
+import { readPubspecVersion, writePubspecVersion } from './pubspec.js';
+import { checkSyncState, type SyncCheckResult } from './sync-check.js';
 import { saveProjectConfig } from './config.js';
 import {
   resolvePlayKey,
@@ -186,7 +187,7 @@ export async function runAndroidDeployFlow(options: AndroidDeployOptions): Promi
   }
 
   // Step 3: Read version info (needed for both versionCode check and pre-build confirmation)
-  const versionInfo = await readPubspecVersion(projectConfig.path);
+  let versionInfo = await readPubspecVersion(projectConfig.path);
   if (!versionInfo) {
     if (resolvedKey.isTemp) {
       await cleanupTempPlayKey(resolvedKey.keyPath);
@@ -201,6 +202,80 @@ export async function runAndroidDeployFlow(options: AndroidDeployOptions): Promi
     };
   }
 
+  // Sync check: compare this platform's last deploy against the other platform's
+  let isSyncedDeploy = true;
+  const syncResult: SyncCheckResult = checkSyncState(projectConfig.sync, 'android');
+
+  if (syncResult.kind === 'partial-data') {
+    // Only one platform has been deployed before — informational notice, require confirmation
+    const knownLabel = syncResult.knownPlatform === 'ios' ? 'iOS' : 'Android';
+    const currentLabel = 'Android';
+    console.log(theme.dim(String(L.sync.partialDataNotice({
+      current: currentLabel,
+      known: knownLabel,
+      version: syncResult.knownVersion,
+    }))));
+    if (!skipConfirmation) {
+      const proceed = await confirm({ message: String(L.sync.partialDataConfirm()), default: true });
+      if (!proceed) {
+        if (resolvedKey.isTemp) { await cleanupTempPlayKey(resolvedKey.keyPath); }
+        return { platform: 'android', buildStatus: 'skipped', uploadStatus: 'not_reached', buildDurationMs: 0, uploadDurationMs: 0, userCancelled: true };
+      }
+    }
+  } else if (syncResult.kind === 'versions-differ') {
+    // Both platforms deployed with different versions — show notice and prompt for choice
+    console.log();
+    console.log(String(L.sync.versionsDifferNotice({
+      android: syncResult.androidVersion,
+      ios: syncResult.iosVersion,
+      suggested: syncResult.suggestedVersion,
+    })));
+    console.log();
+
+    if (skipConfirmation) {
+      // Auto-apply the higher version without prompting (orchestrator mode)
+      await writePubspecVersion(projectConfig.path, syncResult.suggestedVersion);
+      versionInfo = await readPubspecVersion(projectConfig.path);
+      if (!versionInfo) {
+        if (resolvedKey.isTemp) { await cleanupTempPlayKey(resolvedKey.keyPath); }
+        return { platform: 'android', buildStatus: 'failed', uploadStatus: 'not_reached', buildDurationMs: 0, uploadDurationMs: 0, error: 'Could not re-read version after sync.' };
+      }
+    } else {
+      const choice = await select({
+        message: String(L.sync.syncPrompt()),
+        choices: [
+          { name: `${syncResult.suggestedVersion} (موصى به / recommended)`, value: 'suggested' as const },
+          { name: `iOS: ${syncResult.iosVersion}`, value: 'ios' as const },
+          { name: `Android: ${syncResult.androidVersion}`, value: 'android' as const },
+          { name: String(L.sync.manualEntry()), value: 'manual' as const },
+        ],
+      });
+
+      if (choice === 'manual') {
+        // Manual entry — the only case where sync write is suppressed (Decision #9)
+        isSyncedDeploy = false;
+        // versionInfo already reflects pubspec — flow continues with current pubspec version
+      } else {
+        const chosenVersion =
+          choice === 'suggested' ? syncResult.suggestedVersion :
+          choice === 'ios'       ? syncResult.iosVersion :
+                                   syncResult.androidVersion;
+        if (chosenVersion !== syncResult.suggestedVersion) {
+          // Show a warning but still write sync state — ready-made options are valid sync selections (Decision #4)
+          console.log(theme.warning(String(L.sync.differentVersionWarning())));
+        }
+        await writePubspecVersion(projectConfig.path, chosenVersion);
+        versionInfo = await readPubspecVersion(projectConfig.path);
+        if (!versionInfo) {
+          if (resolvedKey.isTemp) { await cleanupTempPlayKey(resolvedKey.keyPath); }
+          return { platform: 'android', buildStatus: 'failed', uploadStatus: 'not_reached', buildDurationMs: 0, uploadDurationMs: 0, error: 'Could not re-read version after sync.' };
+        }
+      }
+    }
+  }
+  // no-sync-data and versions-match: proceed silently
+
+  // Re-derive currentVersionCode from (possibly updated) versionInfo
   const currentVersionCode = parseInt(versionInfo.buildNumber, 10);
 
   // Step 3: versionCode cross-track validation (BEFORE build — per locked decision)
@@ -546,6 +621,13 @@ export async function runAndroidDeployFlow(options: AndroidDeployOptions): Promi
       console.log(`  ${String(L.android.uploadUploadTime({ time: uploadResult.durationFormatted }))}`);
       console.log(`  ${String(L.android.uploadAabSize({ size: buildResult.aabSizeFormatted }))}`);
       console.log();
+
+      // Write sync state after successful standalone deploy (SYNC-02 prerequisite)
+      if (isSyncedDeploy && !dryRun) {
+        if (!projectConfig.sync) projectConfig.sync = {};
+        projectConfig.sync.android = versionInfo.fullVersion;
+        await saveProjectConfig(projectConfig);
+      }
 
       // Terminal bell (per locked decision)
       process.stdout.write('\a');
