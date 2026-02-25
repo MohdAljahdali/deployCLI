@@ -124,7 +124,12 @@ Plans:
   3. Android screenshots are captured via adb using a specific emulator serial (not targeting all connected devices); if no emulator is running, the CLI offers to launch one
   4. User selects Arabic or English at the start of the screenshot session; screenshots save to the correct Fastlane folder path for the selected language
   5. The screen list is read from per-project config, so different Flutter apps can define their own set of screens to capture
-**Plans**: TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 07-01-PLAN.md — Config type migration (ScreenConfig[]), screenshot-config.ts utilities, bilingual i18n screenshot namespace
+- [ ] 07-02-PLAN.md — screenshot-capture.ts: iOS simctl capture + device detection + boot wait, Android adb exec-out capture + emulator launch
+- [ ] 07-03-PLAN.md — screenshot-tui.ts: custom @inquirer/core reorder prompt, manage-screens TUI loop
+- [ ] 07-04-PLAN.md — screenshots command: interactive session loop, keyboard controls, thumbnail preview, summary table, CLI/TUI wiring
 
 ## Progress
 
@@ -139,4 +144,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 4. Android Build and Upload | 3/3 | Complete    | 2026-02-24 |
 | 5. TUI and Deployment Flows | 1/3 | Complete    | 2026-02-24 |
 | 6. Changelog | 2/2 | Complete   | 2026-02-24 |
-| 7. Screenshots | 0/TBD | Not started | - |
+| 7. Screenshots | 0/4 | Not started | - |
